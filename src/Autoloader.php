@@ -1,13 +1,13 @@
 <?php
 /**
- * PSR-4 style autoloader for PageCraft.
+ * PSR-4 style autoloader for KMBK Page Engine.
  *
- * @package PageCraft
+ * @package KMBKPageEngine
  */
 
 declare(strict_types=1);
 
-namespace PageCraft;
+namespace KMBKPageEngine;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -20,13 +20,13 @@ final class Autoloader {
 	}
 
 	public static function autoload( string $class ): void {
-		$prefix = 'PageCraft\\';
+		$prefix = 'KMBKPageEngine\\';
 		if ( 0 !== strpos( $class, $prefix ) ) {
 			return;
 		}
 
 		$relative = substr( $class, strlen( $prefix ) );
-		$file     = PAGECRAFT_PATH . 'src/' . str_replace( '\\', '/', $relative ) . '.php';
+		$file     = KMBK_PAGE_ENGINE_PATH . 'src/' . str_replace( '\\', '/', $relative ) . '.php';
 
 		if ( file_exists( $file ) ) {
 			require_once $file;

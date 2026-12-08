@@ -1,13 +1,13 @@
 <?php
 /**
- * Media Library & Page History AJAX Handlers for PageCraft Studio.
+ * Media Library & Page History AJAX Handlers for KMBK Page Engine Studio.
  *
- * @package PageCraft
+ * @package KMBKPageEngine
  */
 
 declare(strict_types=1);
 
-namespace PageCraft;
+namespace KMBKPageEngine;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,15 +16,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 class MediaAjax {
 
 	public function register_hooks(): void {
-		add_action( 'wp_ajax_pagecraft_list_media', array( $this, 'ajax_list_media' ) );
-		add_action( 'wp_ajax_pagecraft_upload_media', array( $this, 'ajax_upload_media' ) );
-		add_action( 'wp_ajax_pagecraft_get_revisions', array( $this, 'ajax_get_revisions' ) );
+		add_action( 'wp_ajax_kmbk_page_engine_list_media', array( $this, 'ajax_list_media' ) );
+		add_action( 'wp_ajax_kmbk_page_engine_upload_media', array( $this, 'ajax_upload_media' ) );
+		add_action( 'wp_ajax_kmbk_page_engine_get_revisions', array( $this, 'ajax_get_revisions' ) );
 	}
 
 	public function ajax_list_media(): void {
-		check_ajax_referer( 'pagecraft_editor_nonce', 'nonce' );
+		check_ajax_referer( 'kmbk_page_engine_editor_nonce', 'nonce' );
 		if ( ! current_user_can( 'upload_files' ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'pagecraft' ) );
+			wp_send_json_error( __( 'Permission denied.', 'kmbk-page-engine' ) );
 		}
 
 		$search = isset( $_POST['search'] ) ? sanitize_text_field( wp_unslash( $_POST['search'] ) ) : '';
@@ -58,12 +58,12 @@ class MediaAjax {
 	}
 
 	public function ajax_upload_media(): void {
-		check_ajax_referer( 'pagecraft_editor_nonce', 'nonce' );
+		check_ajax_referer( 'kmbk_page_engine_editor_nonce', 'nonce' );
 		if ( ! current_user_can( 'upload_files' ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'pagecraft' ) );
+			wp_send_json_error( __( 'Permission denied.', 'kmbk-page-engine' ) );
 		}
 		if ( empty( $_FILES['file'] ) ) {
-			wp_send_json_error( __( 'No image selected.', 'pagecraft' ) );
+			wp_send_json_error( __( 'No image selected.', 'kmbk-page-engine' ) );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -86,13 +86,13 @@ class MediaAjax {
 	}
 
 	public function ajax_get_revisions(): void {
-		check_ajax_referer( 'pagecraft_editor_nonce', 'nonce' );
+		check_ajax_referer( 'kmbk_page_engine_editor_nonce', 'nonce' );
 		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
-			wp_send_json_error( __( 'Permission denied.', 'pagecraft' ) );
+			wp_send_json_error( __( 'Permission denied.', 'kmbk-page-engine' ) );
 		}
 
-		$revs = get_post_meta( $post_id, PAGECRAFT_META_REVISIONS, true );
+		$revs = get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_REVISIONS, true );
 		wp_send_json_success( array( 'revisions' => is_array( $revs ) ? $revs : array() ) );
 	}
 }

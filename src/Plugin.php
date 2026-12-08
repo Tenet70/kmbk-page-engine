@@ -1,13 +1,13 @@
 <?php
 /**
- * PageCraft Main Plugin Orchestrator.
+ * KMBK Page Engine Main Plugin Orchestrator.
  *
- * @package PageCraft
+ * @package KMBKPageEngine
  */
 
 declare(strict_types=1);
 
-namespace PageCraft;
+namespace KMBKPageEngine;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -48,14 +48,14 @@ final class Plugin {
 		$this->renderer->register_hooks();
 		$this->media->register_hooks();
 
-		do_action( 'pagecraft_loaded', $this );
+		do_action( 'kmbk_page_engine_loaded', $this );
 	}
 
 	public function is_pro(): bool {
-		return (bool) apply_filters( 'pagecraft_is_pro_active', false );
+		return (bool) apply_filters( 'kmbk_page_engine_is_pro_active', false );
 	}
 
 	public function has_feature( string $feature ): bool {
-		return (bool) apply_filters( 'pagecraft_has_feature', false, sanitize_key( $feature ) );
+		return (bool) apply_filters( 'kmbk_page_engine_has_feature', false, sanitize_key( $feature ) );
 	}
 }

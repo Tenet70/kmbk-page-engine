@@ -1,13 +1,13 @@
 <?php
 /**
- * PageCraft Settings & Brand Styles Manager (Plain-English UI).
+ * KMBK Page Engine Settings & Brand Styles Manager (Plain-English UI).
  *
- * @package PageCraft
+ * @package KMBKPageEngine
  */
 
 declare(strict_types=1);
 
-namespace PageCraft;
+namespace KMBKPageEngine;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -46,21 +46,21 @@ class Settings {
 	public static function get_brand_defaults(): array {
 		return array(
 			'colors'       => array(
-				array( 'name' => 'Brand Accent', 'var' => '--pcft-primary', 'value' => '#4f46e5' ),
-				array( 'name' => 'Secondary', 'var' => '--pcft-secondary', 'value' => '#0ea5e9' ),
-				array( 'name' => 'Heading Ink', 'var' => '--pcft-dark', 'value' => '#0f172a' ),
-				array( 'name' => 'Body Text', 'var' => '--pcft-muted', 'value' => '#475569' ),
-				array( 'name' => 'Soft Surface', 'var' => '--pcft-surface', 'value' => '#f8fafc' ),
+				array( 'name' => 'Brand Accent', 'var' => '--kmbkpe-primary', 'value' => '#4f46e5' ),
+				array( 'name' => 'Secondary', 'var' => '--kmbkpe-secondary', 'value' => '#0ea5e9' ),
+				array( 'name' => 'Heading Ink', 'var' => '--kmbkpe-dark', 'value' => '#0f172a' ),
+				array( 'name' => 'Body Text', 'var' => '--kmbkpe-muted', 'value' => '#475569' ),
+				array( 'name' => 'Soft Surface', 'var' => '--kmbkpe-surface', 'value' => '#f8fafc' ),
 			),
 			'variables'    => array(
-				array( 'name' => '--pcft-radius', 'value' => '14px' ),
-				array( 'name' => '--pcft-space-md', 'value' => 'clamp(1.25rem, 3vw, 2.5rem)' ),
-				array( 'name' => '--pcft-font-display', 'value' => 'clamp(1.85rem, 4vw, 3.25rem)' ),
+				array( 'name' => '--kmbkpe-radius', 'value' => '14px' ),
+				array( 'name' => '--kmbkpe-space-md', 'value' => 'clamp(1.25rem, 3vw, 2.5rem)' ),
+				array( 'name' => '--kmbkpe-font-display', 'value' => 'clamp(1.85rem, 4vw, 3.25rem)' ),
 			),
 			'classes'      => array(
-				array( 'name' => 'pcft-card-elevated', 'css' => 'border-radius: 16px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); padding: 28px; background: #ffffff;' ),
-				array( 'name' => 'pcft-pill-badge', 'css' => 'display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 600; font-size: 12px;' ),
-				array( 'name' => 'pcft-glass-panel', 'css' => 'background: rgba(255,255,255,0.72); backdrop-filter: blur(14px); border: 1px solid rgba(15,23,42,0.08); border-radius: 16px;' ),
+				array( 'name' => 'kmbkpe-card-elevated', 'css' => 'border-radius: 16px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); padding: 28px; background: #ffffff;' ),
+				array( 'name' => 'kmbkpe-pill-badge', 'css' => 'display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 600; font-size: 12px;' ),
+				array( 'name' => 'kmbkpe-glass-panel', 'css' => 'background: rgba(255,255,255,0.72); backdrop-filter: blur(14px); border: 1px solid rgba(15,23,42,0.08); border-radius: 16px;' ),
 			),
 			'google_fonts' => 'Inter:wght@400;500;600;700;800',
 		);
@@ -70,7 +70,7 @@ class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function get_brand_styles(): array {
-		$saved = get_option( PAGECRAFT_DESIGN_KEY, array() );
+		$saved = get_option( KMBK_PAGE_ENGINE_DESIGN_KEY, array() );
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}
@@ -81,7 +81,7 @@ class Settings {
 	 * @return array<string, mixed>
 	 */
 	public static function get_options(): array {
-		$saved = get_option( PAGECRAFT_OPTION_KEY, array() );
+		$saved = get_option( KMBK_PAGE_ENGINE_OPTION_KEY, array() );
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}
@@ -109,31 +109,31 @@ class Settings {
 
 	public function register_admin_menu(): void {
 		add_menu_page(
-			__( 'PageCraft', 'pagecraft' ),
-			__( 'PageCraft', 'pagecraft' ),
+			__( 'KMBK Page Engine', 'kmbk-page-engine' ),
+			__( 'KMBK Page Engine', 'kmbk-page-engine' ),
 			'manage_options',
-			'pagecraft-settings',
+			'kmbk-page-engine-settings',
 			array( $this, 'render_settings_page' ),
 			'dashicons-layout',
 			58
 		);
 
 		add_submenu_page(
-			'pagecraft-settings',
-			__( 'PageCraft Settings', 'pagecraft' ),
-			__( 'Settings', 'pagecraft' ),
+			'kmbk-page-engine-settings',
+			__( 'KMBK Page Engine Settings', 'kmbk-page-engine' ),
+			__( 'Settings', 'kmbk-page-engine' ),
 			'manage_options',
-			'pagecraft-settings',
+			'kmbk-page-engine-settings',
 			array( $this, 'render_settings_page' )
 		);
 
-		do_action( 'pagecraft_register_submenus' );
+		do_action( 'kmbk_page_engine_register_submenus' );
 	}
 
 	public function register_settings(): void {
 		register_setting(
-			'pagecraft_settings_group',
-			PAGECRAFT_OPTION_KEY,
+			'kmbk_page_engine_settings_group',
+			KMBK_PAGE_ENGINE_OPTION_KEY,
 			array( $this, 'sanitize_options' )
 		);
 	}
@@ -147,7 +147,7 @@ class Settings {
 		$defaults      = self::get_defaults();
 		$clean         = array();
 		$allowed_types = get_post_types( array( 'public' => true ), 'names' );
-		$allowed_types = (array) apply_filters( 'pagecraft_allowed_post_types', $allowed_types );
+		$allowed_types = (array) apply_filters( 'kmbk_page_engine_allowed_post_types', $allowed_types );
 
 		$clean['post_types'] = array();
 		if ( ! empty( $input['post_types'] ) && is_array( $input['post_types'] ) ) {
@@ -182,7 +182,7 @@ class Settings {
 		$clean['disable_embeds']    = ! empty( $input['disable_embeds'] ) ? '1' : '0';
 		$clean['sync_post_content'] = ! empty( $input['sync_post_content'] ) ? '1' : '0';
 
-		return (array) apply_filters( 'pagecraft_sanitize_options', $clean, $input );
+		return (array) apply_filters( 'kmbk_page_engine_sanitize_options', $clean, $input );
 	}
 
 	public function render_settings_page(): void {
@@ -191,9 +191,9 @@ class Settings {
 		}
 
 		$tabs = array(
-			'general' => __( 'General & Speed', 'pagecraft' ),
+			'general' => __( 'General & Speed', 'kmbk-page-engine' ),
 		);
-		$tabs = (array) apply_filters( 'pagecraft_settings_tabs', $tabs );
+		$tabs = (array) apply_filters( 'kmbk_page_engine_settings_tabs', $tabs );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab selection.
 		$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
@@ -203,30 +203,30 @@ class Settings {
 
 		$opts       = self::get_options();
 		$post_types = get_post_types( array( 'public' => true ), 'objects' );
-		$is_pro     = pagecraft()->is_pro();
+		$is_pro     = kmbk_page_engine()->is_pro();
 		?>
 		<div class="wrap" style="max-width:980px;margin-top:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 			<div style="background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%);border:1px solid #e2e8f0;border-radius:14px;padding:22px 26px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 4px 16px rgba(15,23,42,0.04);">
 				<div>
 					<h1 style="margin:0;padding:0;font-size:22px;font-weight:700;color:#0f172a;display:flex;align-items:center;gap:10px;">
-						<?php esc_html_e( 'PageCraft Visual Builder', 'pagecraft' ); ?>
+						<?php esc_html_e( 'KMBK Page Engine Visual Builder', 'kmbk-page-engine' ); ?>
 						<span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:<?php echo $is_pro ? '#dcfce7;color:#166534;' : '#eef2ff;color:#4f46e5;'; ?>">
-							<?php echo $is_pro ? esc_html__( 'PRO', 'pagecraft' ) : esc_html__( 'FREE', 'pagecraft' ); ?>
+							<?php echo $is_pro ? esc_html__( 'PRO', 'kmbk-page-engine' ) : esc_html__( 'FREE', 'kmbk-page-engine' ); ?>
 						</span>
 					</h1>
 					<p style="margin:5px 0 0;color:#64748b;font-size:13.5px;">
-						<?php esc_html_e( 'Open, calm visual page building. Choose where PageCraft appears and tune default page styling.', 'pagecraft' ); ?>
+						<?php esc_html_e( 'Open, calm visual page building. Choose where KMBK Page Engine appears and tune default page styling.', 'kmbk-page-engine' ); ?>
 					</p>
 				</div>
 				<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=page' ) ); ?>" class="button button-primary" style="background:#4f46e5;border-color:#4f46e5;border-radius:8px;padding:4px 16px;height:36px;line-height:26px;font-weight:600;">
-					<?php esc_html_e( 'Edit Pages →', 'pagecraft' ); ?>
+					<?php esc_html_e( 'Edit Pages →', 'kmbk-page-engine' ); ?>
 				</a>
 			</div>
 
 			<?php if ( count( $tabs ) > 1 ) : ?>
 				<nav style="display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
 					<?php foreach ( $tabs as $slug => $label ) : ?>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=pagecraft-settings&tab=' . $slug ) ); ?>"
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=kmbk-page-engine-settings&tab=' . $slug ) ); ?>"
 						   style="padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px;<?php echo $active_tab === $slug ? 'background:#4f46e5;color:#fff;' : 'color:#475569;background:transparent;'; ?>">
 							<?php echo esc_html( $label ); ?>
 						</a>
@@ -236,12 +236,12 @@ class Settings {
 
 			<?php if ( 'general' === $active_tab ) : ?>
 				<form method="post" action="options.php" style="background:#fff;padding:24px 28px;border:1px solid #e2e8f0;border-radius:12px;">
-					<?php settings_fields( 'pagecraft_settings_group' ); ?>
+					<?php settings_fields( 'kmbk_page_engine_settings_group' ); ?>
 
-					<h2 style="margin-top:0;font-size:16px;color:#0f172a;"><?php esc_html_e( 'Where & Who Can Use PageCraft', 'pagecraft' ); ?></h2>
+					<h2 style="margin-top:0;font-size:16px;color:#0f172a;"><?php esc_html_e( 'Where & Who Can Use KMBK Page Engine', 'kmbk-page-engine' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Turn On Builder For', 'pagecraft' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Turn On Builder For', 'kmbk-page-engine' ); ?></th>
 							<td>
 								<?php
 								foreach ( $post_types as $pt_key => $pt_obj ) :
@@ -251,102 +251,102 @@ class Settings {
 									$checked = in_array( $pt_key, (array) $opts['post_types'], true );
 									?>
 									<label style="display:inline-block;margin-right:16px;margin-bottom:6px;">
-										<input type="checkbox" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[post_types][]" value="<?php echo esc_attr( $pt_key ); ?>" <?php checked( $checked ); ?> />
+										<input type="checkbox" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[post_types][]" value="<?php echo esc_attr( $pt_key ); ?>" <?php checked( $checked ); ?> />
 										<?php echo esc_html( $pt_obj->labels->name ); ?>
 									</label>
 								<?php endforeach; ?>
-								<?php do_action( 'pagecraft_settings_post_type_checkboxes', $opts ); ?>
-								<p class="description"><?php esc_html_e( 'Adds the "Edit with PageCraft" button to the selected content types.', 'pagecraft' ); ?></p>
+								<?php do_action( 'kmbk_page_engine_settings_post_type_checkboxes', $opts ); ?>
+								<p class="description"><?php esc_html_e( 'Adds the "Edit with KMBK Page Engine" button to the selected content types.', 'kmbk-page-engine' ); ?></p>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="pcft_cap"><?php esc_html_e( 'Who Can Use PageCraft', 'pagecraft' ); ?></label></th>
+							<th scope="row"><label for="kmbkpe_cap"><?php esc_html_e( 'Who Can Use KMBK Page Engine', 'kmbk-page-engine' ); ?></label></th>
 							<td>
-								<select id="pcft_cap" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[access_capability]">
-									<option value="manage_options" <?php selected( $opts['access_capability'], 'manage_options' ); ?>><?php esc_html_e( 'Site Administrators only', 'pagecraft' ); ?></option>
-									<option value="edit_pages" <?php selected( $opts['access_capability'], 'edit_pages' ); ?>><?php esc_html_e( 'Editors & Administrators', 'pagecraft' ); ?></option>
-									<option value="edit_posts" <?php selected( $opts['access_capability'], 'edit_posts' ); ?>><?php esc_html_e( 'Authors, Editors & Administrators', 'pagecraft' ); ?></option>
+								<select id="kmbkpe_cap" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[access_capability]">
+									<option value="manage_options" <?php selected( $opts['access_capability'], 'manage_options' ); ?>><?php esc_html_e( 'Site Administrators only', 'kmbk-page-engine' ); ?></option>
+									<option value="edit_pages" <?php selected( $opts['access_capability'], 'edit_pages' ); ?>><?php esc_html_e( 'Editors & Administrators', 'kmbk-page-engine' ); ?></option>
+									<option value="edit_posts" <?php selected( $opts['access_capability'], 'edit_posts' ); ?>><?php esc_html_e( 'Authors, Editors & Administrators', 'kmbk-page-engine' ); ?></option>
 								</select>
 							</td>
 						</tr>
 					</table>
 
 					<hr style="border:0;border-top:1px solid #f1f5f9;margin:20px 0;" />
-					<h2 style="font-size:16px;color:#0f172a;"><?php esc_html_e( 'Default Page Spacing & Accent', 'pagecraft' ); ?></h2>
+					<h2 style="font-size:16px;color:#0f172a;"><?php esc_html_e( 'Default Page Spacing & Accent', 'kmbk-page-engine' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Page Width & Padding', 'pagecraft' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Page Width & Padding', 'kmbk-page-engine' ); ?></th>
 							<td>
 								<label style="margin-right:16px;">
-									<?php esc_html_e( 'Max Content Width:', 'pagecraft' ); ?>
-									<input type="number" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[container_width]" value="<?php echo esc_attr( (string) $opts['container_width'] ); ?>" min="640" max="2200" class="small-text" /> px
+									<?php esc_html_e( 'Max Content Width:', 'kmbk-page-engine' ); ?>
+									<input type="number" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[container_width]" value="<?php echo esc_attr( (string) $opts['container_width'] ); ?>" min="640" max="2200" class="small-text" /> px
 								</label>
 								<label style="margin-right:16px;">
-									<?php esc_html_e( 'Default Section Breathing Room:', 'pagecraft' ); ?>
-									<input type="number" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[default_padding]" value="<?php echo esc_attr( (string) $opts['default_padding'] ); ?>" min="0" max="200" class="small-text" /> px
+									<?php esc_html_e( 'Default Section Breathing Room:', 'kmbk-page-engine' ); ?>
+									<input type="number" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[default_padding]" value="<?php echo esc_attr( (string) $opts['default_padding'] ); ?>" min="0" max="200" class="small-text" /> px
 								</label>
 								<label>
-									<?php esc_html_e( 'Brand Accent Color:', 'pagecraft' ); ?>
-									<input type="color" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[primary_color]" value="<?php echo esc_attr( (string) $opts['primary_color'] ); ?>" style="vertical-align:middle;" />
+									<?php esc_html_e( 'Brand Accent Color:', 'kmbk-page-engine' ); ?>
+									<input type="color" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[primary_color]" value="<?php echo esc_attr( (string) $opts['primary_color'] ); ?>" style="vertical-align:middle;" />
 								</label>
 							</td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="pcft_progress"><?php esc_html_e( 'Reading Progress Bar', 'pagecraft' ); ?></label></th>
+							<th scope="row"><label for="kmbkpe_progress"><?php esc_html_e( 'Reading Progress Bar', 'kmbk-page-engine' ); ?></label></th>
 							<td>
-								<select id="pcft_progress" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[scroll_progress]">
-									<option value="none" <?php selected( $opts['scroll_progress'], 'none' ); ?>><?php esc_html_e( 'Off', 'pagecraft' ); ?></option>
-									<option value="top-bar" <?php selected( $opts['scroll_progress'], 'top-bar' ); ?>><?php esc_html_e( 'Thin bar across the top of the screen', 'pagecraft' ); ?></option>
-									<option value="circle" <?php selected( $opts['scroll_progress'], 'circle' ); ?>><?php esc_html_e( 'Floating progress badge in bottom-right corner', 'pagecraft' ); ?></option>
+								<select id="kmbkpe_progress" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[scroll_progress]">
+									<option value="none" <?php selected( $opts['scroll_progress'], 'none' ); ?>><?php esc_html_e( 'Off', 'kmbk-page-engine' ); ?></option>
+									<option value="top-bar" <?php selected( $opts['scroll_progress'], 'top-bar' ); ?>><?php esc_html_e( 'Thin bar across the top of the screen', 'kmbk-page-engine' ); ?></option>
+									<option value="circle" <?php selected( $opts['scroll_progress'], 'circle' ); ?>><?php esc_html_e( 'Floating progress badge in bottom-right corner', 'kmbk-page-engine' ); ?></option>
 								</select>
 							</td>
 						</tr>
 					</table>
 
 					<hr style="border:0;border-top:1px solid #f1f5f9;margin:20px 0;" />
-					<h2 style="font-size:16px;color:#0f172a;"><?php esc_html_e( 'Speed & Compatibility', 'pagecraft' ); ?></h2>
+					<h2 style="font-size:16px;color:#0f172a;"><?php esc_html_e( 'Speed & Compatibility', 'kmbk-page-engine' ); ?></h2>
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Performance Options', 'pagecraft' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Performance Options', 'kmbk-page-engine' ); ?></th>
 							<td>
 								<label style="display:block;margin-bottom:8px;">
-									<input type="checkbox" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[enable_animations]" value="1" <?php checked( $opts['enable_animations'], '1' ); ?> />
-									<?php esc_html_e( 'Enable smooth scroll animations & interactive blocks (automatically respects reduced-motion settings)', 'pagecraft' ); ?>
+									<input type="checkbox" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[enable_animations]" value="1" <?php checked( $opts['enable_animations'], '1' ); ?> />
+									<?php esc_html_e( 'Enable smooth scroll animations & interactive blocks (automatically respects reduced-motion settings)', 'kmbk-page-engine' ); ?>
 								</label>
 								<label style="display:block;margin-bottom:8px;">
-									<input type="checkbox" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[enable_lazy_load]" value="1" <?php checked( $opts['enable_lazy_load'], '1' ); ?> />
-									<?php esc_html_e( 'Lazy-load images so pages open faster', 'pagecraft' ); ?>
+									<input type="checkbox" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[enable_lazy_load]" value="1" <?php checked( $opts['enable_lazy_load'], '1' ); ?> />
+									<?php esc_html_e( 'Lazy-load images so pages open faster', 'kmbk-page-engine' ); ?>
 								</label>
 								<label style="display:block;margin-bottom:8px;">
-									<input type="checkbox" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[sync_post_content]" value="1" <?php checked( $opts['sync_post_content'], '1' ); ?> />
-									<?php esc_html_e( 'Keep a clean HTML copy inside WordPress content for search engines and backups', 'pagecraft' ); ?>
+									<input type="checkbox" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[sync_post_content]" value="1" <?php checked( $opts['sync_post_content'], '1' ); ?> />
+									<?php esc_html_e( 'Keep a clean HTML copy inside WordPress content for search engines and backups', 'kmbk-page-engine' ); ?>
 								</label>
 								<label style="display:block;margin-bottom:8px;">
-									<input type="checkbox" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[disable_emojis]" value="1" <?php checked( $opts['disable_emojis'], '1' ); ?> />
-									<?php esc_html_e( 'Disable unused WordPress emoji scripts for faster page loads', 'pagecraft' ); ?>
+									<input type="checkbox" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[disable_emojis]" value="1" <?php checked( $opts['disable_emojis'], '1' ); ?> />
+									<?php esc_html_e( 'Disable unused WordPress emoji scripts for faster page loads', 'kmbk-page-engine' ); ?>
 								</label>
 								<label style="display:block;">
-									<input type="checkbox" name="<?php echo esc_attr( PAGECRAFT_OPTION_KEY ); ?>[disable_embeds]" value="1" <?php checked( $opts['disable_embeds'], '1' ); ?> />
-									<?php esc_html_e( 'Disable unused WordPress oEmbed scripts', 'pagecraft' ); ?>
+									<input type="checkbox" name="<?php echo esc_attr( KMBK_PAGE_ENGINE_OPTION_KEY ); ?>[disable_embeds]" value="1" <?php checked( $opts['disable_embeds'], '1' ); ?> />
+									<?php esc_html_e( 'Disable unused WordPress oEmbed scripts', 'kmbk-page-engine' ); ?>
 								</label>
 							</td>
 						</tr>
 					</table>
 
-					<?php submit_button( __( 'Save Settings', 'pagecraft' ) ); ?>
+					<?php submit_button( __( 'Save Settings', 'kmbk-page-engine' ) ); ?>
 				</form>
 
-				<?php if ( ! $is_pro && ! defined( 'PAGECRAFT_PRO_VERSION' ) ) : ?>
+				<?php if ( ! $is_pro && ! defined( 'KMBK_PAGE_ENGINE_PRO_VERSION' ) ) : ?>
 					<div style="margin-top:18px;background:linear-gradient(135deg,#eef2ff 0%,#f0f9ff 100%);border:1px solid #c7d2fe;border-radius:12px;padding:20px 24px;">
-						<h3 style="margin:0 0 6px;color:#1e1b4b;"><?php esc_html_e( 'Want Full-Site Templates, Forms, WooCommerce & Popups?', 'pagecraft' ); ?></h3>
+						<h3 style="margin:0 0 6px;color:#1e1b4b;"><?php esc_html_e( 'Want Full-Site Templates, Forms, WooCommerce & Popups?', 'kmbk-page-engine' ); ?></h3>
 						<p style="margin:0;color:#334155;font-size:13.5px;line-height:1.6;">
-							<?php esc_html_e( 'Install the optional PageCraft Pro add-on to design global Site Headers & Footers, Popups, Saved Synced Blocks, Filterable Blog Grids, WooCommerce Product Grids, Contact Forms, Smart Dynamic Tags, Visibility Rules, Pro Showcase Blocks, Site-Wide Code, and Image Health Audits.', 'pagecraft' ); ?>
+							<?php esc_html_e( 'Install the optional KMBK Page Engine Pro add-on to design global Site Headers & Footers, Popups, Saved Synced Blocks, Filterable Blog Grids, WooCommerce Product Grids, Contact Forms, Smart Dynamic Tags, Visibility Rules, Pro Showcase Blocks, Site-Wide Code, and Image Health Audits.', 'kmbk-page-engine' ); ?>
 						</p>
 					</div>
 				<?php endif; ?>
 			<?php else : ?>
 				<div style="background:#fff;padding:24px 28px;border:1px solid #e2e8f0;border-radius:12px;">
-					<?php do_action( 'pagecraft_render_settings_tab_' . $active_tab, $opts ); ?>
+					<?php do_action( 'kmbk_page_engine_render_settings_tab_' . $active_tab, $opts ); ?>
 				</div>
 			<?php endif; ?>
 		</div>

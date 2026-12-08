@@ -1,13 +1,13 @@
 <?php
 /**
- * Frontend HTML & Scoped Responsive CSS Renderer for PageCraft.
+ * Frontend HTML & Scoped Responsive CSS Renderer for KMBK Page Engine.
  *
- * @package PageCraft
+ * @package KMBKPageEngine
  */
 
 declare(strict_types=1);
 
-namespace PageCraft;
+namespace KMBKPageEngine;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -26,8 +26,8 @@ class Renderer {
 		$opts = Settings::get_options();
 
 		$vars   = array();
-		$vars[] = '--pcft-container-width: ' . absint( $opts['container_width'] ) . 'px;';
-		$vars[] = '--pcft-primary: ' . esc_attr( (string) $opts['primary_color'] ) . ';';
+		$vars[] = '--kmbkpe-container-width: ' . absint( $opts['container_width'] ) . 'px;';
+		$vars[] = '--kmbkpe-primary: ' . esc_attr( (string) $opts['primary_color'] ) . ';';
 
 		if ( ! empty( $ds['colors'] ) && is_array( $ds['colors'] ) ) {
 			foreach ( $ds['colors'] as $c ) {
@@ -54,8 +54,8 @@ class Renderer {
 			}
 		}
 
-		$out  = "@layer pcft-base, pcft-design, pcft-custom;\n";
-		$out .= "@layer pcft-design {\n:root {\n  " . implode( "\n  ", $vars ) . "\n}\n" . implode( "\n", $classes_css ) . "\n}";
+		$out  = "@layer kmbkpe-base, kmbkpe-design, kmbkpe-custom;\n";
+		$out .= "@layer kmbkpe-design {\n:root {\n  " . implode( "\n  ", $vars ) . "\n}\n" . implode( "\n", $classes_css ) . "\n}";
 		return $out;
 	}
 
@@ -67,45 +67,45 @@ class Renderer {
 			$font_q = rawurlencode( trim( (string) $ds['google_fonts'] ) );
 			$font_q = str_replace( array( '%3A', '%3B', '%40' ), array( ':', ';', '@' ), $font_q );
 			wp_enqueue_style(
-				'pagecraft-google-fonts',
+				'kmbk-page-engine-google-fonts',
 				'https://fonts.googleapis.com/css2?family=' . $font_q . '&display=swap',
 				array(),
-				PAGECRAFT_VERSION
+				KMBK_PAGE_ENGINE_VERSION
 			);
 		}
 
-		wp_enqueue_style( 'pagecraft-frontend', PAGECRAFT_URL . 'assets/css/frontend.css', array(), PAGECRAFT_VERSION );
+		wp_enqueue_style( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/css/frontend.css', array(), KMBK_PAGE_ENGINE_VERSION );
 
 		$inline_parts   = array();
 		$inline_parts[] = self::build_brand_styles_css();
 
-		$extra_global_css = (string) apply_filters( 'pagecraft_global_css', '' );
+		$extra_global_css = (string) apply_filters( 'kmbk_page_engine_global_css', '' );
 		if ( '' !== $extra_global_css ) {
-			$inline_parts[] = "@layer pcft-custom {\n" . self::sanitize_css_block( $extra_global_css ) . "\n}";
+			$inline_parts[] = "@layer kmbkpe-custom {\n" . self::sanitize_css_block( $extra_global_css ) . "\n}";
 		}
 
 		if ( is_singular() ) {
 			$post_id = get_the_ID();
-			if ( $post_id && '1' === get_post_meta( $post_id, PAGECRAFT_META_ENABLED, true ) ) {
-				$tree = json_decode( (string) get_post_meta( $post_id, PAGECRAFT_META_DATA, true ), true );
+			if ( $post_id && '1' === get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_ENABLED, true ) ) {
+				$tree = json_decode( (string) get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_DATA, true ), true );
 				if ( is_array( $tree ) ) {
 					$css = self::collect_all_page_css( $tree );
 					if ( '' !== $css ) {
-						$inline_parts[] = "@layer pcft-custom {\n" . $css . "\n}";
+						$inline_parts[] = "@layer kmbkpe-custom {\n" . $css . "\n}";
 					}
 				}
 			}
 		}
 
-		wp_add_inline_style( 'pagecraft-frontend', implode( "\n\n", $inline_parts ) );
+		wp_add_inline_style( 'kmbk-page-engine-frontend', implode( "\n\n", $inline_parts ) );
 
 		if ( '1' === (string) $opts['enable_animations'] ) {
-			wp_enqueue_script( 'pagecraft-frontend', PAGECRAFT_URL . 'assets/js/frontend.js', array(), PAGECRAFT_VERSION, true );
+			wp_enqueue_script( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/js/frontend.js', array(), KMBK_PAGE_ENGINE_VERSION, true );
 			wp_localize_script(
-				'pagecraft-frontend',
-				'PAGECRAFT_FRONT',
+				'kmbk-page-engine-frontend',
+				'KMBK_PAGE_ENGINE_FRONT',
 				(array) apply_filters(
-					'pagecraft_frontend_script_data',
+					'kmbk_page_engine_frontend_script_data',
 					array(
 						'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 					)
@@ -113,7 +113,7 @@ class Renderer {
 			);
 		}
 
-		do_action( 'pagecraft_frontend_enqueue_assets' );
+		do_action( 'kmbk_page_engine_frontend_enqueue_assets' );
 	}
 
 	public function render_reading_progress_markup(): void {
@@ -121,14 +121,14 @@ class Renderer {
 			return;
 		}
 		$post_id = get_the_ID();
-		if ( ! $post_id || '1' !== get_post_meta( $post_id, PAGECRAFT_META_ENABLED, true ) ) {
+		if ( ! $post_id || '1' !== get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_ENABLED, true ) ) {
 			return;
 		}
 		$opts = Settings::get_options();
 		if ( 'top-bar' === $opts['scroll_progress'] ) {
-			echo '<div class="pcft-progress-bar-wrap" aria-hidden="true"><div class="pcft-progress-bar-fill" id="pcft-progress-bar-fill"></div></div>';
+			echo '<div class="kmbkpe-progress-bar-wrap" aria-hidden="true"><div class="kmbkpe-progress-bar-fill" id="kmbkpe-progress-bar-fill"></div></div>';
 		} elseif ( 'circle' === $opts['scroll_progress'] ) {
-			echo '<div class="pcft-progress-circle" id="pcft-progress-circle" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="pcft-pc-bg" cx="22" cy="22" r="18"></circle><circle class="pcft-pc-fg" cx="22" cy="22" r="18"></circle></svg><span class="pcft-pc-pct">0%</span></div>';
+			echo '<div class="kmbkpe-progress-circle" id="kmbkpe-progress-circle" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="kmbkpe-pc-bg" cx="22" cy="22" r="18"></circle><circle class="kmbkpe-pc-fg" cx="22" cy="22" r="18"></circle></svg><span class="kmbkpe-pc-pct">0%</span></div>';
 		}
 	}
 
@@ -206,7 +206,7 @@ class Renderer {
 							}
 						}
 						if ( isset( $r['columns'] ) && '' !== $r['columns'] ) {
-							$col_line = '#' . $nid . ' > .pcft-section-inner, #' . $nid . '.pcft-container-node { grid-template-columns: repeat(' . max( 1, intval( $r['columns'] ) ) . ', minmax(0, 1fr)) !important; }';
+							$col_line = '#' . $nid . ' > .kmbkpe-section-inner, #' . $nid . '.kmbkpe-container-node { grid-template-columns: repeat(' . max( 1, intval( $r['columns'] ) ) . ', minmax(0, 1fr)) !important; }';
 							if ( 'tablet' === $bp ) {
 								$tablet_rules[] = $col_line;
 							} else {
@@ -214,7 +214,7 @@ class Renderer {
 							}
 						}
 						if ( isset( $r['gap'] ) && '' !== $r['gap'] ) {
-							$gap_line = '#' . $nid . ' > .pcft-section-inner, #' . $nid . '.pcft-container-node { gap: ' . intval( $r['gap'] ) . 'px !important; }';
+							$gap_line = '#' . $nid . ' > .kmbkpe-section-inner, #' . $nid . '.kmbkpe-container-node { gap: ' . intval( $r['gap'] ) . 'px !important; }';
 							if ( 'tablet' === $bp ) {
 								$tablet_rules[] = $gap_line;
 							} else {
@@ -253,10 +253,10 @@ class Renderer {
 			return $content;
 		}
 		$post_id = get_the_ID();
-		if ( ! $post_id || '1' !== get_post_meta( $post_id, PAGECRAFT_META_ENABLED, true ) ) {
+		if ( ! $post_id || '1' !== get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_ENABLED, true ) ) {
 			return $content;
 		}
-		$tree = json_decode( (string) get_post_meta( $post_id, PAGECRAFT_META_DATA, true ), true );
+		$tree = json_decode( (string) get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_DATA, true ), true );
 		if ( ! is_array( $tree ) ) {
 			return $content;
 		}
@@ -273,68 +273,68 @@ class Renderer {
 
 		$entrance = isset( $item['entrance'] ) ? sanitize_key( (string) $item['entrance'] ) : 'none';
 		if ( '' !== $entrance && 'none' !== $entrance ) {
-			$classes[] = 'pcft-reveal';
-			$classes[] = 'pcft-reveal-' . $entrance;
-			$attrs    .= ' data-pcft-reveal="' . esc_attr( $entrance ) . '"';
+			$classes[] = 'kmbkpe-reveal';
+			$classes[] = 'kmbkpe-reveal-' . $entrance;
+			$attrs    .= ' data-kmbkpe-reveal="' . esc_attr( $entrance ) . '"';
 			if ( ! empty( $item['entranceDelay'] ) ) {
-				$attrs .= ' data-pcft-delay="' . intval( $item['entranceDelay'] ) . '"';
+				$attrs .= ' data-kmbkpe-delay="' . intval( $item['entranceDelay'] ) . '"';
 			}
 		}
 
 		$scroll_fx = isset( $item['scrollFx'] ) ? sanitize_key( (string) $item['scrollFx'] ) : 'none';
 		if ( '' !== $scroll_fx && 'none' !== $scroll_fx ) {
-			$classes[] = 'pcft-scroll-fx';
+			$classes[] = 'kmbkpe-scroll-fx';
 			$speed     = isset( $item['scrollSpeed'] ) ? (float) $item['scrollSpeed'] : 0.35;
-			$attrs    .= ' data-pcft-scroll="' . esc_attr( $scroll_fx ) . '" data-pcft-speed="' . esc_attr( (string) $speed ) . '"';
+			$attrs    .= ' data-kmbkpe-scroll="' . esc_attr( $scroll_fx ) . '" data-kmbkpe-speed="' . esc_attr( (string) $speed ) . '"';
 		}
 
 		$hover_fx = isset( $item['hoverFx'] ) ? sanitize_key( (string) $item['hoverFx'] ) : 'none';
 		if ( '' !== $hover_fx && 'none' !== $hover_fx ) {
-			$classes[] = 'pcft-hfx-' . $hover_fx;
+			$classes[] = 'kmbkpe-hfx-' . $hover_fx;
 			if ( in_array( $hover_fx, array( 'magnetic', 'tilt-3d', 'spotlight' ), true ) ) {
-				$attrs .= ' data-pcft-hover="' . esc_attr( $hover_fx ) . '"';
+				$attrs .= ' data-kmbkpe-hover="' . esc_attr( $hover_fx ) . '"';
 			}
 		}
 
 		$itrig = isset( $item['intTrigger'] ) ? sanitize_key( (string) $item['intTrigger'] ) : 'none';
 		$iact  = isset( $item['intAction'] ) ? sanitize_key( (string) $item['intAction'] ) : 'none';
 		if ( '' !== $itrig && 'none' !== $itrig && '' !== $iact && 'none' !== $iact ) {
-			$attrs .= ' data-pcft-trigger="' . esc_attr( $itrig ) . '" data-pcft-action="' . esc_attr( $iact ) . '"';
+			$attrs .= ' data-kmbkpe-trigger="' . esc_attr( $itrig ) . '" data-kmbkpe-action="' . esc_attr( $iact ) . '"';
 			if ( ! empty( $item['intTarget'] ) ) {
-				$attrs .= ' data-pcft-target="' . esc_attr( (string) $item['intTarget'] ) . '"';
+				$attrs .= ' data-kmbkpe-target="' . esc_attr( (string) $item['intTarget'] ) . '"';
 			}
 			if ( ! empty( $item['intValue'] ) ) {
-				$attrs .= ' data-pcft-value="' . esc_attr( (string) $item['intValue'] ) . '"';
+				$attrs .= ' data-kmbkpe-value="' . esc_attr( (string) $item['intValue'] ) . '"';
 			}
 		}
 
 		if ( ! empty( $item['glass'] ) ) {
-			$classes[] = 'pcft-glass';
+			$classes[] = 'kmbkpe-glass';
 		}
 		if ( ! empty( $item['aurora'] ) ) {
-			$classes[] = 'pcft-aurora';
+			$classes[] = 'kmbkpe-aurora';
 		}
 		if ( ! empty( $item['noise'] ) ) {
-			$classes[] = 'pcft-noise';
+			$classes[] = 'kmbkpe-noise';
 		}
 		if ( ! empty( $item['ambientFloat'] ) ) {
-			$classes[] = 'pcft-float';
+			$classes[] = 'kmbkpe-float';
 		}
 		if ( ! empty( $item['gradientRing'] ) ) {
-			$classes[] = 'pcft-gradient-ring';
+			$classes[] = 'kmbkpe-gradient-ring';
 		}
 		if ( ! empty( $item['staggerChildren'] ) ) {
-			$classes[] = 'pcft-stagger-parent';
-			$attrs    .= ' data-pcft-stagger="80"';
+			$classes[] = 'kmbkpe-stagger-parent';
+			$attrs    .= ' data-kmbkpe-stagger="80"';
 		}
 		if ( ! empty( $item['stickyStack'] ) ) {
-			$classes[] = 'pcft-sticky-card';
+			$classes[] = 'kmbkpe-sticky-card';
 		}
 		if ( ! empty( $item['blendMode'] ) && 'normal' !== $item['blendMode'] ) {
-			$classes[] = 'pcft-blend-' . sanitize_key( (string) $item['blendMode'] );
+			$classes[] = 'kmbkpe-blend-' . sanitize_key( (string) $item['blendMode'] );
 		}
 		if ( ! empty( $item['shadow'] ) && 'none' !== $item['shadow'] ) {
-			$classes[] = 'pcft-shadow-' . sanitize_key( (string) $item['shadow'] );
+			$classes[] = 'kmbkpe-shadow-' . sanitize_key( (string) $item['shadow'] );
 		}
 
 		return array(
@@ -355,18 +355,18 @@ class Renderer {
 			'curve' => '<path d="M0,120 Q600,0 1200,120 Z" fill="' . $color . '"></path>',
 			'peaks' => '<polygon points="0,120 200,25 420,95 680,15 940,90 1200,30 1200,120" fill="' . $color . '"></polygon>',
 		);
-		return isset( $paths[ $shape ] ) ? '<div class="pcft-shape-divider pcft-shape-' . $pos . '" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none">' . $paths[ $shape ] . '</svg></div>' : '';
+		return isset( $paths[ $shape ] ) ? '<div class="kmbkpe-shape-divider kmbkpe-shape-' . $pos . '" aria-hidden="true"><svg viewBox="0 0 1200 120" preserveAspectRatio="none">' . $paths[ $shape ] . '</svg></div>' : '';
 	}
 
 	/**
 	 * Parse text with optional Pro dynamic smart tags filter.
 	 */
 	public static function parse_text( string $text ): string {
-		return (string) apply_filters( 'pagecraft_parse_text', $text, (int) get_the_ID() );
+		return (string) apply_filters( 'kmbk_page_engine_parse_text', $text, (int) get_the_ID() );
 	}
 
 	/**
-	 * Render an entire PageCraft layout tree to clean HTML.
+	 * Render an entire KMBK Page Engine layout tree to clean HTML.
 	 *
 	 * @param array<int, mixed> $tree Section tree.
 	 */
@@ -375,10 +375,10 @@ class Renderer {
 			return '';
 		}
 		$opts = Settings::get_options();
-		$html = '<div class="pcft-rendered-container">';
+		$html = '<div class="kmbkpe-rendered-container">';
 
 		foreach ( $tree as $section ) {
-			if ( ! is_array( $section ) || ! apply_filters( 'pagecraft_should_render_node', true, $section ) ) {
+			if ( ! is_array( $section ) || ! apply_filters( 'kmbk_page_engine_should_render_node', true, $section ) ) {
 				continue;
 			}
 			$sec_id     = isset( $section['id'] ) ? esc_attr( sanitize_html_class( (string) $section['id'] ) ) : '';
@@ -396,7 +396,7 @@ class Renderer {
 			$layout     = isset( $section['layout'] ) ? esc_attr( (string) $section['layout'] ) : 'block';
 			$cols       = isset( $section['columns'] ) ? max( 1, intval( $section['columns'] ) ) : 1;
 			$gap        = isset( $section['gap'] ) ? intval( $section['gap'] ) : 24;
-			$hide_mob   = ! empty( $section['hideOnMobile'] ) ? ' pcft-hide-mobile' : '';
+			$hide_mob   = ! empty( $section['hideOnMobile'] ) ? ' kmbkpe-hide-mobile' : '';
 			$cls_attr   = ! empty( $section['customClass'] ) ? ' ' . esc_attr( (string) $section['customClass'] ) : '';
 
 			$motion      = self::build_motion_attrs( $section );
@@ -411,7 +411,7 @@ class Renderer {
 
 			$inner_style = 'position: relative; z-index: 2;';
 			if ( 'boxed' === $width_mode ) {
-				$inner_style .= ' max-width: var(--pcft-container-width, ' . absint( $opts['container_width'] ) . 'px); margin-left: auto; margin-right: auto;';
+				$inner_style .= ' max-width: var(--kmbkpe-container-width, ' . absint( $opts['container_width'] ) . 'px); margin-left: auto; margin-right: auto;';
 			}
 			if ( 'grid' === $layout ) {
 				$inner_style .= " display: grid; grid-template-columns: repeat({$cols}, minmax(0, 1fr)); gap: {$gap}px; align-items: {$v_align};";
@@ -421,18 +421,18 @@ class Renderer {
 				$inner_style .= " display: flex; flex-direction: column; gap: {$gap}px;";
 			}
 
-			$html .= sprintf( '<section id="%s" class="pcft-section pcft-layout-%s%s%s%s" style="%s"%s>', $sec_id, $layout, $hide_mob, $motion_cls, $cls_attr, esc_attr( $outer_style ), $motion['attrs'] );
+			$html .= sprintf( '<section id="%s" class="kmbkpe-section kmbkpe-layout-%s%s%s%s" style="%s"%s>', $sec_id, $layout, $hide_mob, $motion_cls, $cls_attr, esc_attr( $outer_style ), $motion['attrs'] );
 			if ( $ken_burns ) {
-				$html .= '<div class="pcft-ken-burns-bg" style="background-image:url(\'' . $bg_image . '\');" aria-hidden="true"></div>';
+				$html .= '<div class="kmbkpe-ken-burns-bg" style="background-image:url(\'' . $bg_image . '\');" aria-hidden="true"></div>';
 			}
 			if ( ! empty( $section['shapeTop'] ) && 'none' !== $section['shapeTop'] ) {
 				$html .= self::render_shape_divider( (string) $section['shapeTop'], 'top', (string) ( $section['shapeTopColor'] ?? '#ffffff' ) );
 			}
 
-			$html .= sprintf( '<div class="pcft-section-inner pcft-layout-%s" style="%s">', $layout, esc_attr( $inner_style ) );
+			$html .= sprintf( '<div class="kmbkpe-section-inner kmbkpe-layout-%s" style="%s">', $layout, esc_attr( $inner_style ) );
 			if ( ! empty( $section['children'] ) && is_array( $section['children'] ) ) {
 				foreach ( $section['children'] as $el ) {
-					if ( is_array( $el ) && apply_filters( 'pagecraft_should_render_node', true, $el ) ) {
+					if ( is_array( $el ) && apply_filters( 'kmbk_page_engine_should_render_node', true, $el ) ) {
 						$html .= self::render_node_html( $el );
 					}
 				}
@@ -464,12 +464,12 @@ class Renderer {
 		$motion     = self::build_motion_attrs( $el );
 		$motion_cls = '' !== $motion['class'] ? ' ' . $motion['class'] : '';
 		$text_fx    = isset( $el['textFx'] ) ? sanitize_key( (string) $el['textFx'] ) : 'none';
-		$text_cls   = ( '' !== $text_fx && 'none' !== $text_fx ) ? ' pcft-tfx-' . $text_fx : '';
-		$text_attr  = in_array( $text_fx, array( 'split-words', 'split-chars', 'masked-line' ), true ) ? ' data-pcft-textfx="' . esc_attr( $text_fx ) . '"' : '';
+		$text_cls   = ( '' !== $text_fx && 'none' !== $text_fx ) ? ' kmbkpe-tfx-' . $text_fx : '';
+		$text_attr  = in_array( $text_fx, array( 'split-words', 'split-chars', 'masked-line' ), true ) ? ' data-kmbkpe-textfx="' . esc_attr( $text_fx ) . '"' : '';
 
-		// Allow PageCraft Pro (or third-party add-ons) to render custom block types cleanly.
+		// Allow KMBK Page Engine Pro (or third-party add-ons) to render custom block types cleanly.
 		$custom = (string) apply_filters(
-			'pagecraft_render_custom_element',
+			'kmbk_page_engine_render_custom_element',
 			'',
 			$el,
 			array(
@@ -504,12 +504,12 @@ class Renderer {
 				$inner = '';
 				if ( ! empty( $el['children'] ) && is_array( $el['children'] ) ) {
 					foreach ( $el['children'] as $child ) {
-						if ( is_array( $child ) && apply_filters( 'pagecraft_should_render_node', true, $child ) ) {
+						if ( is_array( $child ) && apply_filters( 'kmbk_page_engine_should_render_node', true, $child ) ) {
 							$inner .= self::render_node_html( $child );
 						}
 					}
 				}
-				return sprintf( '<div id="%1$s" class="pcft-container-node pcft-layout-%2$s%3$s%4$s" style="%5$s"%6$s>%7$s</div>', $el_id, $layout, $motion_cls, $cls_attr, esc_attr( $st ), $motion['attrs'], $inner );
+				return sprintf( '<div id="%1$s" class="kmbkpe-container-node kmbkpe-layout-%2$s%3$s%4$s" style="%5$s"%6$s>%7$s</div>', $el_id, $layout, $motion_cls, $cls_attr, esc_attr( $st ), $motion['attrs'], $inner );
 
 			case 'nav-menu':
 				$menu_slug = isset( $el['menuSlug'] ) ? sanitize_text_field( (string) $el['menuSlug'] ) : '';
@@ -519,16 +519,16 @@ class Renderer {
 				$wp_items  = '' !== $menu_slug ? wp_get_nav_menu_items( $menu_slug ) : false;
 				if ( is_array( $wp_items ) && ! empty( $wp_items ) ) {
 					foreach ( $wp_items as $mi ) {
-						$items_h .= '<a class="pcft-nav-link" href="' . esc_url( $mi->url ) . '" style="color:' . $color . ';">' . esc_html( $mi->title ) . '</a>';
+						$items_h .= '<a class="kmbkpe-nav-link" href="' . esc_url( $mi->url ) . '" style="color:' . $color . ';">' . esc_html( $mi->title ) . '</a>';
 					}
 				} else {
 					foreach ( array_filter( array_map( 'trim', (array) preg_split( '/\r\n|\r|\n/', $links_raw ) ) ) as $line ) {
 						$p        = explode( '|', $line, 2 );
-						$items_h .= '<a class="pcft-nav-link" href="' . esc_url( isset( $p[1] ) ? trim( $p[1] ) : '#' ) . '" style="color:' . $color . ';">' . esc_html( trim( $p[0] ) ) . '</a>';
+						$items_h .= '<a class="kmbkpe-nav-link" href="' . esc_url( isset( $p[1] ) ? trim( $p[1] ) : '#' ) . '" style="color:' . $color . ';">' . esc_html( trim( $p[0] ) ) . '</a>';
 					}
 				}
-				$nav_html = '<nav class="pcft-nav-menu" aria-label="' . esc_attr__( 'Site Navigation', 'pagecraft' ) . '"><button type="button" class="pcft-nav-burger" aria-label="' . esc_attr__( 'Toggle Menu', 'pagecraft' ) . '">&#9776;</button><div class="pcft-nav-links">' . $items_h . '</div></nav>';
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $nav_html );
+				$nav_html = '<nav class="kmbkpe-nav-menu" aria-label="' . esc_attr__( 'Site Navigation', 'kmbk-page-engine' ) . '"><button type="button" class="kmbkpe-nav-burger" aria-label="' . esc_attr__( 'Toggle Menu', 'kmbk-page-engine' ) . '">&#9776;</button><div class="kmbkpe-nav-links">' . $items_h . '</div></nav>';
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $nav_html );
 
 			case 'heading':
 				$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6' );
@@ -537,17 +537,17 @@ class Renderer {
 				$color        = isset( $el['color'] ) ? esc_attr( (string) $el['color'] ) : '#0f172a';
 				$size         = isset( $el['fontSize'] ) ? intval( $el['fontSize'] ) : 34;
 				$align        = isset( $el['align'] ) ? esc_attr( (string) $el['align'] ) : 'left';
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><%6$s class="pcft-heading%7$s" style="color:%8$s; font-size:%9$dpx; text-align:%10$s;"%11$s>%12$s</%6$s></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $tag, $text_cls, $color, $size, $align, $text_attr, $text );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><%6$s class="kmbkpe-heading%7$s" style="color:%8$s; font-size:%9$dpx; text-align:%10$s;"%11$s>%12$s</%6$s></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $tag, $text_cls, $color, $size, $align, $text_attr, $text );
 
 			case 'text':
 				$content = isset( $el['text'] ) ? wp_kses_post( self::parse_text( (string) $el['text'] ) ) : '';
 				$color   = isset( $el['color'] ) ? esc_attr( (string) $el['color'] ) : '#475569';
 				$size    = isset( $el['fontSize'] ) ? intval( $el['fontSize'] ) : 16;
 				$align   = isset( $el['align'] ) ? esc_attr( (string) $el['align'] ) : 'left';
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><div class="pcft-text%6$s" style="color:%7$s; font-size:%8$dpx; text-align:%9$s; line-height:1.7;"%10$s>%11$s</div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $text_cls, $color, $size, $align, $text_attr, $content );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><div class="kmbkpe-text%6$s" style="color:%7$s; font-size:%8$dpx; text-align:%9$s; line-height:1.7;"%10$s>%11$s</div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $text_cls, $color, $size, $align, $text_attr, $content );
 
 			case 'button':
-				$text     = isset( $el['text'] ) ? esc_html( self::parse_text( (string) $el['text'] ) ) : __( 'Get Started', 'pagecraft' );
+				$text     = isset( $el['text'] ) ? esc_html( self::parse_text( (string) $el['text'] ) ) : __( 'Get Started', 'kmbk-page-engine' );
 				$url      = isset( $el['url'] ) ? esc_url( (string) $el['url'] ) : '#';
 				$bg       = isset( $el['bg'] ) ? esc_attr( (string) $el['bg'] ) : '#4f46e5';
 				$c        = isset( $el['color'] ) ? esc_attr( (string) $el['color'] ) : '#ffffff';
@@ -555,29 +555,29 @@ class Renderer {
 				$size     = isset( $el['fontSize'] ) ? intval( $el['fontSize'] ) : 15;
 				$align    = isset( $el['align'] ) ? esc_attr( (string) $el['align'] ) : 'left';
 				$btn_fill = isset( $el['btnFill'] ) ? sanitize_key( (string) $el['btnFill'] ) : 'none';
-				$icon_nud = ! empty( $el['iconNudge'] ) ? ' pcft-btn-nudge' : '';
-				$fill_cls = ( '' !== $btn_fill && 'none' !== $btn_fill ) ? ' pcft-btn-fill-' . $btn_fill : '';
-				$arrow    = ! empty( $el['iconNudge'] ) ? ' <span class="pcft-btn-arrow" aria-hidden="true">&rarr;</span>' : '';
-				return sprintf( '<div id="%1$s" class="pcft-btn-wrap%2$s%3$s" style="%4$s text-align:%5$s;"%6$s><a href="%7$s" class="pcft-button%8$s%9$s" style="--pcft-btn-bg:%10$s; background-color:%10$s; color:%11$s; font-size:%12$dpx; border-radius:%13$dpx; padding:12px 24px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:600;"><span>%14$s</span>%15$s</a></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $align, $motion['attrs'], $url, $fill_cls, $icon_nud, $bg, $c, $size, $rad, $text, $arrow );
+				$icon_nud = ! empty( $el['iconNudge'] ) ? ' kmbkpe-btn-nudge' : '';
+				$fill_cls = ( '' !== $btn_fill && 'none' !== $btn_fill ) ? ' kmbkpe-btn-fill-' . $btn_fill : '';
+				$arrow    = ! empty( $el['iconNudge'] ) ? ' <span class="kmbkpe-btn-arrow" aria-hidden="true">&rarr;</span>' : '';
+				return sprintf( '<div id="%1$s" class="kmbkpe-btn-wrap%2$s%3$s" style="%4$s text-align:%5$s;"%6$s><a href="%7$s" class="kmbkpe-button%8$s%9$s" style="--kmbkpe-btn-bg:%10$s; background-color:%10$s; color:%11$s; font-size:%12$dpx; border-radius:%13$dpx; padding:12px 24px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:600;"><span>%14$s</span>%15$s</a></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $align, $motion['attrs'], $url, $fill_cls, $icon_nud, $bg, $c, $size, $rad, $text, $arrow );
 
 			case 'image':
-				$src      = ! empty( $el['src'] ) ? esc_url( (string) $el['src'] ) : esc_url( PAGECRAFT_URL . 'assets/img/placeholder.svg' );
+				$src      = ! empty( $el['src'] ) ? esc_url( (string) $el['src'] ) : esc_url( KMBK_PAGE_ENGINE_URL . 'assets/img/placeholder.svg' );
 				$hover_im = ! empty( $el['hoverSrc'] ) ? esc_url( (string) $el['hoverSrc'] ) : '';
-				$alt      = isset( $el['alt'] ) ? esc_attr( (string) $el['alt'] ) : __( 'Image', 'pagecraft' );
+				$alt      = isset( $el['alt'] ) ? esc_attr( (string) $el['alt'] ) : __( 'Image', 'kmbk-page-engine' );
 				$rad      = isset( $el['radius'] ) ? intval( $el['radius'] ) : 12;
 				$align    = isset( $el['align'] ) ? esc_attr( (string) $el['align'] ) : 'left';
 				$mask     = isset( $el['mask'] ) ? sanitize_key( (string) $el['mask'] ) : 'none';
-				$mask_cls = ( '' !== $mask && 'none' !== $mask ) ? ' pcft-mask-' . $mask : '';
-				$lb_attr  = ! empty( $el['lightbox'] ) ? ' data-pcft-lightbox="1"' : '';
-				$blur_cls = ! empty( $el['blurUp'] ) ? ' pcft-blur-up' : '';
-				$swap_img = '' !== $hover_im ? '<img class="pcft-img-hover-swap" src="' . $hover_im . '" alt="' . $alt . '"' . $lazy_attr . ' />' : '';
-				$swap_cls = '' !== $hover_im ? ' pcft-has-swap' : '';
-				return sprintf( '<div id="%1$s" class="pcft-image-wrap%2$s%3$s" style="%4$s text-align:%5$s;"%6$s><div class="pcft-img-frame%7$s%8$s" style="border-radius:%9$dpx;"%10$s><img class="pcft-img-main%11$s" src="%12$s" alt="%13$s"%14$s />%15$s</div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $align, $motion['attrs'], $mask_cls, $swap_cls, $rad, $lb_attr, $blur_cls, $src, $alt, $lazy_attr, $swap_img );
+				$mask_cls = ( '' !== $mask && 'none' !== $mask ) ? ' kmbkpe-mask-' . $mask : '';
+				$lb_attr  = ! empty( $el['lightbox'] ) ? ' data-kmbkpe-lightbox="1"' : '';
+				$blur_cls = ! empty( $el['blurUp'] ) ? ' kmbkpe-blur-up' : '';
+				$swap_img = '' !== $hover_im ? '<img class="kmbkpe-img-hover-swap" src="' . $hover_im . '" alt="' . $alt . '"' . $lazy_attr . ' />' : '';
+				$swap_cls = '' !== $hover_im ? ' kmbkpe-has-swap' : '';
+				return sprintf( '<div id="%1$s" class="kmbkpe-image-wrap%2$s%3$s" style="%4$s text-align:%5$s;"%6$s><div class="kmbkpe-img-frame%7$s%8$s" style="border-radius:%9$dpx;"%10$s><img class="kmbkpe-img-main%11$s" src="%12$s" alt="%13$s"%14$s />%15$s</div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $align, $motion['attrs'], $mask_cls, $swap_cls, $rad, $lb_attr, $blur_cls, $src, $alt, $lazy_attr, $swap_img );
 
 			case 'image-slider':
 				$lines = array_values( array_filter( array_map( 'trim', (array) preg_split( '/\r\n|\r|\n/', (string) ( $el['slides'] ?? '' ) ) ) ) );
 				if ( empty( $lines ) ) {
-					$lines = array( PAGECRAFT_URL . 'assets/img/placeholder.svg | Sample Slide' );
+					$lines = array( KMBK_PAGE_ENGINE_URL . 'assets/img/placeholder.svg | Sample Slide' );
 				}
 				$height = isset( $el['height'] ) ? max( 160, intval( $el['height'] ) ) : 380;
 				$rad    = isset( $el['radius'] ) ? intval( $el['radius'] ) : 14;
@@ -589,34 +589,34 @@ class Renderer {
 					$p   = explode( '|', $line, 2 );
 					$act = 0 === $idx ? ' is-active' : '';
 					$cap = isset( $p[1] ) ? esc_html( trim( $p[1] ) ) : '';
-					$sh .= '<div class="pcft-slide' . $act . '" style="height:' . $height . 'px;"><img src="' . esc_url( trim( $p[0] ) ) . '" alt="' . $cap . '"' . $lazy_attr . ' />' . ( '' !== $cap ? '<div class="pcft-slide-caption">' . $cap . '</div>' : '' ) . '</div>';
-					$dh .= '<button type="button" class="pcft-slider-dot' . $act . '" data-index="' . $idx . '"></button>';
+					$sh .= '<div class="kmbkpe-slide' . $act . '" style="height:' . $height . 'px;"><img src="' . esc_url( trim( $p[0] ) ) . '" alt="' . $cap . '"' . $lazy_attr . ' />' . ( '' !== $cap ? '<div class="kmbkpe-slide-caption">' . $cap . '</div>' : '' ) . '</div>';
+					$dh .= '<button type="button" class="kmbkpe-slider-dot' . $act . '" data-index="' . $idx . '"></button>';
 				}
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><div class="pcft-slider" data-autoplay="%6$s" data-interval="%7$d" style="border-radius:%8$dpx;"><div class="pcft-slides-track">%9$s</div><button type="button" class="pcft-slider-prev" aria-label="Previous">&#10094;</button><button type="button" class="pcft-slider-next" aria-label="Next">&#10095;</button><div class="pcft-slider-dots">%10$s</div></div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $auto, $intv, $rad, $sh, $dh );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><div class="kmbkpe-slider" data-autoplay="%6$s" data-interval="%7$d" style="border-radius:%8$dpx;"><div class="kmbkpe-slides-track">%9$s</div><button type="button" class="kmbkpe-slider-prev" aria-label="Previous">&#10094;</button><button type="button" class="kmbkpe-slider-next" aria-label="Next">&#10095;</button><div class="kmbkpe-slider-dots">%10$s</div></div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $auto, $intv, $rad, $sh, $dh );
 
 			case 'tabs':
 				$lines = array_values( array_filter( array_map( 'trim', (array) preg_split( '/\r\n|\r|\n/', (string) ( $el['items'] ?? "Overview | Add your first tab description here.\nDetails | Add additional details in this second tab." ) ) ) ) );
-				$nav   = '<div class="pcft-tabs-nav">';
-				$panes = '<div class="pcft-tabs-panes">';
+				$nav   = '<div class="kmbkpe-tabs-nav">';
+				$panes = '<div class="kmbkpe-tabs-panes">';
 				foreach ( $lines as $i => $line ) {
 					$p      = explode( '|', $line, 2 );
 					$act    = 0 === $i ? ' is-active' : '';
-					$nav   .= '<button type="button" class="pcft-tab-btn' . $act . '" data-tab="' . $i . '">' . esc_html( trim( $p[0] ) ) . '</button>';
-					$panes .= '<div class="pcft-tab-pane' . $act . '" data-tab="' . $i . '">' . wp_kses_post( isset( $p[1] ) ? trim( $p[1] ) : '' ) . '</div>';
+					$nav   .= '<button type="button" class="kmbkpe-tab-btn' . $act . '" data-tab="' . $i . '">' . esc_html( trim( $p[0] ) ) . '</button>';
+					$panes .= '<div class="kmbkpe-tab-pane' . $act . '" data-tab="' . $i . '">' . wp_kses_post( isset( $p[1] ) ? trim( $p[1] ) : '' ) . '</div>';
 				}
 				$nav   .= '</div>';
 				$panes .= '</div>';
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><div class="pcft-tabs">%6$s%7$s</div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $nav, $panes );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><div class="kmbkpe-tabs">%6$s%7$s</div></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $nav, $panes );
 
 			case 'accordion':
 				$lines = array_values( array_filter( array_map( 'trim', (array) preg_split( '/\r\n|\r|\n/', (string) ( $el['items'] ?? "How does this work? | Click any question to expand the answer.\nCan I customize the colors? | Yes — open the Design tab on the left." ) ) ) ) );
-				$acc   = '<div class="pcft-accordion">';
+				$acc   = '<div class="kmbkpe-accordion">';
 				foreach ( $lines as $idx => $line ) {
 					$p    = explode( '|', $line, 2 );
-					$acc .= '<div class="pcft-acc-item' . ( 0 === $idx ? ' is-open' : '' ) . '" style="background:' . esc_attr( (string) ( $el['bg'] ?? '#ffffff' ) ) . '; color:' . esc_attr( (string) ( $el['color'] ?? '#0f172a' ) ) . ';"><button type="button" class="pcft-acc-trigger"><span>' . esc_html( trim( $p[0] ) ) . '</span><span class="pcft-acc-icon">+</span></button><div class="pcft-acc-panel"><div class="pcft-acc-panel-inner">' . wp_kses_post( isset( $p[1] ) ? trim( $p[1] ) : '' ) . '</div></div></div>';
+					$acc .= '<div class="kmbkpe-acc-item' . ( 0 === $idx ? ' is-open' : '' ) . '" style="background:' . esc_attr( (string) ( $el['bg'] ?? '#ffffff' ) ) . '; color:' . esc_attr( (string) ( $el['color'] ?? '#0f172a' ) ) . ';"><button type="button" class="kmbkpe-acc-trigger"><span>' . esc_html( trim( $p[0] ) ) . '</span><span class="kmbkpe-acc-icon">+</span></button><div class="kmbkpe-acc-panel"><div class="kmbkpe-acc-panel-inner">' . wp_kses_post( isset( $p[1] ) ? trim( $p[1] ) : '' ) . '</div></div></div>';
 				}
 				$acc .= '</div>';
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $acc );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], $acc );
 
 			case 'map':
 				$lat  = isset( $el['lat'] ) ? (float) $el['lat'] : 49.0333;
@@ -624,23 +624,23 @@ class Renderer {
 				$h    = isset( $el['height'] ) ? max( 180, intval( $el['height'] ) ) : 340;
 				$bbox = sprintf( '%F,%F,%F,%F', $lng - 0.03, $lat - 0.02, $lng + 0.03, $lat + 0.02 );
 				$src  = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlencode( $bbox ) . '&layer=mapnik&marker=' . rawurlencode( $lat . ',' . $lng );
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><iframe class="pcft-map-frame" src="%6$s" style="width:100%%;height:%7$dpx;border:0;border-radius:12px;" loading="lazy"></iframe></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( $src ), $h );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><iframe class="kmbkpe-map-frame" src="%6$s" style="width:100%%;height:%7$dpx;border:0;border-radius:12px;" loading="lazy"></iframe></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( $src ), $h );
 
 			case 'file-download':
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><a class="pcft-download-btn" href="%6$s" download><span>&#11015; %7$s</span></a></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( (string) ( $el['fileUrl'] ?? '#' ) ), esc_html( (string) ( $el['label'] ?? __( 'Download File', 'pagecraft' ) ) ) );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><a class="kmbkpe-download-btn" href="%6$s" download><span>&#11015; %7$s</span></a></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( (string) ( $el['fileUrl'] ?? '#' ) ), esc_html( (string) ( $el['label'] ?? __( 'Download File', 'kmbk-page-engine' ) ) ) );
 
 			case 'shortcode':
 				$sc_raw = isset( $el['shortcode'] ) ? trim( (string) $el['shortcode'] ) : '';
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap pcft-shortcode-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], '' !== $sc_raw ? do_shortcode( $sc_raw ) : '' );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap kmbkpe-shortcode-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], '' !== $sc_raw ? do_shortcode( $sc_raw ) : '' );
 
 			case 'custom-code':
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap pcft-custom-html-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], wp_kses_post( (string) ( $el['code'] ?? '' ) ) );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap kmbkpe-custom-html-wrap%2$s%3$s" style="%4$s"%5$s>%6$s</div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], wp_kses_post( (string) ( $el['code'] ?? '' ) ) );
 
 			case 'divider':
-				return sprintf( '<div id="%1$s" class="pcft-el-wrap%2$s%3$s" style="%4$s"%5$s><hr class="pcft-divider" style="border:0; border-top:%6$dpx %7$s %8$s; margin:12px 0;" /></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], max( 1, intval( $el['thickness'] ?? 1 ) ), esc_attr( (string) ( $el['lineStyle'] ?? 'solid' ) ), esc_attr( (string) ( $el['color'] ?? '#e2e8f0' ) ) );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><hr class="kmbkpe-divider" style="border:0; border-top:%6$dpx %7$s %8$s; margin:12px 0;" /></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], max( 1, intval( $el['thickness'] ?? 1 ) ), esc_attr( (string) ( $el['lineStyle'] ?? 'solid' ) ), esc_attr( (string) ( $el['color'] ?? '#e2e8f0' ) ) );
 
 			case 'spacer':
-				return sprintf( '<div id="%1$s" class="pcft-spacer%2$s%3$s" style="%4$s height:%5$dpx;"%6$s></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), intval( $el['height'] ?? 40 ), $motion['attrs'] );
+				return sprintf( '<div id="%1$s" class="kmbkpe-spacer%2$s%3$s" style="%4$s height:%5$dpx;"%6$s></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), intval( $el['height'] ?? 40 ), $motion['attrs'] );
 
 			default:
 				return '';
