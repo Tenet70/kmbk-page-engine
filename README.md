@@ -2,23 +2,25 @@
 
 An open, calm, and fast visual page builder for WordPress — built with an airy studio interface, plain-English controls anyone can understand, zero external bloat, and a clean Free + Pro add-on architecture.
 
-## Free Core Features
+## Free Core Features (v1.1.0)
 
-- **Open, Elegant Visual Studio:** Light-first architectural studio canvas (plus 1-click Dark Studio toggle), clean floating glass top bar, integrated **Add Blocks / Edit Selected** sidebar, slide-over **Layers** outline, Undo/Redo, and Quick Search (`Ctrl+K`).
-- **Plain-English Experience:** No developer jargon — clear **Content**, **Design**, **Animate**, and **More** tabs with helpful tips.
-- **16 Essential Blocks:** Section, Group / Box, 2-Column Row, Heading, Paragraph, Button, Navigation Menu, Image (with built-in Media Picker + Upload), Photo Slider, Tabs, FAQ / Accordion, Location Map, File Download, Divider Line, Blank Space, Shortcode, and Embed / HTML.
-- **Responsive by Default:** Switch between **Desktop**, **Tablet**, and **Phone** previews to adjust columns, padding, text sizes, and visibility per device.
-- **Brand Styles & Starter Layouts:** Define site-wide colors, Google Fonts, and reusable style presets, and insert ready-made Hero, 3-Column Feature, Split Story, FAQ, and CTA sections.
-- **Page History & Portability:** Automatic 15-version Page History snapshots, Backup / Import JSON, 1-click Import Existing WordPress Content, and automatic HTML sync for SEO.
+- **Open, Elegant Visual Studio:** Light-first architectural studio canvas (plus 1-click Dark Studio toggle), clean floating glass top bar, integrated **Add Blocks / Edit Selected** sidebar, slide-over **Layers** outline, Undo/Redo, **Copy / Paste Style** (`Ctrl+Shift+C` / `Ctrl+Shift+V`), **Right-Click Context Menu**, **Floating Inline Rich-Text Toolbar**, and Quick Search (`Ctrl+K`).
+- **Page Layout Templates:** Switch any page between **Theme Default**, **Full-Width**, and **Blank Canvas** (ideal for landing pages without theme header/footer clutter).
+- **26 Ready-to-Use Free Blocks:** Section, Group / Box, 2/3/4-Column Rows, Heading, Paragraph, Button, **Icon Box** (24 built-in inline SVGs), **Icon Checklist**, **Pricing Card** (with Monthly/Yearly toggle), **Testimonial**, **Progress Bar**, **Social & Share Buttons**, **Auto Table of Contents**, Navigation Menu, Image (with built-in Media Picker + Upload & Lightbox), **Video** (YouTube/Vimeo click-to-play lazy facade + MP4), **Photo Gallery** (with prev/next lightbox), Photo Slider, Tabs, FAQ / Accordion, Location Map, File Download, Divider Line, Blank Space, Shortcode, and Embed / HTML.
+- **Full Responsive Design Controls:** Independent **Top / Right / Bottom / Left** Padding & Margin, complete Typography controls (font family, weight, line-height, letter-spacing, transform, max-width), Gradients, Overlays, Ambient Background Video, Custom CSS Grid tracks, Sticky positioning, Z-Index, Per-Device Visibility (Desktop / Tablet / Phone), Mobile Reverse Column Order, and rich Hover / Focus states.
+- **Performance & GDPR Ready:** Conditional per-page asset loading (loads zero CSS/JS on non-builder pages) and **Self-Hosted Local Google Fonts** (automatically caches Google Fonts locally in `wp-content/uploads/kmbk-page-engine/fonts/` for zero external font requests).
+- **12 Starter Sections & Full-Page Layouts:** Hero, 3-Col Highlights, Photo + Story Split, 3-Tier Pricing Table, Testimonials Grid, Team Cards, Contact + Map Split, FAQ, Dark CTA, plus 1-click **Full SaaS Landing Page** and **Local Business Homepage** templates.
+- **Page History & Portability:** Automatic 15-version Page History snapshots, Backup / Import JSON, 1-click Import Existing WordPress Content, automatic legacy PageCraft meta migration, and automatic HTML sync for SEO.
 
 ## Optional Add-On: KMBK Page Engine Pro
 
 Install the companion **KMBK Page Engine Pro** add-on alongside KMBK Page Engine Core to add:
 
-- **Theme Builder & Popups:** Global Site Headers & Footers, Single/Archive/404/Search/WooCommerce templates, Popups (Delay / Exit Intent / Click), Saved Synced Blocks, and Coming Soon / Maintenance Mode.
-- **Dynamic Content & Store Grids:** Filterable Blog Posts Grid (live search, category buttons, Load More), WooCommerce Store Products Grid, Dynamic Smart Tags (`{site_name}`, `{post_title}`, `{meta:...}`, `{acf:...}`), and Visibility & Click Actions.
-- **Contact & Lead Forms:** Custom fields, spam honeypot, file uploads, email notifications, webhooks, and frontend post submissions.
-- **7 Pro Showcase & Motion Blocks:** Before & After Image Slider, Animated Headline, Feature Card, Scrolling Banner, Animated Number Counter, Animated Line Art, and Live Clock, plus Section Decorative Edge Dividers.
+- **Full-Site Theme Builder & Popups:** Sticky & Transparent Site Headers, Footers, automatic Theme Header/Footer replacement, Include/Exclude Display Conditions, Single/Archive/404/Search/WooCommerce templates, Popups (Delay / Exit Intent / Scroll Depth % / Inactivity / Click + Modal, Slide-In, Top Bar & Fullscreen styles + Cooldown days), Saved Synced Blocks, and Coming Soon / Maintenance Mode.
+- **Single-Post & WooCommerce Blocks:** Dynamic **Post Content**, **Featured Image**, **Post Meta Bar**, **Post Comments**, **Breadcrumbs**, **Store Products Grid** (category/sale/featured/sort filters + AJAX Add to Cart), **WooCommerce Single Product**, and **Mini Cart Button**.
+- **Dynamic Content & Advanced Visibility:** Filterable CPT & Blog Posts Grid (auto-detects CPT taxonomies), expanded Smart Tags (`{site_name}`, `{post_title}`, `{post_url}`, `{featured_image}`, `{woo_price}`, `{woo_cart_count}`, `{meta:...}`, `{acf:...}`), and Conditional Visibility Rules (user roles, date schedules, URL query params, WooCommerce cart state, post meta / ACF values).
+- **Hardened Contact & Lead Forms + Inbox:** Server-verified form settings, **Form Submissions Admin Inbox** with search & **CSV Export**, Select/Radio/Checkbox/Consent/Hidden fields, custom recipient/subject/Reply-To, visitor confirmation autoresponder, post-submit redirect, optional **Cloudflare Turnstile** protection, file uploads (whitelist + size cap), webhooks, and frontend post submissions.
+- **8 Pro Showcase & Motion Blocks:** Before & After Image Slider, Animated Headline, Feature Card, Scrolling Banner, Animated Number Counter, Animated Line Art, Live Clock, and **Countdown Timer** (fixed or evergreen), plus Section Decorative Edge Dividers.
 - **Site & Developer Tools:** Image Health Check, Safe SVG Uploads, Site-Wide Custom Code (CSS / Head / Footer), and REST API (`kmbk-page-engine/v1/*`).
 
 ## License

@@ -78,6 +78,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<span><?php esc_html_e( 'Brand', 'kmbk-page-engine' ); ?></span>
 			</button>
 
+			<select id="kmbkpe-page-template" class="kmbkpe-tpl-select" title="<?php esc_attr_e( 'Page Layout Template', 'kmbk-page-engine' ); ?>" aria-label="<?php esc_attr_e( 'Page Layout Template', 'kmbk-page-engine' ); ?>">
+				<option value="default"><?php esc_html_e( 'Theme Default', 'kmbk-page-engine' ); ?></option>
+				<option value="kmbkpe-fullwidth"><?php esc_html_e( 'Full-Width', 'kmbk-page-engine' ); ?></option>
+				<option value="kmbkpe-canvas"><?php esc_html_e( 'Blank Canvas', 'kmbk-page-engine' ); ?></option>
+			</select>
+
 			<button type="button" class="kmbkpe-ghost-btn" id="kmbkpe-open-templates" title="<?php esc_attr_e( 'Insert Ready-Made Starter Sections', 'kmbk-page-engine' ); ?>">
 				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
 				<span><?php esc_html_e( 'Layouts', 'kmbk-page-engine' ); ?></span>
@@ -168,6 +174,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<span class="kmbkpe-bp-indicator" id="kmbkpe-bp-badge"><?php esc_html_e( 'Editing Desktop', 'kmbk-page-engine' ); ?></span>
 					</div>
 					<div class="kmbkpe-inspect-actions" id="kmbkpe-inspect-actions">
+						<button type="button" class="kmbkpe-tool-btn" id="kmbkpe-copy-style" title="<?php esc_attr_e( 'Copy Style (Ctrl+Shift+C)', 'kmbk-page-engine' ); ?>">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+						</button>
+						<button type="button" class="kmbkpe-tool-btn" id="kmbkpe-paste-style" title="<?php esc_attr_e( 'Paste Style (Ctrl+Shift+V)', 'kmbk-page-engine' ); ?>" disabled>
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+						</button>
 						<?php if ( kmbk_page_engine()->has_feature( 'theme_builder' ) ) : ?>
 							<button type="button" class="kmbkpe-tool-btn" id="kmbkpe-save-as-comp" title="<?php esc_attr_e( 'Save as Reusable Synced Block', 'kmbk-page-engine' ); ?>">
 								<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
@@ -220,6 +232,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<!-- Floating Toast Notification -->
 	<div id="kmbkpe-toast" class="kmbkpe-toast" role="status" aria-live="polite" hidden></div>
+
+	<!-- Floating Inline Rich-Text Formatting Toolbar -->
+	<div id="kmbkpe-inline-toolbar" class="kmbkpe-inline-toolbar" role="toolbar" aria-label="<?php esc_attr_e( 'Text Formatting', 'kmbk-page-engine' ); ?>" hidden>
+		<button type="button" data-cmd="bold" title="<?php esc_attr_e( 'Bold', 'kmbk-page-engine' ); ?>"><strong>B</strong></button>
+		<button type="button" data-cmd="italic" title="<?php esc_attr_e( 'Italic', 'kmbk-page-engine' ); ?>"><em>I</em></button>
+		<button type="button" data-cmd="underline" title="<?php esc_attr_e( 'Underline', 'kmbk-page-engine' ); ?>"><u>U</u></button>
+		<button type="button" data-cmd="strikeThrough" title="<?php esc_attr_e( 'Strikethrough', 'kmbk-page-engine' ); ?>"><s>S</s></button>
+		<button type="button" data-cmd="createLink" title="<?php esc_attr_e( 'Insert Link', 'kmbk-page-engine' ); ?>">🔗</button>
+		<button type="button" data-cmd="removeFormat" title="<?php esc_attr_e( 'Clear Formatting', 'kmbk-page-engine' ); ?>">✕</button>
+	</div>
+
+	<!-- Right-Click Context Menu -->
+	<div id="kmbkpe-ctx-menu" class="kmbkpe-ctx-menu" role="menu" hidden>
+		<button type="button" class="kmbkpe-ctx-item" data-act="edit"><?php esc_html_e( 'Edit Block', 'kmbk-page-engine' ); ?></button>
+		<button type="button" class="kmbkpe-ctx-item" data-act="duplicate"><?php esc_html_e( 'Duplicate', 'kmbk-page-engine' ); ?></button>
+		<div class="kmbkpe-menu-sep"></div>
+		<button type="button" class="kmbkpe-ctx-item" data-act="copy-style"><?php esc_html_e( 'Copy Style', 'kmbk-page-engine' ); ?></button>
+		<button type="button" class="kmbkpe-ctx-item" data-act="paste-style"><?php esc_html_e( 'Paste Style', 'kmbk-page-engine' ); ?></button>
+		<div class="kmbkpe-menu-sep"></div>
+		<button type="button" class="kmbkpe-ctx-item" data-act="move-up"><?php esc_html_e( 'Move Up', 'kmbk-page-engine' ); ?></button>
+		<button type="button" class="kmbkpe-ctx-item" data-act="move-down"><?php esc_html_e( 'Move Down', 'kmbk-page-engine' ); ?></button>
+		<div class="kmbkpe-menu-sep"></div>
+		<button type="button" class="kmbkpe-ctx-item is-danger" data-act="delete"><?php esc_html_e( 'Delete', 'kmbk-page-engine' ); ?></button>
+	</div>
 
 	<!-- Built-in Media Library Picker Modal -->
 	<div class="kmbkpe-modal-overlay" id="kmbkpe-media-modal">
@@ -340,6 +376,54 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 				<div class="kmbkpe-tpl-card">
 					<div>
+						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Pricing', 'kmbk-page-engine' ); ?></span>
+						<h4><?php esc_html_e( '3-Tier Pricing Table', 'kmbk-page-engine' ); ?></h4>
+						<p><?php esc_html_e( 'Starter, Popular Pro, and Enterprise cards with monthly/yearly toggle and feature checklists.', 'kmbk-page-engine' ); ?></p>
+					</div>
+					<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="pricing"><?php esc_html_e( 'Add Pricing Table', 'kmbk-page-engine' ); ?></button>
+				</div>
+				<div class="kmbkpe-tpl-card">
+					<div>
+						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Social Proof', 'kmbk-page-engine' ); ?></span>
+						<h4><?php esc_html_e( 'Customer Testimonials Grid', 'kmbk-page-engine' ); ?></h4>
+						<p><?php esc_html_e( 'Three 5-star customer review cards with quotes, names, and roles.', 'kmbk-page-engine' ); ?></p>
+					</div>
+					<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="testimonials"><?php esc_html_e( 'Add Testimonials', 'kmbk-page-engine' ); ?></button>
+				</div>
+				<div class="kmbkpe-tpl-card">
+					<div>
+						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Team', 'kmbk-page-engine' ); ?></span>
+						<h4><?php esc_html_e( 'Team & About Cards', 'kmbk-page-engine' ); ?></h4>
+						<p><?php esc_html_e( 'Three clean member bio cards with circular avatars, titles, and social links.', 'kmbk-page-engine' ); ?></p>
+					</div>
+					<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="team"><?php esc_html_e( 'Add Team Section', 'kmbk-page-engine' ); ?></button>
+				</div>
+				<div class="kmbkpe-tpl-card">
+					<div>
+						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Contact', 'kmbk-page-engine' ); ?></span>
+						<h4><?php esc_html_e( 'Contact Details + Map Split', 'kmbk-page-engine' ); ?></h4>
+						<p><?php esc_html_e( 'Two-column contact info checklist paired with an embedded interactive location map.', 'kmbk-page-engine' ); ?></p>
+					</div>
+					<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="contact"><?php esc_html_e( 'Add Contact Split', 'kmbk-page-engine' ); ?></button>
+				</div>
+				<div class="kmbkpe-tpl-card">
+					<div>
+						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Full Page', 'kmbk-page-engine' ); ?></span>
+						<h4><?php esc_html_e( 'SaaS Product Landing Page', 'kmbk-page-engine' ); ?></h4>
+						<p><?php esc_html_e( 'Complete multi-section page: Hero, 3-Col Highlights, Pricing Table, Testimonials, FAQ, and Dark CTA.', 'kmbk-page-engine' ); ?></p>
+					</div>
+					<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="full-saas"><?php esc_html_e( 'Insert Full SaaS Page', 'kmbk-page-engine' ); ?></button>
+				</div>
+				<div class="kmbkpe-tpl-card">
+					<div>
+						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Full Page', 'kmbk-page-engine' ); ?></span>
+						<h4><?php esc_html_e( 'Local Business Homepage', 'kmbk-page-engine' ); ?></h4>
+						<p><?php esc_html_e( 'Complete local service homepage: Hero, Story Split, Services Grid, Testimonials, and Contact Map.', 'kmbk-page-engine' ); ?></p>
+					</div>
+					<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="full-local"><?php esc_html_e( 'Insert Business Page', 'kmbk-page-engine' ); ?></button>
+				</div>
+				<div class="kmbkpe-tpl-card">
+					<div>
 						<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Questions', 'kmbk-page-engine' ); ?></span>
 						<h4><?php esc_html_e( 'Clean FAQ Section', 'kmbk-page-engine' ); ?></h4>
 						<p><?php esc_html_e( 'Heading paired with a smooth expandable accordion to answer common visitor questions.', 'kmbk-page-engine' ); ?></p>
@@ -362,6 +446,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<p><?php esc_html_e( '3-column live blog posts grid with search, category filters, and Load More.', 'kmbk-page-engine' ); ?></p>
 						</div>
 						<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="query"><?php esc_html_e( 'Add Blog Grid', 'kmbk-page-engine' ); ?></button>
+					</div>
+					<div class="kmbkpe-tpl-card">
+						<div>
+							<span class="kmbkpe-tpl-tag"><?php esc_html_e( 'Pro · WooCommerce', 'kmbk-page-engine' ); ?></span>
+							<h4><?php esc_html_e( 'Featured Store Showcase', 'kmbk-page-engine' ); ?></h4>
+							<p><?php esc_html_e( 'Heading + live WooCommerce product grid ready for instant shopping.', 'kmbk-page-engine' ); ?></p>
+						</div>
+						<button type="button" class="kmbkpe-btn-primary kmbkpe-btn-insert" data-tpl="store"><?php esc_html_e( 'Add Store Grid', 'kmbk-page-engine' ); ?></button>
 					</div>
 				<?php endif; ?>
 			</div>

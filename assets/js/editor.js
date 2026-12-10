@@ -36,8 +36,21 @@
 		spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>',
 		cart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
 		form: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>',
-		grid: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>'
+		grid: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+		list: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+		price: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 8v8M9.5 10.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.5-2.5 1.5-2.5.5-2.5 1.5 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg>',
+		quote: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>',
+		bar: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="3"/><rect x="3" y="9" width="12" height="6" rx="3" fill="currentColor"/></svg>',
+		share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+		video: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 16 12 10 15 10 9" fill="currentColor"/></svg>',
+		clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>'
 	};
+
+	var ICON_CHOICES = [
+		'check', 'star', 'bolt', 'shield', 'heart', 'rocket', 'globe', 'mail',
+		'phone', 'map-pin', 'clock', 'lock', 'users', 'award', 'layers', 'code',
+		'sparkles', 'chart', 'arrow-right', 'play', 'x', 'facebook', 'instagram', 'linkedin', 'youtube'
+	];
 
 	var FRIENDLY_NAMES = {
 		section: 'Section',
@@ -47,7 +60,16 @@
 		heading: 'Heading',
 		text: 'Paragraph',
 		button: 'Button',
+		'icon-box': 'Icon Box',
+		'icon-list': 'Icon Checklist',
+		'pricing-table': 'Pricing Card',
+		testimonial: 'Testimonial',
+		'progress-bar': 'Progress Bar',
+		'social-links': 'Social & Share',
+		toc: 'Table of Contents',
 		image: 'Image',
+		video: 'Video',
+		gallery: 'Photo Gallery',
 		'image-slider': 'Photo Slider',
 		tabs: 'Tabs',
 		accordion: 'FAQ / Accordion',
@@ -59,6 +81,14 @@
 		'custom-code': 'Embed / HTML',
 		'query-loop': 'Blog Posts Grid',
 		'woo-grid': 'Store Products Grid',
+		'woo-single-product': 'WooCommerce Product',
+		'woo-mini-cart': 'Mini Cart Button',
+		'post-content': 'Post Content',
+		'post-featured-image': 'Featured Image',
+		'post-meta': 'Post Meta Bar',
+		'post-comments': 'Post Comments',
+		breadcrumbs: 'Breadcrumbs',
+		countdown: 'Countdown Timer',
 		form: 'Contact Form',
 		'before-after': 'Before & After Slider',
 		'animated-headline': 'Animated Headline',
@@ -69,13 +99,26 @@
 		clock: 'Live Clock'
 	};
 
+	var STYLE_CLIPBOARD_KEYS = [
+		'bg', 'bgGradient', 'bgOverlay', 'bgOverlayOpacity', 'color', 'accentColor',
+		'fontSize', 'fontFamily', 'fontWeight', 'lineHeight', 'letterSpacing', 'textTransform', 'align', 'maxWidth',
+		'padding', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+		'margin', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
+		'radius', 'borderWidth', 'borderColor', 'shadow', 'opacity', 'minHeight',
+		'glass', 'aurora', 'noise', 'ambientFloat', 'gradientRing', 'hoverFx', 'entrance', 'entranceDelay',
+		'responsive', 'states', 'customClass', 'customCss'
+	];
+
 	var DEVICE_LABELS = { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Phone' };
 
 	var state = {
 		title: '',
+		pageTemplate: 'default',
 		device: 'desktop',
 		styleState: 'normal',
 		selectedId: null,
+		ctxTargetId: null,
+		copiedStyle: null,
 		sidebarMode: 'edit',
 		inspectorTab: 'content',
 		activeCat: 'all',
@@ -280,9 +323,21 @@
 				});
 			case 'section-grid':
 				return $.extend(base, {
-					type: 'section', id: 'sec-' + Date.now(), layout: 'grid', widthMode: 'boxed', valign: 'center', columns: 2, gap: 28,
+					type: 'section', id: 'sec-' + Date.now() + Math.floor(Math.random() * 99), layout: 'grid', widthMode: 'boxed', valign: 'center', columns: 2, gap: 28,
 					padding: defaultPad, bg: '#f8fafc', radius: 0, borderWidth: 0, borderColor: '#e2e8f0', shadow: 'none', opacity: 1,
 					children: [makeDefaultNode('container'), makeDefaultNode('container')]
+				});
+			case 'section-grid-3':
+				return $.extend(base, {
+					type: 'section', id: 'sec-' + Date.now() + Math.floor(Math.random() * 99), layout: 'grid', widthMode: 'boxed', valign: 'stretch', columns: 3, gap: 24,
+					padding: defaultPad, bg: '#ffffff', radius: 0, borderWidth: 0, borderColor: '#e2e8f0', shadow: 'none', opacity: 1,
+					children: [makeDefaultNode('container'), makeDefaultNode('container'), makeDefaultNode('container')]
+				});
+			case 'section-grid-4':
+				return $.extend(base, {
+					type: 'section', id: 'sec-' + Date.now() + Math.floor(Math.random() * 99), layout: 'grid', widthMode: 'boxed', valign: 'stretch', columns: 4, gap: 20,
+					padding: defaultPad, bg: '#f8fafc', radius: 0, borderWidth: 0, borderColor: '#e2e8f0', shadow: 'none', opacity: 1,
+					children: [makeDefaultNode('container'), makeDefaultNode('container'), makeDefaultNode('container'), makeDefaultNode('container')]
 				});
 			case 'container':
 				return $.extend(base, { layout: 'flex-col', columns: 2, gap: 14, padding: 20, bg: '#ffffff', radius: 12, shadow: 'soft', children: [makeDefaultNode('heading'), makeDefaultNode('text')] });
@@ -291,7 +346,25 @@
 			case 'text':
 				return $.extend(base, { text: 'Click directly on this paragraph to write your message. Keep it clear, friendly, and easy to scan.', color: '#475569', fontSize: 16, align: 'left' });
 			case 'button':
-				return $.extend(base, { text: 'Learn More', url: '#', bg: primaryCol, color: '#ffffff', radius: 10, fontSize: 15, align: 'left', iconNudge: true });
+				return $.extend(base, { text: 'Learn More', url: '#', bg: primaryCol, color: '#ffffff', radius: 10, fontSize: 15, align: 'left', iconNudge: true, newTab: false });
+			case 'icon-box':
+				return $.extend(base, { icon: 'sparkles', layout: 'top', title: 'Fast & Modern Workflow', text: 'Pair crisp inline SVG icons with concise headlines and descriptions — zero external icon fonts needed.', bg: '#ffffff', color: '#0f172a', accentColor: primaryCol, radius: 14, align: 'left', padding: 20, shadow: 'soft' });
+			case 'icon-list':
+				return $.extend(base, { items: 'check | Lightweight semantic HTML output\nbolt | Blazing-fast Core Web Vitals\nshield | Self-hosted GDPR Google Fonts', icon: 'check', accentColor: primaryCol, color: '#0f172a', fontSize: 16 });
+			case 'pricing-table':
+				return $.extend(base, { plan: 'Pro Plan', badge: 'Most Popular', price: '$49', yearlyPrice: '$39', period: '/mo', yearlyPeriod: '/mo billed yearly', showToggle: true, featured: true, features: 'Unlimited Sites & Pages\nTheme Builder & Popups\nPriority Email Support\nAll Future Pro Updates', ctaText: 'Get Started', ctaUrl: '#', bg: '#ffffff', color: '#0f172a', accentColor: primaryCol, radius: 16 });
+			case 'testimonial':
+				return $.extend(base, { quote: 'Switching to KMBK Page Engine cut our page weight in half while making our marketing pages look ten times cleaner.', author: 'Jordan Avery', role: 'Founder, Northstar Studio', avatar: '', rating: 5, bg: '#ffffff', color: '#0f172a', accentColor: '#f59e0b', radius: 16, shadow: 'soft' });
+			case 'progress-bar':
+				return $.extend(base, { label: 'Page Speed Score', percent: 98, showPercent: true, accentColor: primaryCol, trackColor: '#e2e8f0', color: '#0f172a' });
+			case 'social-links':
+				return $.extend(base, { mode: 'profile', style: 'pill', align: 'left', accentColor: primaryCol, links: 'x | https://x.com\nlinkedin | https://linkedin.com\nyoutube | https://youtube.com\ninstagram | https://instagram.com' });
+			case 'toc':
+				return $.extend(base, { title: 'On This Page', levels: 'h2,h3', bg: '#f8fafc', color: '#0f172a', radius: 12 });
+			case 'video':
+				return $.extend(base, { videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', poster: '', ratio: '16/9', radius: 14, autoplay: false, muted: false, loop: false });
+			case 'gallery':
+				return $.extend(base, { images: placeholderImg + ' | Showcase Photo 1\n' + placeholderImg + ' | Showcase Photo 2\n' + placeholderImg + ' | Showcase Photo 3', columns: 3, gap: 14, radius: 12, lightbox: true });
 			case 'nav-menu':
 				return $.extend(base, { menuSlug: '', customLinks: 'Home | /\nAbout | /about\nServices | /services\nContact | /contact', color: '#0f172a' });
 			case 'image':
@@ -318,11 +391,27 @@
 			case 'component':
 				return $.extend(base, { componentId: cfgComponents[0] ? cfgComponents[0].id : 0 });
 			case 'query-loop':
-				return $.extend(base, { querySource: 'wp', postType: 'post', columns: 3, limit: 3, showFilters: true, showLoadMore: true });
+				return $.extend(base, { querySource: 'wp', postType: 'post', columns: 3, limit: 3, showFilters: true, showLoadMore: true, hideThumb: false, hideDate: false, hideExcerpt: false, hideReadMore: false });
 			case 'woo-grid':
-				return $.extend(base, { columns: 3, limit: 4 });
+				return $.extend(base, { columns: 3, limit: 4, category: '', filterMode: 'all', orderby: 'date' });
+			case 'woo-single-product':
+				return $.extend(base, { productId: 0, showGallery: true, showPrice: true, showExcerpt: true, showCart: true });
+			case 'woo-mini-cart':
+				return $.extend(base, { label: 'Cart', bg: primaryCol, color: '#ffffff', radius: 999 });
+			case 'post-content':
+				return $.extend(base, { color: '#1e293b', fontSize: 17 });
+			case 'post-featured-image':
+				return $.extend(base, { radius: 14, height: 420 });
+			case 'post-meta':
+				return $.extend(base, { showAuthor: true, showDate: true, showCats: true, showReadTime: true, color: '#64748b' });
+			case 'post-comments':
+				return $.extend(base, {});
+			case 'breadcrumbs':
+				return $.extend(base, { sep: '/', color: '#64748b' });
+			case 'countdown':
+				return $.extend(base, { mode: 'evergreen', targetDate: '', evergreenHours: 48, expiredText: 'This offer has ended.', bg: '#0f172a', color: '#ffffff', accentColor: primaryCol, align: 'center', radius: 14 });
 			case 'form':
-				return $.extend(base, { submitText: 'Send Message', formAction: 'email', bg: '#ffffff', fields: 'Your Name | text | required\nEmail Address | email | required\nHow can we help? | textarea | required' });
+				return $.extend(base, { submitText: 'Send Message', formAction: 'email', recipientEmail: '', emailSubject: '', redirectUrl: '', sendAutoresponder: false, autoresponderText: 'Thanks for reaching out! We received your message and will reply shortly.', useTurnstile: false, bg: '#ffffff', fields: 'Your Name | text | required\nEmail Address | email | required\nTopic | select | Sales,Support,General\nHow can we help? | textarea | required' });
 			case 'before-after':
 				return $.extend(base, { beforeSrc: placeholderImg, afterSrc: placeholderImg, height: 340, radius: 12 });
 			case 'animated-headline':
@@ -490,7 +579,16 @@
 						var decls = [];
 						if (s.bg) decls.push('background-color:' + s.bg + ' !important;');
 						if (s.color) decls.push('color:' + s.color + ' !important;');
-						if (s.scale && parseFloat(s.scale) !== 1) decls.push('transform:scale(' + parseFloat(s.scale) + ') !important;');
+						if (s.borderColor) decls.push('border-color:' + s.borderColor + ' !important;');
+						if (s.opacity !== undefined && s.opacity !== '') decls.push('opacity:' + parseFloat(s.opacity) + ' !important;');
+						var tf = [];
+						if (s.scale && parseFloat(s.scale) !== 1) tf.push('scale(' + parseFloat(s.scale) + ')');
+						if (s.translateY && parseFloat(s.translateY) !== 0) tf.push('translateY(' + parseFloat(s.translateY) + 'px)');
+						if (tf.length) decls.push('transform:' + tf.join(' ') + ' !important;');
+						if (s.shadow && s.shadow !== 'none') {
+							var shMap = { soft: '0 10px 30px -10px rgba(15,23,42,0.16)', elevated: '0 22px 50px -12px rgba(15,23,42,0.28)', glow: '0 0 28px rgba(79,70,229,0.4)' };
+							if (shMap[s.shadow]) decls.push('box-shadow:' + shMap[s.shadow] + ' !important;');
+						}
 						if (decls.length) rules.push('#' + n.id + ':' + st + ' { transition:all 0.22s ease; ' + decls.join(' ') + ' }');
 					});
 				}
@@ -584,10 +682,106 @@
 		return $tab;
 	}
 
+	function buildTypoCss(el, base) {
+		var out = $.extend({}, base || {});
+		if (el.fontFamily) out.fontFamily = el.fontFamily;
+		if (el.fontWeight) out.fontWeight = el.fontWeight;
+		if (el.lineHeight) out.lineHeight = el.lineHeight;
+		if (el.letterSpacing) out.letterSpacing = el.letterSpacing;
+		if (el.textTransform && el.textTransform !== 'none') out.textTransform = el.textTransform;
+		if (el.maxWidth) {
+			out.maxWidth = el.maxWidth;
+			var al = getBpProp(el, 'align', 'left');
+			if (al === 'center') { out.marginLeft = 'auto'; out.marginRight = 'auto'; }
+		}
+		return out;
+	}
+
+	function resolveSideCss(node, prefix, side, fallbackNum) {
+		var key = prefix + side;
+		var v = getBpProp(node, key, '');
+		if (v !== '' && v !== undefined && v !== null) {
+			var s = String(v).trim();
+			return /^\-?\d+(\.\d+)?$/.test(s) ? s + 'px' : s;
+		}
+		var uni = getBpProp(node, prefix, fallbackNum);
+		if (uni !== '' && uni !== undefined && uni !== null) {
+			var u = String(uni).trim();
+			return /^\-?\d+(\.\d+)?$/.test(u) ? u + 'px' : u;
+		}
+		return fallbackNum + 'px';
+	}
+
+	function applyBoxCss($el, node, defaultPadVal) {
+		$el.css({
+			paddingTop: resolveSideCss(node, 'padding', 'Top', defaultPadVal),
+			paddingRight: resolveSideCss(node, 'padding', 'Right', defaultPadVal),
+			paddingBottom: resolveSideCss(node, 'padding', 'Bottom', defaultPadVal),
+			paddingLeft: resolveSideCss(node, 'padding', 'Left', defaultPadVal),
+			marginTop: resolveSideCss(node, 'margin', 'Top', 0),
+			marginRight: resolveSideCss(node, 'margin', 'Right', 0),
+			marginBottom: resolveSideCss(node, 'margin', 'Bottom', 0),
+			marginLeft: resolveSideCss(node, 'margin', 'Left', 0)
+		});
+		if (node.borderWidth && parseInt(node.borderWidth, 10) > 0) {
+			$el.css({ borderWidth: parseInt(node.borderWidth, 10) + 'px', borderStyle: 'solid', borderColor: node.borderColor || '#e2e8f0' });
+		}
+		if (node.minHeight) $el.css('minHeight', node.minHeight);
+		if (node.zIndex !== undefined && node.zIndex !== '') $el.css('zIndex', node.zIndex);
+	}
+
+	function copyStyleFrom(id) {
+		var info = findNodeInfo(id);
+		if (!info) return;
+		var snap = {};
+		STYLE_CLIPBOARD_KEYS.forEach(function (k) {
+			if (info.node[k] !== undefined) snap[k] = JSON.parse(JSON.stringify(info.node[k]));
+		});
+		state.copiedStyle = snap;
+		$('#kmbkpe-paste-style').prop('disabled', false);
+		showToast('Style copied from ' + friendlyName(info.node.type));
+	}
+
+	function pasteStyleTo(id) {
+		if (!state.copiedStyle) {
+			showToast('Copy a style first (Ctrl+Shift+C)');
+			return;
+		}
+		var info = findNodeInfo(id);
+		if (!info) return;
+		STYLE_CLIPBOARD_KEYS.forEach(function (k) {
+			if (state.copiedStyle[k] !== undefined) {
+				info.node[k] = JSON.parse(JSON.stringify(state.copiedStyle[k]));
+			}
+		});
+		pushHistory(); renderCanvas(); refreshInspector();
+		showToast('Style pasted onto ' + friendlyName(info.node.type));
+	}
+
+	function openContextMenu(e, nodeId) {
+		e.preventDefault();
+		e.stopPropagation();
+		state.ctxTargetId = nodeId;
+		selectNode(nodeId);
+		var $m = $('#kmbkpe-ctx-menu');
+		$m.find('[data-act="paste-style"]').prop('disabled', !state.copiedStyle);
+		var x = Math.min(e.clientX, window.innerWidth - 200);
+		var y = Math.min(e.clientY, window.innerHeight - 280);
+		$m.css({ left: x + 'px', top: y + 'px' }).removeAttr('hidden');
+	}
+
 	function wireInlineEdit($el, obj, prop) {
 		$el.attr('contenteditable', 'true');
 		$el.on('click', function (e) { e.stopPropagation(); selectNode(obj.id); });
+		$el.on('mouseup keyup', function () {
+			if (obj.type === 'text') updateInlineToolbar();
+		});
 		$el.on('blur', function () {
+			setTimeout(function () {
+				if (!$(document.activeElement).closest('#kmbkpe-inline-toolbar').length) {
+					$('#kmbkpe-inline-toolbar').attr('hidden', true);
+				}
+			}, 160);
 			var val = prop === 'text' && obj.type === 'text' ? $(this).html() : $(this).text();
 			if (obj[prop] !== val) {
 				obj[prop] = val;
@@ -597,25 +791,113 @@
 		});
 	}
 
+	function updateInlineToolbar() {
+		var sel = window.getSelection();
+		var $tb = $('#kmbkpe-inline-toolbar');
+		if (!sel || sel.isCollapsed || !sel.rangeCount) {
+			$tb.attr('hidden', true);
+			return;
+		}
+		var range = sel.getRangeAt(0);
+		var rect = range.getBoundingClientRect();
+		if (!rect || (!rect.width && !rect.height)) {
+			$tb.attr('hidden', true);
+			return;
+		}
+		$tb.css({
+			left: Math.max(12, Math.min(window.innerWidth - 220, rect.left + rect.width / 2 - 95)) + 'px',
+			top: Math.max(58, rect.top - 44) + 'px'
+		}).removeAttr('hidden');
+	}
+
 	function renderElementMarkup(el) {
 		var align = getBpProp(el, 'align', 'left');
 		var fs = getBpProp(el, 'fontSize', el.type === 'heading' ? 32 : 16);
 		switch (el.type) {
 			case 'heading': {
 				var tag = el.tag || 'h2';
-				var $h = $('<' + tag + ' class="kmbkpe-heading"></' + tag + '>').text(el.text || 'Heading').css({ color: el.color || '#0f172a', fontSize: fs + 'px', textAlign: align });
+				var $h = $('<' + tag + ' class="kmbkpe-heading"></' + tag + '>').text(el.text || 'Heading').css(buildTypoCss(el, { color: el.color || '#0f172a', fontSize: fs + 'px', textAlign: align }));
 				wireInlineEdit($h, el, 'text');
 				return $h;
 			}
 			case 'text': {
-				var $t = $('<div class="kmbkpe-text"></div>').html(el.text || '').css({ color: el.color || '#475569', fontSize: fs + 'px', textAlign: align, lineHeight: 1.7 });
+				var $t = $('<div class="kmbkpe-text"></div>').html(el.text || '').css(buildTypoCss(el, { color: el.color || '#475569', fontSize: fs + 'px', textAlign: align, lineHeight: el.lineHeight || 1.7 }));
 				wireInlineEdit($t, el, 'text');
 				return $t;
 			}
 			case 'button':
 				return $('<div class="kmbkpe-btn-wrap"></div>').css('textAlign', align).append(
-					$('<span class="kmbkpe-button"></span>').css({ backgroundColor: el.bg || primaryCol, color: el.color || '#fff', fontSize: fs + 'px', borderRadius: (el.radius || 10) + 'px', padding: '12px 24px', display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600 }).text((el.text || 'Button') + (el.iconNudge ? ' →' : ''))
+					$('<span class="kmbkpe-button"></span>').css(buildTypoCss(el, { backgroundColor: el.bg || primaryCol, color: el.color || '#fff', fontSize: fs + 'px', borderRadius: (el.radius || 10) + 'px', padding: '12px 24px', display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: el.fontWeight || 600 })).text((el.text || 'Button') + (el.iconNudge ? ' →' : ''))
 				);
+			case 'icon-box': {
+				var isSide = el.layout === 'left';
+				return $('<div class="kmbkpe-icon-box ' + (isSide ? 'kmbkpe-icon-box-side' : '') + '"></div>')
+					.css({ background: el.bg || '#ffffff', color: el.color || '#0f172a', borderRadius: (el.radius || 14) + 'px', textAlign: isSide ? 'left' : align })
+					.html('<span class="kmbkpe-icon-badge" style="color:' + escHtml(el.accentColor || primaryCol) + ';">✦</span><div><h3 class="kmbkpe-icon-box-title">' + escHtml(el.title || 'Icon Box') + '</h3><p class="kmbkpe-icon-box-text">' + escHtml(el.text || '') + '</p></div>');
+			}
+			case 'icon-list': {
+				var lLines = (el.items || 'check | First benefit\ncheck | Second benefit').split('\n').filter(Boolean);
+				var $ul = $('<ul class="kmbkpe-icon-list"></ul>').css({ color: el.color || '#0f172a', fontSize: fs + 'px' });
+				lLines.forEach(function (l) {
+					var p = l.split('|');
+					var txt = p.length > 1 ? p[1].trim() : p[0].trim();
+					$ul.append('<li><span class="kmbkpe-il-icon" style="color:' + escHtml(el.accentColor || primaryCol) + ';">✓</span><span>' + escHtml(txt) + '</span></li>');
+				});
+				return $ul;
+			}
+			case 'pricing-table': {
+				var feats = (el.features || 'Feature 1\nFeature 2').split('\n').filter(Boolean);
+				var featHtml = feats.map(function (f) { return '<li><span style="color:' + escHtml(el.accentColor || primaryCol) + ';">✓</span> ' + escHtml(f.trim()) + '</li>'; }).join('');
+				return $('<div class="kmbkpe-pricing-card' + (el.featured ? ' is-featured' : '') + '"></div>')
+					.css({ background: el.bg || '#ffffff', color: el.color || '#0f172a', borderRadius: (el.radius || 16) + 'px', borderColor: el.featured ? (el.accentColor || primaryCol) : '#e2e8f0' })
+					.html(
+						(el.badge ? '<span class="kmbkpe-pricing-badge" style="background:' + escHtml(el.accentColor || primaryCol) + ';">' + escHtml(el.badge) + '</span>' : '') +
+						'<h3 class="kmbkpe-pricing-plan">' + escHtml(el.plan || 'Pro Plan') + '</h3>' +
+						'<div class="kmbkpe-pricing-price"><strong style="color:' + escHtml(el.accentColor || primaryCol) + ';">' + escHtml(el.price || '$49') + '</strong><span>' + escHtml(el.period || '/mo') + '</span></div>' +
+						'<ul class="kmbkpe-pricing-features">' + featHtml + '</ul>' +
+						'<span class="kmbkpe-pricing-cta" style="background:' + escHtml(el.accentColor || primaryCol) + ';">' + escHtml(el.ctaText || 'Get Started') + '</span>'
+					);
+			}
+			case 'testimonial': {
+				var stars = '';
+				for (var si = 0; si < (parseInt(el.rating, 10) || 5); si++) stars += '★';
+				return $('<figure class="kmbkpe-testimonial"></figure>')
+					.css({ background: el.bg || '#ffffff', color: el.color || '#0f172a', borderRadius: (el.radius || 16) + 'px' })
+					.html('<div class="kmbkpe-testi-stars" style="color:' + escHtml(el.accentColor || '#f59e0b') + ';">' + stars + '</div><blockquote class="kmbkpe-testi-quote">“' + escHtml(el.quote || '') + '”</blockquote><figcaption class="kmbkpe-testi-meta">' + (el.avatar ? '<img src="' + escHtml(el.avatar) + '" class="kmbkpe-testi-avatar" alt="" />' : '') + '<div><strong>' + escHtml(el.author || 'Customer') + '</strong><span>' + escHtml(el.role || '') + '</span></div></figcaption>');
+			}
+			case 'progress-bar': {
+				var pct = Math.max(0, Math.min(100, parseInt(el.percent, 10) || 85));
+				return $('<div class="kmbkpe-progress"></div>').html('<div class="kmbkpe-progress-head"><span style="color:' + escHtml(el.color || '#0f172a') + ';">' + escHtml(el.label || 'Progress') + '</span>' + (el.showPercent !== false ? '<strong>' + pct + '%</strong>' : '') + '</div><div class="kmbkpe-progress-track" style="background:' + escHtml(el.trackColor || '#e2e8f0') + ';"><div class="kmbkpe-progress-fill" style="width:' + pct + '%;background:' + escHtml(el.accentColor || primaryCol) + ';"></div></div>');
+			}
+			case 'social-links': {
+				var sLines = (el.links || 'x | https://x.com\nlinkedin | https://linkedin.com').split('\n').filter(Boolean);
+				var $sw = $('<div class="kmbkpe-social-wrap"></div>').css('justifyContent', align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start'));
+				if (el.mode === 'share') {
+					['Share on X', 'LinkedIn', 'Facebook', 'Copy Link'].forEach(function (lbl) {
+						$sw.append('<span class="kmbkpe-social-btn" style="border-color:' + escHtml(el.accentColor || primaryCol) + ';color:' + escHtml(el.accentColor || primaryCol) + ';">' + escHtml(lbl) + '</span>');
+					});
+				} else {
+					sLines.forEach(function (l) {
+						var p = l.split('|');
+						$sw.append('<span class="kmbkpe-social-btn" style="background:' + escHtml(el.accentColor || primaryCol) + ';color:#fff;">' + escHtml((p[0] || 'Link').trim()) + '</span>');
+					});
+				}
+				return $sw;
+			}
+			case 'toc':
+				return $('<div class="kmbkpe-toc"></div>').css({ background: el.bg || '#f8fafc', color: el.color || '#0f172a', borderRadius: (el.radius || 12) + 'px' }).html('<strong class="kmbkpe-toc-title">' + escHtml(el.title || 'On This Page') + '</strong><ul class="kmbkpe-toc-list"><li>Auto-generated from page ' + escHtml(el.levels || 'h2,h3') + ' headings on live site</li></ul>');
+			case 'video':
+				return $('<div class="kmbkpe-video-wrap" style="border-radius:' + (el.radius || 14) + 'px;aspect-ratio:' + escHtml(el.ratio || '16/9') + ';background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:8px;"></div>').html('<div style="width:58px;height:58px;border-radius:999px;background:rgba(79,70,229,0.9);display:flex;align-items:center;justify-content:center;font-size:22px;">▶</div><div style="font-size:12px;opacity:0.85;">' + escHtml(el.videoUrl || 'Paste YouTube, Vimeo, or MP4 URL') + '</div>');
+			case 'gallery': {
+				var gLines = (el.images || placeholderImg).split('\n').filter(Boolean);
+				var gCols = parseInt(el.columns, 10) || 3;
+				var $g = $('<div class="kmbkpe-gallery"></div>').css({ gridTemplateColumns: 'repeat(' + gCols + ', minmax(0,1fr))', gap: (el.gap || 14) + 'px' });
+				gLines.slice(0, 12).forEach(function (l) {
+					var p = l.split('|');
+					$g.append('<div class="kmbkpe-gallery-item" style="border-radius:' + (el.radius || 12) + 'px;"><img src="' + escHtml((p[0] || placeholderImg).trim()) + '" alt="" /></div>');
+				});
+				return $g;
+			}
 			case 'nav-menu': {
 				var lines = (el.customLinks || 'Home | /\nAbout | /about\nContact | /contact').split('\n').filter(Boolean);
 				var $nav = $('<div class="kmbkpe-nav-links"></div>');
@@ -677,7 +959,23 @@
 			case 'query-loop':
 				return $('<div style="padding:20px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;text-align:center;color:#334155;font-weight:600;">Blog Posts Grid (' + escHtml(el.columns || 3) + ' columns · live posts render on your site)</div>');
 			case 'woo-grid':
-				return $('<div style="padding:20px;background:#f0fdf4;border:1px dashed #86efac;border-radius:12px;text-align:center;color:#166534;font-weight:600;">WooCommerce Store Grid (' + escHtml(el.columns || 3) + ' columns · live products render on your site)</div>');
+				return $('<div style="padding:20px;background:#f0fdf4;border:1px dashed #86efac;border-radius:12px;text-align:center;color:#166534;font-weight:600;">WooCommerce Store Grid (' + escHtml(el.columns || 3) + ' cols · ' + escHtml(el.filterMode || 'all') + (el.category ? ' · ' + escHtml(el.category) : '') + ')</div>');
+			case 'woo-single-product':
+				return $('<div style="padding:22px;background:#f0fdf4;border:1px dashed #86efac;border-radius:12px;text-align:center;color:#166534;font-weight:600;">🛒 WooCommerce Single Product Showcase ' + (el.productId ? '(#' + escHtml(el.productId) + ')' : '(Current Product)') + '</div>');
+			case 'woo-mini-cart':
+				return $('<div style="text-align:' + align + ';"><span class="kmbkpe-mini-cart-btn" style="background:' + escHtml(el.bg || primaryCol) + ';color:' + escHtml(el.color || '#fff') + ';border-radius:' + (el.radius || 999) + 'px;">🛒 ' + escHtml(el.label || 'Cart') + ' <span class="kmbkpe-mini-cart-count">0</span></span></div>');
+			case 'post-content':
+				return $('<div style="padding:22px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;color:#334155;"><strong>Dynamic Post Content</strong><p style="margin:6px 0 0;font-size:13px;color:#64748b;">Automatically renders the active WordPress post body on Single Post templates.</p></div>');
+			case 'post-featured-image':
+				return $('<div style="padding:28px;background:#eef2ff;border:1px dashed #818cf8;border-radius:' + (el.radius || 14) + 'px;text-align:center;color:#3730a3;font-weight:600;">🖼 Dynamic Featured Image (' + escHtml(el.height || 420) + 'px)</div>');
+			case 'post-meta':
+				return $('<div class="kmbkpe-post-meta" style="color:' + escHtml(el.color || '#64748b') + ';"><span>By Author</span><span>•</span><span>Today</span><span>•</span><span>Category</span><span>•</span><span>3 min read</span></div>');
+			case 'post-comments':
+				return $('<div style="padding:20px;background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;text-align:center;color:#475569;font-weight:600;">💬 WordPress Comments Thread (renders live on posts)</div>');
+			case 'breadcrumbs':
+				return $('<div class="kmbkpe-breadcrumbs" style="color:' + escHtml(el.color || '#64748b') + ';">Home ' + escHtml(el.sep || '/') + ' Category ' + escHtml(el.sep || '/') + ' <strong>Current Page</strong></div>');
+			case 'countdown':
+				return $('<div class="kmbkpe-countdown" style="justify-content:' + (align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start')) + ';">' + ['02|Days', '14|Hours', '36|Mins', '09|Secs'].map(function (c) { var p = c.split('|'); return '<div class="kmbkpe-cd-unit" style="background:' + escHtml(el.bg || '#0f172a') + ';color:' + escHtml(el.color || '#fff') + ';border-radius:' + (el.radius || 14) + 'px;"><strong>' + p[0] + '</strong><span>' + p[1] + '</span></div>'; }).join('') + '</div>');
 			case 'form': {
 				var fLines = (el.fields || 'Name | text\nEmail | email\nMessage | textarea').split('\n').filter(Boolean);
 				var $f = $('<div class="kmbkpe-form"></div>').css('background', el.bg || '#ffffff');
@@ -740,10 +1038,9 @@
 	}
 
 	function renderNodeDom(el) {
-		var pad = getBpProp(el, 'padding', el.type === 'container' ? 20 : 0);
 		var isCnt = el.type === 'container';
 		var $wrap = $('<div class="kmbkpe-builder-element ' + (isCnt ? 'kmbkpe-builder-container kmbkpe-container-node ' : '') + (state.selectedId === el.id ? 'is-selected ' : '') + (el.customClass || '') + '"></div>').attr('id', el.id);
-		$wrap.css({ padding: pad + 'px', margin: (el.margin || 0) + 'px 0' });
+		applyBoxCss($wrap, el, isCnt ? 20 : 0);
 		if (el.shadow && el.shadow !== 'none') $wrap.addClass('kmbkpe-shadow-' + el.shadow);
 		if (el.glass) $wrap.addClass('kmbkpe-glass');
 		if (el.aurora) $wrap.addClass('kmbkpe-aurora');
@@ -752,10 +1049,10 @@
 			var lay = el.layout || 'flex-col';
 			var cols = getBpProp(el, 'columns', 2);
 			var gap = getBpProp(el, 'gap', 16);
-			$wrap.css({ background: el.bg || 'transparent', borderRadius: (el.radius || 12) + 'px' });
-			if (lay === 'grid') $wrap.css({ display: 'grid', gridTemplateColumns: 'repeat(' + cols + ', minmax(0,1fr))', gap: gap + 'px' });
-			else if (lay === 'flex-row') $wrap.css({ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: gap + 'px' });
-			else $wrap.css({ display: 'flex', flexDirection: 'column', gap: gap + 'px' });
+			$wrap.css({ background: el.bgGradient || el.bg || 'transparent', borderRadius: (el.radius || 12) + 'px' });
+			if (lay === 'grid') $wrap.css({ display: 'grid', gridTemplateColumns: el.gridTemplate || ('repeat(' + cols + ', minmax(0,1fr))'), gap: gap + 'px' });
+			else if (lay === 'flex-row') $wrap.css({ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: gap + 'px', justifyContent: el.justifyContent || 'flex-start' });
+			else $wrap.css({ display: 'flex', flexDirection: 'column', gap: gap + 'px', justifyContent: el.justifyContent || 'flex-start' });
 
 			if (Array.isArray(el.children) && el.children.length) {
 				el.children.forEach(function (ch) { $wrap.append(renderNodeDom(ch)); });
@@ -768,6 +1065,7 @@
 
 		$wrap.append(buildMiniTab(el, false));
 		$wrap.on('click', function (e) { e.stopPropagation(); selectNode(el.id); });
+		$wrap.on('contextmenu', function (e) { openContextMenu(e, el.id); });
 		attachDragHandlers($wrap, el, isCnt);
 		return $wrap;
 	}
@@ -775,28 +1073,29 @@
 	function renderCanvas() {
 		var $art = $('#kmbkpe-artboard').empty();
 		state.tree.forEach(function (sec) {
-			var pad = getBpProp(sec, 'padding', defaultPad);
 			var cols = getBpProp(sec, 'columns', 1);
 			var gap = getBpProp(sec, 'gap', 24);
 			var lay = sec.layout || 'block';
 			var $sec = $('<section class="kmbkpe-section kmbkpe-builder-section ' + (state.selectedId === sec.id ? 'is-selected ' : '') + (sec.customClass || '') + '"></section>').attr('id', sec.id);
+			applyBoxCss($sec, sec, defaultPad);
 			$sec.css({
-				padding: pad + 'px',
-				marginTop: (sec.margin || 0) + 'px',
-				marginBottom: (sec.margin || 0) + 'px',
 				backgroundColor: sec.bg || '#ffffff',
 				borderRadius: (sec.radius || 0) + 'px',
 				opacity: sec.opacity !== undefined ? sec.opacity : 1
 			});
-			if (sec.bgImage) $sec.css({ backgroundImage: 'url("' + sec.bgImage + '")', backgroundSize: 'cover', backgroundPosition: 'center' });
+			if (sec.bgGradient) {
+				$sec.css('backgroundImage', sec.bgGradient);
+			} else if (sec.bgImage) {
+				$sec.css({ backgroundImage: 'url("' + sec.bgImage + '")', backgroundSize: 'cover', backgroundPosition: 'center' });
+			}
 			if (sec.shadow && sec.shadow !== 'none') $sec.addClass('kmbkpe-shadow-' + sec.shadow);
 			if (sec.aurora) $sec.addClass('kmbkpe-aurora');
 
 			var $inner = $('<div class="kmbkpe-section-inner"></div>');
 			if (sec.widthMode !== 'full') $inner.css({ maxWidth: boxedWidth + 'px', margin: '0 auto' });
-			if (lay === 'grid') $inner.css({ display: 'grid', gridTemplateColumns: 'repeat(' + cols + ', minmax(0,1fr))', gap: gap + 'px', alignItems: sec.valign || 'stretch' });
-			else if (lay === 'flex-row') $inner.css({ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: gap + 'px', alignItems: sec.valign || 'stretch' });
-			else if (lay === 'flex-col') $inner.css({ display: 'flex', flexDirection: 'column', gap: gap + 'px' });
+			if (lay === 'grid') $inner.css({ display: 'grid', gridTemplateColumns: sec.gridTemplate || ('repeat(' + cols + ', minmax(0,1fr))'), gap: gap + 'px', alignItems: sec.valign || 'stretch' });
+			else if (lay === 'flex-row') $inner.css({ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: gap + 'px', alignItems: sec.valign || 'stretch', justifyContent: sec.justifyContent || 'flex-start' });
+			else if (lay === 'flex-col') $inner.css({ display: 'flex', flexDirection: 'column', gap: gap + 'px', justifyContent: sec.justifyContent || 'flex-start' });
 
 			if (Array.isArray(sec.children) && sec.children.length) {
 				sec.children.forEach(function (el) { $inner.append(renderNodeDom(el)); });
@@ -806,6 +1105,7 @@
 
 			$sec.append($inner, buildMiniTab(sec, true));
 			$sec.on('click', function (e) { e.stopPropagation(); selectNode(sec.id); });
+			$sec.on('contextmenu', function (e) { openContextMenu(e, sec.id); });
 			attachDragHandlers($sec, sec, true);
 			$art.append($sec);
 		});
@@ -889,6 +1189,19 @@
 				var $co = $('<input type="number" min="1" max="6" />').val(getBpProp(node, 'columns', 2));
 				$co.on('input', function () { setBpProp(node, 'columns', parseInt($(this).val(), 10) || 1); renderCanvas(); });
 				addField($body, 'Columns on ' + DEVICE_LABELS[state.device], $co);
+
+				var $gt = $('<input type="text" placeholder="e.g. 2fr 1fr or 280px 1fr" />').val(node.gridTemplate || '');
+				$gt.on('input', function () { node.gridTemplate = $(this).val(); renderCanvas(); });
+				addField($body, 'Custom Column Proportions (Optional)', $gt, 'Leave blank for equal columns.');
+			}
+			var $va = $('<select><option value="stretch">Stretch Equal Height</option><option value="flex-start">Align Top</option><option value="center">Align Vertically Center</option><option value="flex-end">Align Bottom</option></select>').val(node.valign || 'stretch');
+			$va.on('change', function () { node.valign = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Vertical Alignment', $va);
+
+			if (node.layout === 'flex-row' || node.layout === 'flex-col') {
+				var $jc = $('<select><option value="flex-start">Start</option><option value="center">Center</option><option value="flex-end">End</option><option value="space-between">Space Between</option><option value="space-around">Space Around</option></select>').val(node.justifyContent || 'flex-start');
+				$jc.on('change', function () { node.justifyContent = $(this).val(); pushHistory(); renderCanvas(); });
+				addField($body, 'Justify Items', $jc);
 			}
 			var $gp = $('<input type="number" min="0" max="120" />').val(getBpProp(node, 'gap', 20));
 			$gp.on('input', function () { setBpProp(node, 'gap', parseInt($(this).val(), 10) || 0); renderCanvas(); });
@@ -918,6 +1231,178 @@
 			var $ar = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Show subtle animated arrow (→)</label>');
 			$ar.find('input').prop('checked', !!node.iconNudge).on('change', function () { node.iconNudge = $(this).is(':checked'); pushHistory(); renderCanvas(); });
 			$body.append($ar);
+
+			var $nt = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Open link in new tab</label>');
+			$nt.find('input').prop('checked', !!node.newTab).on('change', function () { node.newTab = $(this).is(':checked'); pushHistory(); });
+			$body.append($nt);
+		}
+
+		if (node.type === 'icon-box') {
+			var $ic = $('<select></select>');
+			ICON_CHOICES.forEach(function (k) { $ic.append('<option value="' + k + '">' + k + '</option>'); });
+			$ic.val(node.icon || 'sparkles').on('change', function () { node.icon = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Icon', $ic);
+
+			var $il = $('<select><option value="top">Icon Above Text</option><option value="left">Icon Left of Text</option></select>').val(node.layout || 'top');
+			$il.on('change', function () { node.layout = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Icon Position', $il);
+
+			var $it = $('<input type="text" />').val(node.title || '');
+			$it.on('input', function () { node.title = $(this).val(); renderCanvas(); });
+			addField($body, 'Title', $it);
+
+			var $ib = $('<textarea rows="3"></textarea>').val(node.text || '');
+			$ib.on('input', function () { node.text = $(this).val(); renderCanvas(); });
+			addField($body, 'Description', $ib);
+
+			var $iac = $('<input type="color" />').val(node.accentColor || primaryCol);
+			$iac.on('input', function () { node.accentColor = $(this).val(); renderCanvas(); });
+			addField($body, 'Icon Accent Color', $iac);
+		}
+
+		if (node.type === 'icon-list') {
+			var $ili = $('<textarea rows="5"></textarea>').val(node.items || '');
+			$ili.on('input', function () { node.items = $(this).val(); renderCanvas(); });
+			addField($body, 'Checklist Items (icon | Label — one per line)', $ili, 'Icons: check, star, bolt, shield, heart, rocket, globe, mail, phone, clock, lock, award');
+			var $ilc = $('<input type="color" />').val(node.accentColor || primaryCol);
+			$ilc.on('input', function () { node.accentColor = $(this).val(); renderCanvas(); });
+			addField($body, 'Icon Color', $ilc);
+		}
+
+		if (node.type === 'pricing-table') {
+			var $pp = $('<input type="text" />').val(node.plan || '');
+			$pp.on('input', function () { node.plan = $(this).val(); renderCanvas(); });
+			addField($body, 'Plan Name', $pp);
+
+			var $pb = $('<input type="text" placeholder="Most Popular" />').val(node.badge || '');
+			$pb.on('input', function () { node.badge = $(this).val(); renderCanvas(); });
+			addField($body, 'Top Ribbon Badge (Optional)', $pb);
+
+			var $pm = $('<input type="text" placeholder="$49" />').val(node.price || '');
+			$pm.on('input', function () { node.price = $(this).val(); renderCanvas(); });
+			addField($body, 'Monthly Price', $pm);
+
+			var $py = $('<input type="text" placeholder="$39" />').val(node.yearlyPrice || '');
+			$py.on('input', function () { node.yearlyPrice = $(this).val(); });
+			addField($body, 'Yearly Price (Optional Toggle)', $py);
+
+			var $pper = $('<input type="text" placeholder="/mo" />').val(node.period || '/mo');
+			$pper.on('input', function () { node.period = $(this).val(); renderCanvas(); });
+			addField($body, 'Billing Period Label', $pper);
+
+			var $pf = $('<textarea rows="4"></textarea>').val(node.features || '');
+			$pf.on('input', function () { node.features = $(this).val(); renderCanvas(); });
+			addField($body, 'Included Features (one per line)', $pf);
+
+			var $pcta = $('<input type="text" />').val(node.ctaText || 'Get Started');
+			$pcta.on('input', function () { node.ctaText = $(this).val(); renderCanvas(); });
+			addField($body, 'Button Label', $pcta);
+
+			var $purl = $('<input type="text" placeholder="https://..." />').val(node.ctaUrl || '#');
+			$purl.on('input', function () { node.ctaUrl = $(this).val(); });
+			addField($body, 'Button Link URL', $purl);
+
+			var $pac = $('<input type="color" />').val(node.accentColor || primaryCol);
+			$pac.on('input', function () { node.accentColor = $(this).val(); renderCanvas(); });
+			addField($body, 'Plan Accent Color', $pac);
+
+			var $pft = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Highlight as Featured Plan</label>');
+			$pft.find('input').prop('checked', !!node.featured).on('change', function () { node.featured = $(this).is(':checked'); pushHistory(); renderCanvas(); });
+			$body.append($pft);
+
+			var $ptg = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Show Monthly / Yearly price switch</label>');
+			$ptg.find('input').prop('checked', !!node.showToggle).on('change', function () { node.showToggle = $(this).is(':checked'); pushHistory(); });
+			$body.append($ptg);
+		}
+
+		if (node.type === 'testimonial') {
+			var $tq = $('<textarea rows="4"></textarea>').val(node.quote || '');
+			$tq.on('input', function () { node.quote = $(this).val(); renderCanvas(); });
+			addField($body, 'Customer Quote', $tq);
+
+			var $ta = $('<input type="text" />').val(node.author || '');
+			$ta.on('input', function () { node.author = $(this).val(); renderCanvas(); });
+			addField($body, 'Author Name', $ta);
+
+			var $tr = $('<input type="text" />').val(node.role || '');
+			$tr.on('input', function () { node.role = $(this).val(); renderCanvas(); });
+			addField($body, 'Role / Company', $tr);
+
+			$body.append(makeMediaInput('Author Avatar (Optional)', node.avatar, function (u) { node.avatar = u; pushHistory(); renderCanvas(); }));
+
+			var $trt = $('<input type="number" min="1" max="5" />').val(node.rating || 5);
+			$trt.on('input', function () { node.rating = parseInt($(this).val(), 10) || 5; renderCanvas(); });
+			addField($body, 'Star Rating (1–5)', $trt);
+		}
+
+		if (node.type === 'progress-bar') {
+			var $pl = $('<input type="text" />').val(node.label || '');
+			$pl.on('input', function () { node.label = $(this).val(); renderCanvas(); });
+			addField($body, 'Bar Label', $pl);
+
+			var $ppct = $('<input type="number" min="0" max="100" />').val(node.percent || 85);
+			$ppct.on('input', function () { node.percent = parseInt($(this).val(), 10) || 0; renderCanvas(); });
+			addField($body, 'Percentage (0–100)', $ppct);
+
+			var $pbc = $('<input type="color" />').val(node.accentColor || primaryCol);
+			$pbc.on('input', function () { node.accentColor = $(this).val(); renderCanvas(); });
+			addField($body, 'Fill Color', $pbc);
+		}
+
+		if (node.type === 'social-links') {
+			var $sm = $('<select><option value="profile">Profile Links</option><option value="share">Page Share Buttons</option></select>').val(node.mode || 'profile');
+			$sm.on('change', function () { node.mode = $(this).val(); pushHistory(); renderCanvas(); refreshInspector(); });
+			addField($body, 'Button Mode', $sm);
+
+			if (node.mode !== 'share') {
+				var $slk = $('<textarea rows="4"></textarea>').val(node.links || '');
+				$slk.on('input', function () { node.links = $(this).val(); renderCanvas(); });
+				addField($body, 'Social Profiles (network | URL — one per line)', $slk, 'Networks: x, facebook, instagram, linkedin, youtube, globe, mail');
+			}
+			var $sac = $('<input type="color" />').val(node.accentColor || primaryCol);
+			$sac.on('input', function () { node.accentColor = $(this).val(); renderCanvas(); });
+			addField($body, 'Button Accent Color', $sac);
+		}
+
+		if (node.type === 'toc') {
+			var $tct = $('<input type="text" />').val(node.title || 'On This Page');
+			$tct.on('input', function () { node.title = $(this).val(); renderCanvas(); });
+			addField($body, 'Heading Label', $tct);
+			var $tcl = $('<select><option value="h2">H2 Only</option><option value="h2,h3">H2 &amp; H3</option><option value="h2,h3,h4">H2, H3 &amp; H4</option></select>').val(node.levels || 'h2,h3');
+			$tcl.on('change', function () { node.levels = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Headings to Include', $tcl);
+		}
+
+		if (node.type === 'video') {
+			var $vu = $('<input type="text" placeholder="https://www.youtube.com/watch?v=... or .mp4" />').val(node.videoUrl || '');
+			$vu.on('input', function () { node.videoUrl = $(this).val(); renderCanvas(); });
+			addField($body, 'Video URL (YouTube, Vimeo, or MP4)', $vu, 'YouTube & Vimeo use lightweight click-to-play facades for instant page loads.');
+			$body.append(makeMediaInput('Custom Poster Thumbnail (Optional)', node.poster, function (u) { node.poster = u; pushHistory(); }));
+			var $vr = $('<select><option value="16/9">16:9 Widescreen</option><option value="4/3">4:3 Classic</option><option value="1/1">1:1 Square</option><option value="9/16">9:16 Vertical</option></select>').val(node.ratio || '16/9');
+			$vr.on('change', function () { node.ratio = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Aspect Ratio', $vr);
+		}
+
+		if (node.type === 'gallery') {
+			var $gi = $('<textarea rows="5"></textarea>').val(node.images || '');
+			$gi.on('input', function () { node.images = $(this).val(); renderCanvas(); });
+			addField($body, 'Gallery Images (Image URL | Caption — one per line)', $gi);
+
+			var $gadd = $('<button type="button" class="kmbkpe-mini-pill" style="margin-bottom:12px;">+ Pick Image from Media Library</button>').on('click', function () {
+				openMediaPicker(function (item) {
+					node.images = (node.images ? node.images.trim() + '\n' : '') + item.url + ' | ' + (item.title || '');
+					pushHistory(); renderCanvas(); refreshInspector();
+				});
+			});
+			$body.append($gadd);
+
+			var $gc = $('<input type="number" min="2" max="5" />').val(node.columns || 3);
+			$gc.on('input', function () { node.columns = parseInt($(this).val(), 10) || 3; renderCanvas(); });
+			addField($body, 'Gallery Columns', $gc);
+
+			var $glb = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Enable prev/next Lightbox gallery</label>');
+			$glb.find('input').prop('checked', node.lightbox !== false).on('change', function () { node.lightbox = $(this).is(':checked'); pushHistory(); });
+			$body.append($glb);
 		}
 
 		if (node.type === 'image') {
@@ -1021,25 +1506,106 @@
 			var $qc = $('<input type="number" min="1" max="4" />').val(node.columns || 3);
 			$qc.on('input', function () { node.columns = parseInt($(this).val(), 10) || 3; renderCanvas(); });
 			addField($body, 'Grid Columns', $qc);
-			var $ql = $('<input type="number" min="1" max="12" />').val(node.limit || 3);
+			var $ql = $('<input type="number" min="1" max="24" />').val(node.limit || 3);
 			$ql.on('input', function () { node.limit = parseInt($(this).val(), 10) || 3; });
 			addField($body, 'Items to Show', $ql);
 			if (node.type === 'query-loop') {
-				var $qf = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Show live search &amp; category filter bar</label>');
+				var $qpt = $('<input type="text" placeholder="post" />').val(node.postType || 'post');
+				$qpt.on('input', function () { node.postType = $(this).val(); });
+				addField($body, 'Post Type Slug (post, page, or any CPT)', $qpt);
+
+				var $qf = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Show live search &amp; taxonomy filter bar</label>');
 				$qf.find('input').prop('checked', !!node.showFilters).on('change', function () { node.showFilters = $(this).is(':checked'); pushHistory(); });
 				$body.append($qf);
+
+				[['hideThumb', 'Hide Featured Image'], ['hideDate', 'Hide Date'], ['hideExcerpt', 'Hide Excerpt'], ['hideReadMore', 'Hide Read More Link']].forEach(function (pair) {
+					var $c = $('<label class="kmbkpe-check-row"><input type="checkbox" /> ' + pair[1] + '</label>');
+					$c.find('input').prop('checked', !!node[pair[0]]).on('change', function () { node[pair[0]] = $(this).is(':checked'); pushHistory(); });
+					$body.append($c);
+				});
+			} else {
+				var $wc = $('<input type="text" placeholder="e.g. apparel, hoodies (optional)" />').val(node.category || '');
+				$wc.on('input', function () { node.category = $(this).val(); renderCanvas(); });
+				addField($body, 'Product Category Slug (Optional)', $wc);
+
+				var $wfm = $('<select><option value="all">All Products</option><option value="featured">Featured Products</option><option value="on_sale">On Sale</option><option value="best_selling">Best Selling</option></select>').val(node.filterMode || 'all');
+				$wfm.on('change', function () { node.filterMode = $(this).val(); pushHistory(); renderCanvas(); });
+				addField($body, 'Product Filter', $wfm);
+
+				var $wob = $('<select><option value="date">Newest First</option><option value="price">Price: Low to High</option><option value="price_desc">Price: High to Low</option><option value="title">Alphabetical</option></select>').val(node.orderby || 'date');
+				$wob.on('change', function () { node.orderby = $(this).val(); pushHistory(); });
+				addField($body, 'Sort Order', $wob);
 			}
 		}
+		if (node.type === 'woo-single-product') {
+			var $pid = $('<input type="number" min="0" placeholder="0 = Current Product" />').val(node.productId || 0);
+			$pid.on('input', function () { node.productId = parseInt($(this).val(), 10) || 0; renderCanvas(); });
+			addField($body, 'Product ID (0 = Auto-detect Current Product)', $pid);
+		}
+		if (node.type === 'woo-mini-cart') {
+			var $mcl = $('<input type="text" />').val(node.label || 'Cart');
+			$mcl.on('input', function () { node.label = $(this).val(); renderCanvas(); });
+			addField($body, 'Button Label', $mcl);
+		}
+		if (node.type === 'post-featured-image') {
+			var $fih = $('<input type="number" min="160" max="800" />').val(node.height || 420);
+			$fih.on('input', function () { node.height = parseInt($(this).val(), 10) || 420; renderCanvas(); });
+			addField($body, 'Image Height (px)', $fih);
+		}
+		if (node.type === 'post-meta') {
+			[['showAuthor', 'Show Author'], ['showDate', 'Show Publish Date'], ['showCats', 'Show Categories'], ['showReadTime', 'Show Reading Time']].forEach(function (pair) {
+				var $c = $('<label class="kmbkpe-check-row"><input type="checkbox" /> ' + pair[1] + '</label>');
+				$c.find('input').prop('checked', node[pair[0]] !== false).on('change', function () { node[pair[0]] = $(this).is(':checked'); pushHistory(); });
+				$body.append($c);
+			});
+		}
+		if (node.type === 'breadcrumbs') {
+			var $bsep = $('<input type="text" maxlength="4" />').val(node.sep || '/');
+			$bsep.on('input', function () { node.sep = $(this).val(); renderCanvas(); });
+			addField($body, 'Separator Character', $bsep);
+		}
+		if (node.type === 'countdown') {
+			var $cdm = $('<select><option value="evergreen">Evergreen (Per Visitor)</option><option value="fixed">Fixed Date &amp; Time</option></select>').val(node.mode || 'evergreen');
+			$cdm.on('change', function () { node.mode = $(this).val(); pushHistory(); refreshInspector(); });
+			addField($body, 'Countdown Mode', $cdm);
+			if (node.mode === 'fixed') {
+				var $cdt = $('<input type="text" placeholder="2027-01-01T00:00:00Z" />').val(node.targetDate || '');
+				$cdt.on('input', function () { node.targetDate = $(this).val(); });
+				addField($body, 'Target ISO Date/Time', $cdt);
+			} else {
+				var $cdh = $('<input type="number" min="1" max="720" />').val(node.evergreenHours || 48);
+				$cdh.on('input', function () { node.evergreenHours = parseInt($(this).val(), 10) || 48; });
+				addField($body, 'Evergreen Duration (Hours)', $cdh);
+			}
+			var $cde = $('<input type="text" />').val(node.expiredText || 'This offer has ended.');
+			$cde.on('input', function () { node.expiredText = $(this).val(); });
+			addField($body, 'Expired Message', $cde);
+		}
 		if (node.type === 'form') {
-			var $ff = $('<textarea rows="4"></textarea>').val(node.fields || '');
+			var $ff = $('<textarea rows="5"></textarea>').val(node.fields || '');
 			$ff.on('input', function () { node.fields = $(this).val(); renderCanvas(); });
-			addField($body, 'Form Fields (Label | type | required — one per line)', $ff, 'Types: text, email, tel, textarea, file');
+			addField($body, 'Form Fields (Label | type | required or Options)', $ff, 'Types: text, email, tel, textarea, select, radio, checkbox, consent, hidden, file. For select/radio put comma-separated options in column 3.');
 			var $fb = $('<input type="text" />').val(node.submitText || 'Send Message');
 			$fb.on('input', function () { node.submitText = $(this).val(); renderCanvas(); });
 			addField($body, 'Submit Button Label', $fb);
+			var $fre = $('<input type="text" placeholder="Defaults to WordPress Admin Email" />').val(node.recipientEmail || '');
+			$fre.on('input', function () { node.recipientEmail = $(this).val(); });
+			addField($body, 'Recipient Email (Optional)', $fre);
+			var $fsu = $('<input type="text" placeholder="New Form Submission" />').val(node.emailSubject || '');
+			$fsu.on('input', function () { node.emailSubject = $(this).val(); });
+			addField($body, 'Email Subject Line', $fsu);
+			var $frd = $('<input type="text" placeholder="https://yoursite.com/thank-you" />').val(node.redirectUrl || '');
+			$frd.on('input', function () { node.redirectUrl = $(this).val(); });
+			addField($body, 'Redirect URL After Submit (Optional)', $frd);
 			var $fw = $('<input type="text" placeholder="Optional webhook URL (Zapier / Make)" />').val(node.webhookUrl || '');
 			$fw.on('input', function () { node.webhookUrl = $(this).val(); });
 			addField($body, 'Send Copy to Webhook (Optional)', $fw);
+			var $far = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Send confirmation autoresponder email to visitor</label>');
+			$far.find('input').prop('checked', !!node.sendAutoresponder).on('change', function () { node.sendAutoresponder = $(this).is(':checked'); pushHistory(); });
+			$body.append($far);
+			var $fts = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Protect with Cloudflare Turnstile (configure keys in Site Tools)</label>');
+			$fts.find('input').prop('checked', !!node.useTurnstile).on('change', function () { node.useTurnstile = $(this).is(':checked'); pushHistory(); });
+			$body.append($fts);
 		}
 		if (node.type === 'before-after') {
 			$body.append(makeMediaInput('Before Image', node.beforeSrc, function (u) { node.beforeSrc = u; pushHistory(); }));
@@ -1099,41 +1665,118 @@
 			var stObj = node.states[state.styleState];
 			var $sbg = $('<input type="color" />').val(stObj.bg || primaryCol);
 			$sbg.on('input', function () { stObj.bg = $(this).val(); syncLiveCustomCss(); });
-			addField($body, 'Hover Background Color', $sbg);
+			addField($body, 'State Background Color', $sbg);
 
 			var $sco = $('<input type="color" />').val(stObj.color || '#ffffff');
 			$sco.on('input', function () { stObj.color = $(this).val(); syncLiveCustomCss(); });
-			addField($body, 'Hover Text Color', $sco);
+			addField($body, 'State Text Color', $sco);
+
+			var $sbc = $('<input type="color" />').val(stObj.borderColor || primaryCol);
+			$sbc.on('input', function () { stObj.borderColor = $(this).val(); syncLiveCustomCss(); });
+			addField($body, 'State Border Color', $sbc);
 
 			var $ssc = $('<input type="number" step="0.01" min="0.85" max="1.25" />').val(stObj.scale || 1);
 			$ssc.on('input', function () { stObj.scale = $(this).val(); syncLiveCustomCss(); });
-			addField($body, 'Hover Zoom Scale (e.g. 1.03)', $ssc);
+			addField($body, 'Zoom Scale (e.g. 1.03)', $ssc);
+
+			var $sty = $('<input type="number" min="-30" max="30" />').val(stObj.translateY || 0);
+			$sty.on('input', function () { stObj.translateY = $(this).val(); syncLiveCustomCss(); });
+			addField($body, 'Vertical Shift / Lift (px, e.g. -4)', $sty);
+
+			var $sop = $('<input type="number" step="0.05" min="0.1" max="1" />').val(stObj.opacity !== undefined ? stObj.opacity : '');
+			$sop.on('input', function () { stObj.opacity = $(this).val(); syncLiveCustomCss(); });
+			addField($body, 'Opacity (0.1 – 1.0)', $sop);
+
+			var $ssh = $('<select><option value="none">Unchanged</option><option value="soft">Soft Shadow</option><option value="elevated">Elevated Card</option><option value="glow">Brand Glow</option></select>').val(stObj.shadow || 'none');
+			$ssh.on('change', function () { stObj.shadow = $(this).val(); pushHistory(); syncLiveCustomCss(); });
+			addField($body, 'State Shadow', $ssh);
 			return;
 		}
 
-		$body.append('<div class="kmbkpe-group-heading">Spacing &amp; Typography (' + DEVICE_LABELS[state.device] + ')</div>');
+		$body.append('<div class="kmbkpe-group-heading">Spacing (' + DEVICE_LABELS[state.device] + ')</div>');
 
-		var $pd = $('<input type="number" min="0" max="220" />').val(getBpProp(node, 'padding', isSec ? defaultPad : (isCnt ? 20 : 0)));
-		$pd.on('input', function () { setBpProp(node, 'padding', parseInt($(this).val(), 10) || 0); renderCanvas(); });
-		addField($body, 'Inner Breathing Room / Padding (px)', $pd);
+		function makeTrblRow(label, prefix, fallback) {
+			var $grid = $('<div class="kmbkpe-trbl-grid"></div>');
+			[['Top', 'Top'], ['Right', 'Right'], ['Bottom', 'Bot'], ['Left', 'Left']].forEach(function (pair) {
+				var prop = prefix + pair[0];
+				var curVal = getBpProp(node, prop, '');
+				var $cell = $('<div class="kmbkpe-trbl-cell"><span>' + pair[1] + '</span><input type="text" placeholder="' + fallback + '" /></div>');
+				$cell.find('input').val(curVal).on('input', function () {
+					setBpProp(node, prop, $(this).val());
+					renderCanvas();
+				});
+				$grid.append($cell);
+			});
+			addField($body, label, $grid, 'Accepts px, rem, %, or auto (blank uses uniform fallback).');
+		}
+
+		makeTrblRow('Padding (Top / Right / Bottom / Left)', 'padding', isSec ? defaultPad : (isCnt ? 20 : 0));
+		makeTrblRow('Margin (Top / Right / Bottom / Left)', 'margin', 0);
+
+		if (isSec || isCnt) {
+			var $mh = $('<input type="text" placeholder="e.g. 520px or 80vh" />').val(node.minHeight || '');
+			$mh.on('input', function () { node.minHeight = $(this).val(); renderCanvas(); });
+			addField($body, 'Minimum Height (Optional)', $mh);
+		}
 
 		if (!isSec && !isCnt) {
-			var $fs = $('<input type="number" min="10" max="120" />').val(getBpProp(node, 'fontSize', node.type === 'heading' ? 32 : 16));
+			$body.append('<div class="kmbkpe-group-heading">Typography (' + DEVICE_LABELS[state.device] + ')</div>');
+
+			var $ff = $('<input type="text" placeholder="Inherit site font (or e.g. Playfair Display)" />').val(node.fontFamily || '');
+			$ff.on('input', function () { node.fontFamily = $(this).val(); renderCanvas(); });
+			addField($body, 'Font Family', $ff);
+
+			var $fs = $('<input type="number" min="10" max="140" />').val(getBpProp(node, 'fontSize', node.type === 'heading' ? 32 : 16));
 			$fs.on('input', function () { setBpProp(node, 'fontSize', parseInt($(this).val(), 10) || 16); renderCanvas(); });
 			addField($body, 'Text Size (px)', $fs);
+
+			var $fw = $('<select><option value="">Default</option><option value="300">Light (300)</option><option value="400">Regular (400)</option><option value="500">Medium (500)</option><option value="600">Semi-Bold (600)</option><option value="700">Bold (700)</option><option value="800">Extra Bold (800)</option></select>').val(node.fontWeight || '');
+			$fw.on('change', function () { node.fontWeight = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Font Weight', $fw);
+
+			var $lh = $('<input type="text" placeholder="e.g. 1.5" />').val(node.lineHeight || '');
+			$lh.on('input', function () { node.lineHeight = $(this).val(); renderCanvas(); });
+			addField($body, 'Line Height', $lh);
+
+			var $ls = $('<input type="text" placeholder="e.g. -0.02em or 1px" />').val(node.letterSpacing || '');
+			$ls.on('input', function () { node.letterSpacing = $(this).val(); renderCanvas(); });
+			addField($body, 'Letter Spacing', $ls);
+
+			var $tt = $('<select><option value="none">Normal Case</option><option value="uppercase">UPPERCASE</option><option value="capitalize">Capitalize</option><option value="lowercase">lowercase</option></select>').val(node.textTransform || 'none');
+			$tt.on('change', function () { node.textTransform = $(this).val(); pushHistory(); renderCanvas(); });
+			addField($body, 'Text Transform', $tt);
 
 			var $al = $('<select><option value="left">Align Left</option><option value="center">Align Center</option><option value="right">Align Right</option></select>').val(getBpProp(node, 'align', 'left'));
 			$al.on('change', function () { setBpProp(node, 'align', $(this).val()); pushHistory(); renderCanvas(); });
 			addField($body, 'Alignment', $al);
+
+			var $mw = $('<input type="text" placeholder="e.g. 680px" />').val(node.maxWidth || '');
+			$mw.on('input', function () { node.maxWidth = $(this).val(); renderCanvas(); });
+			addField($body, 'Max Text Width (Optional)', $mw);
 		}
 
-		$body.append('<div class="kmbkpe-group-heading">Colors &amp; Surface</div>');
+		$body.append('<div class="kmbkpe-group-heading">Colors, Gradients &amp; Surface</div>');
 		var $bg = $('<input type="color" />').val(node.bg && node.bg.indexOf('#') === 0 ? node.bg : '#ffffff');
 		$bg.on('input', function () { node.bg = $(this).val(); renderCanvas(); });
 		addField($body, 'Background Color', $bg);
 
+		if (isSec || isCnt) {
+			var $bgg = $('<input type="text" placeholder="linear-gradient(135deg, #4f46e5, #06b6d4)" />').val(node.bgGradient || '');
+			$bgg.on('input', function () { node.bgGradient = $(this).val(); renderCanvas(); });
+			addField($body, 'Background Gradient (CSS)', $bgg);
+		}
+
 		if (isSec) {
 			$body.append(makeMediaInput('Background Photo (Optional)', node.bgImage, function (u) { node.bgImage = u; pushHistory(); renderCanvas(); }));
+			var $bgo = $('<input type="text" placeholder="rgba(15, 23, 42, 0.55) or #0f172a" />').val(node.bgOverlay || '');
+			$bgo.on('input', function () { node.bgOverlay = $(this).val(); });
+			addField($body, 'Background Overlay Color', $bgo);
+			var $bgoo = $('<input type="number" step="0.05" min="0" max="1" />').val(node.bgOverlayOpacity !== undefined ? node.bgOverlayOpacity : 0.45);
+			$bgoo.on('input', function () { node.bgOverlayOpacity = $(this).val(); });
+			addField($body, 'Overlay Opacity (0–1)', $bgoo);
+			var $bgv = $('<input type="text" placeholder="https://.../hero-loop.mp4" />').val(node.bgVideo || '');
+			$bgv.on('input', function () { node.bgVideo = $(this).val(); });
+			addField($body, 'Ambient Background Video (.mp4 URL)', $bgv);
 		}
 
 		if (!isSec && !isCnt) {
@@ -1145,6 +1788,14 @@
 		var $rd = $('<input type="number" min="0" max="100" />').val(node.radius || 0);
 		$rd.on('input', function () { node.radius = parseInt($(this).val(), 10) || 0; renderCanvas(); });
 		addField($body, 'Rounded Corners (px)', $rd);
+
+		var $bw = $('<input type="number" min="0" max="12" />').val(node.borderWidth || 0);
+		$bw.on('input', function () { node.borderWidth = parseInt($(this).val(), 10) || 0; renderCanvas(); });
+		addField($body, 'Border Thickness (px)', $bw);
+
+		var $bc = $('<input type="color" />').val(node.borderColor || '#e2e8f0');
+		$bc.on('input', function () { node.borderColor = $(this).val(); renderCanvas(); });
+		addField($body, 'Border Color', $bc);
 
 		var $sh = $('<select><option value="none">No Shadow</option><option value="soft">Soft Studio Shadow</option><option value="crisp">Crisp Hairline</option><option value="elevated">Elevated Card</option><option value="glow">Subtle Brand Glow</option></select>').val(node.shadow || 'none');
 		$sh.on('change', function () { node.shadow = $(this).val(); pushHistory(); renderCanvas(); });
@@ -1193,21 +1844,55 @@
 
 	function renderMoreTab($body, obj) {
 		ensureNodeMaps(obj);
-		if (state.device !== 'desktop') {
-			$body.append('<div class="kmbkpe-group-heading">Device Visibility</div>');
-			var $hd = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Hide this item on ' + DEVICE_LABELS[state.device] + '</label>');
-			$hd.find('input').prop('checked', !!obj.responsive[state.device].hide).on('change', function () {
-				obj.responsive[state.device].hide = $(this).is(':checked');
+		$body.append('<div class="kmbkpe-group-heading">Responsive Visibility &amp; Positioning</div>');
+		[['hideOnDesktop', 'Hide on Desktop'], ['hideOnTablet', 'Hide on Tablet'], ['hideOnMobile', 'Hide on Phone']].forEach(function (pair) {
+			var $hd = $('<label class="kmbkpe-check-row"><input type="checkbox" /> ' + pair[1] + '</label>');
+			$hd.find('input').prop('checked', !!obj[pair[0]]).on('change', function () {
+				obj[pair[0]] = $(this).is(':checked');
 				pushHistory();
 			});
 			$body.append($hd);
+		});
+
+		if (obj.type === 'section' || obj.type === 'container') {
+			var $mr = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Reverse column stacking order on Phone</label>');
+			$mr.find('input').prop('checked', !!obj.mobileReverse).on('change', function () { obj.mobileReverse = $(this).is(':checked'); pushHistory(); });
+			$body.append($mr);
 		}
+
+		var $pos = $('<select><option value="">Default (Static/Relative)</option><option value="sticky">Sticky (Pin while scrolling)</option><option value="relative">Relative</option></select>').val(obj.position || '');
+		$pos.on('change', function () { obj.position = $(this).val(); pushHistory(); });
+		addField($body, 'Position Mode', $pos);
+
+		var $zi = $('<input type="number" placeholder="Auto" />').val(obj.zIndex !== undefined ? obj.zIndex : '');
+		$zi.on('input', function () { obj.zIndex = $(this).val(); renderCanvas(); });
+		addField($body, 'Z-Index Stacking Order', $zi);
 
 		if (isPro) {
 			$body.append('<div class="kmbkpe-group-heading">Who Can See This (Pro)</div>');
-			var $cond = $('<select><option value="always">Everyone</option><option value="logged_in">Logged-in Members Only</option><option value="logged_out">Logged-out Visitors Only</option><option value="admin_only">Site Admins Only</option></select>').val(obj.condition || 'always');
-			$cond.on('change', function () { obj.condition = $(this).val(); pushHistory(); });
+			var $cond = $('<select><option value="always">Everyone</option><option value="logged_in">Logged-in Members Only</option><option value="logged_out">Logged-out Visitors Only</option><option value="admin_only">Site Admins Only</option><option value="role_subscriber">Role: Subscriber</option><option value="role_customer">Role: WooCommerce Customer</option><option value="role_editor">Role: Editor</option><option value="woo_cart_not_empty">WooCommerce Cart Has Items</option><option value="schedule">Date Schedule Window</option><option value="url_query">URL Query Parameter Match</option><option value="post_meta">Post Meta / Custom Field Match</option></select>').val(obj.condition || 'always');
+			$cond.on('change', function () { obj.condition = $(this).val(); pushHistory(); refreshInspector(); });
 			addField($body, 'Visibility Rule', $cond);
+
+			if (obj.condition === 'schedule') {
+				var $cs = $('<input type="text" placeholder="2026-12-01 00:00" />').val(obj.condStart || '');
+				$cs.on('input', function () { obj.condStart = $(this).val(); });
+				addField($body, 'Show Starting (YYYY-MM-DD HH:MM)', $cs);
+				var $ce = $('<input type="text" placeholder="2026-12-31 23:59" />').val(obj.condEnd || '');
+				$ce.on('input', function () { obj.condEnd = $(this).val(); });
+				addField($body, 'Hide After (YYYY-MM-DD HH:MM)', $ce);
+			} else if (obj.condition === 'url_query') {
+				var $cq = $('<input type="text" placeholder="e.g. utm_source=newsletter or promo=1" />').val(obj.condQuery || '');
+				$cq.on('input', function () { obj.condQuery = $(this).val(); });
+				addField($body, 'Required Query Param (key=value or key)', $cq);
+			} else if (obj.condition === 'post_meta') {
+				var $cmk = $('<input type="text" placeholder="e.g. featured_badge" />').val(obj.condMetaKey || '');
+				$cmk.on('input', function () { obj.condMetaKey = $(this).val(); });
+				addField($body, 'Post Meta / ACF Field Key', $cmk);
+				var $cmv = $('<input type="text" placeholder="Leave blank to check non-empty" />').val(obj.condMetaVal || '');
+				$cmv.on('input', function () { obj.condMetaVal = $(this).val(); });
+				addField($body, 'Expected Meta Value (Optional)', $cmv);
+			}
 
 			$body.append('<div class="kmbkpe-group-heading">Click Action (Pro)</div>');
 			var $ia = $('<select><option value="none">No Special Action</option><option value="open-popup">Open a Popup Modal</option><option value="scroll-to">Smooth Scroll to Section</option><option value="toggle-show">Show / Hide Another Section</option><option value="copy-text">Copy Text to Clipboard</option></select>').val(obj.intAction || 'none');
@@ -1252,22 +1937,25 @@
 	// =================================================================
 	// STARTER LAYOUTS
 	// =================================================================
-	function insertStarterTemplate(key) {
+	function buildStarterSection(key) {
 		var sec = makeDefaultNode('section');
 		sec.children = [];
 		if (key === 'hero') {
 			sec.padding = 72; sec.bg = '#f8fafc';
 			var h = makeDefaultNode('heading'); h.tag = 'h1'; h.text = 'Build a Website Visitors Love'; h.fontSize = 46; h.align = 'center'; h.entrance = 'fade-up';
-			var p = makeDefaultNode('text'); p.text = 'Share your story clearly with clean layouts, crisp typography, and zero clutter — designed in minutes with KMBK Page Engine.'; p.fontSize = 18; p.align = 'center';
+			var p = makeDefaultNode('text'); p.text = 'Share your story clearly with clean layouts, crisp typography, and zero clutter — designed in minutes with KMBK Page Engine.'; p.fontSize = 18; p.align = 'center'; p.maxWidth = '660px';
 			var b = makeDefaultNode('button'); b.text = 'Start Today'; b.align = 'center';
 			sec.children = [h, p, b];
 		} else if (key === 'features') {
 			sec.layout = 'grid'; sec.columns = 3; sec.gap = 24; sec.bg = '#ffffff';
-			['Fast & Lightweight', 'Looks Great on Phones', 'Easy to Customize'].forEach(function (title) {
-				var box = makeDefaultNode('container'); box.bg = '#f8fafc'; box.padding = 24; box.radius = 14; box.shadow = 'soft';
-				box.children[0].tag = 'h3'; box.children[0].text = title; box.children[0].fontSize = 20;
-				box.children[1].text = 'Edit this card right on the page — change colors, icons, spacing, or add images in a click.';
-				sec.children.push(box);
+			[
+				['bolt', 'Fast & Lightweight', 'Zero bloated runtime JS — conditional asset loading keeps your Core Web Vitals green.'],
+				['layers', 'Looks Great on Phones', 'Customize Desktop, Tablet, and Phone breakpoints with responsive spacing and stacking.'],
+				['sparkles', 'Easy to Customize', 'Double-click any text to edit inline, copy & paste styles, or swap colors globally.']
+			].forEach(function (item) {
+				var ib = makeDefaultNode('icon-box');
+				ib.icon = item[0]; ib.title = item[1]; ib.text = item[2]; ib.bg = '#f8fafc';
+				sec.children.push(ib);
 			});
 		} else if (key === 'split') {
 			sec.layout = 'grid'; sec.columns = 2; sec.gap = 36; sec.valign = 'center';
@@ -1277,6 +1965,52 @@
 			col.children[1].text = 'Pair a crisp photo with a clear headline and button. On phones, these two columns automatically stack cleanly.';
 			col.children.push(makeDefaultNode('button'));
 			sec.children = [img, col];
+		} else if (key === 'pricing') {
+			sec.layout = 'grid'; sec.columns = 3; sec.gap = 24; sec.bg = '#f8fafc';
+			[
+				{ plan: 'Starter', badge: '', price: '$19', yearlyPrice: '$15', featured: false, features: '1 WordPress Site\n26 Native Free Blocks\nBlank Canvas & Full-Width\nCommunity Support' },
+				{ plan: 'Pro Studio', badge: 'Most Popular', price: '$49', yearlyPrice: '$39', featured: true, features: 'Unlimited Sites\nTheme Builder & Popups\nWooCommerce & Dynamic Data\nPriority Email Support' },
+				{ plan: 'Agency', badge: 'Best Value', price: '$99', yearlyPrice: '$79', featured: false, features: 'Unlimited Client Sites\nWhite-Label Ready\nSaved Synced Components\nDedicated Priority Support' }
+			].forEach(function (cfgPlan) {
+				var pc = makeDefaultNode('pricing-table');
+				$.extend(pc, cfgPlan);
+				sec.children.push(pc);
+			});
+		} else if (key === 'testimonials') {
+			sec.layout = 'grid'; sec.columns = 3; sec.gap = 24; sec.bg = '#ffffff';
+			[
+				['Jordan Avery', 'Founder, Northstar Studio', 'Cutting out heavy builder bloat improved our mobile Lighthouse score from 61 to 98 overnight.'],
+				['Maya Lin', 'Lead Designer, BrightPath', 'Copy-paste styles and inline editing let our whole marketing team ship landing pages in half the time.'],
+				['Samir Patel', 'Owner, Pacific Roast Co.', 'The starter layouts and self-hosted Google Fonts gave us a crisp storefront without touching code.']
+			].forEach(function (t) {
+				var tm = makeDefaultNode('testimonial');
+				tm.author = t[0]; tm.role = t[1]; tm.quote = t[2];
+				sec.children.push(tm);
+			});
+		} else if (key === 'team') {
+			sec.layout = 'grid'; sec.columns = 3; sec.gap = 24; sec.bg = '#f8fafc';
+			[
+				['Alex Rivera', 'Creative Director'],
+				['Taylor Chen', 'Lead Engineer'],
+				['Morgan Brooks', 'Customer Success']
+			].forEach(function (m) {
+				var card = makeDefaultNode('container');
+				card.bg = '#ffffff'; card.padding = 24; card.radius = 16; card.shadow = 'soft';
+				var av = makeDefaultNode('image'); av.mask = 'circle'; av.align = 'center';
+				var nh = makeDefaultNode('heading'); nh.tag = 'h3'; nh.text = m[0]; nh.fontSize = 20; nh.align = 'center';
+				var nt = makeDefaultNode('text'); nt.text = m[1]; nt.align = 'center'; nt.fontSize = 14;
+				card.children = [av, nh, nt];
+				sec.children.push(card);
+			});
+		} else if (key === 'contact') {
+			sec.layout = 'grid'; sec.columns = 2; sec.gap = 32; sec.valign = 'center'; sec.bg = '#ffffff';
+			var left = makeDefaultNode('container'); left.bg = '#f8fafc'; left.padding = 28; left.radius = 16;
+			left.children[0].text = 'Get in Touch'; left.children[0].fontSize = 30;
+			left.children[1].text = 'Have a question about a project or plan? Reach out anytime and our team will respond within one business day.';
+			var clist = makeDefaultNode('icon-list');
+			clist.items = 'mail | hello@example.com\nphone | (555) 234-5678\nmap-pin | 123 Main Street, Suite 200';
+			left.children.push(clist);
+			sec.children = [left, makeDefaultNode('map')];
 		} else if (key === 'faq') {
 			sec.bg = '#f8fafc';
 			var fh = makeDefaultNode('heading'); fh.text = 'Frequently Asked Questions'; fh.align = 'center';
@@ -1290,12 +2024,28 @@
 		} else if (key === 'query') {
 			var qh = makeDefaultNode('heading'); qh.text = 'Latest Articles'; qh.align = 'center';
 			sec.children = [qh, makeDefaultNode('query-loop')];
+		} else if (key === 'store') {
+			var sh = makeDefaultNode('heading'); sh.text = 'Featured Products'; sh.align = 'center';
+			sec.children = [sh, makeDefaultNode('woo-grid')];
 		}
-		state.tree.push(sec);
-		state.selectedId = sec.id;
+		return sec;
+	}
+
+	function insertStarterTemplate(key) {
+		var keys = [key];
+		if (key === 'full-saas') keys = ['hero', 'features', 'pricing', 'testimonials', 'faq', 'cta'];
+		else if (key === 'full-local') keys = ['hero', 'split', 'features', 'testimonials', 'contact'];
+
+		var firstSec = null;
+		keys.forEach(function (k) {
+			var s = buildStarterSection(k);
+			if (!firstSec) firstSec = s;
+			state.tree.push(s);
+		});
+		if (firstSec) state.selectedId = firstSec.id;
 		pushHistory(); renderCanvas(); setSidebarMode('edit'); refreshInspector();
 		$('#kmbkpe-templates-modal').hide();
-		showToast('Added starter section!');
+		showToast(keys.length > 1 ? 'Inserted full starter page!' : 'Added starter section!');
 	}
 
 	// =================================================================
@@ -1310,6 +2060,7 @@
 			nonce: cfg.nonce,
 			post_id: cfg.postId,
 			title: $('#kmbkpe-page-title').val(),
+			page_template: $('#kmbkpe-page-template').val() || 'default',
 			save_mode: mode,
 			tree: JSON.stringify(state.tree)
 		}, function (res) {
@@ -1405,10 +2156,51 @@
 			if (res && res.success && res.data) {
 				if (Array.isArray(res.data.data) && res.data.data.length) state.tree = res.data.data;
 				if (res.data.title) $('#kmbkpe-page-title').val(res.data.title);
+				if (res.data.page_template) {
+					state.pageTemplate = res.data.page_template;
+					$('#kmbkpe-page-template').val(res.data.page_template);
+				}
 			}
 			pushHistory();
 			renderCanvas();
 			refreshInspector();
+		});
+
+		$('#kmbkpe-page-template').on('change', function () {
+			state.pageTemplate = $(this).val() || 'default';
+			showToast('Page layout set to ' + $(this).find('option:selected').text());
+		});
+
+		// Copy / Paste Style buttons
+		$('#kmbkpe-copy-style').on('click', function () { if (state.selectedId) copyStyleFrom(state.selectedId); });
+		$('#kmbkpe-paste-style').on('click', function () { if (state.selectedId) pasteStyleTo(state.selectedId); });
+
+		// Floating Inline Rich-Text Formatting Toolbar
+		$('#kmbkpe-inline-toolbar').on('mousedown', 'button', function (e) {
+			e.preventDefault();
+			var cmd = $(this).attr('data-cmd');
+			if (cmd === 'createLink') {
+				var href = window.prompt('Enter link URL (https://...):', 'https://');
+				if (href) document.execCommand('createLink', false, href);
+			} else if (cmd) {
+				document.execCommand(cmd, false, null);
+			}
+		});
+
+		// Right-Click Context Menu actions
+		$('#kmbkpe-ctx-menu').on('click', '.kmbkpe-ctx-item', function (e) {
+			e.stopPropagation();
+			var act = $(this).attr('data-act');
+			var id = state.ctxTargetId || state.selectedId;
+			$('#kmbkpe-ctx-menu').attr('hidden', true);
+			if (!id) return;
+			if (act === 'edit') selectNode(id);
+			else if (act === 'duplicate') duplicateNode(id);
+			else if (act === 'copy-style') copyStyleFrom(id);
+			else if (act === 'paste-style') pasteStyleTo(id);
+			else if (act === 'move-up') moveNode(id, -1);
+			else if (act === 'move-down') moveNode(id, 1);
+			else if (act === 'delete') deleteNode(id);
 		});
 
 		// Sidebar mode & filters
@@ -1460,7 +2252,10 @@
 			e.stopPropagation();
 			$('#kmbkpe-more-menu').toggleClass('is-open');
 		});
-		$(document).on('click', function () { $('#kmbkpe-more-menu').removeClass('is-open'); });
+		$(document).on('click', function () {
+			$('#kmbkpe-more-menu').removeClass('is-open');
+			$('#kmbkpe-ctx-menu').attr('hidden', true);
+		});
 
 		// Toolbar actions
 		$('#kmbkpe-undo-btn').on('click', undo);
@@ -1567,10 +2362,12 @@
 		// Keyboard shortcuts
 		$(document).on('keydown', function (e) {
 			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); }
+			else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c' && !$(e.target).is('input,textarea,[contenteditable]')) { e.preventDefault(); if (state.selectedId) copyStyleFrom(state.selectedId); }
+			else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'v' && !$(e.target).is('input,textarea,[contenteditable]')) { e.preventDefault(); if (state.selectedId) pasteStyleTo(state.selectedId); }
 			else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !$(e.target).is('input,textarea,[contenteditable]')) { e.preventDefault(); undo(); }
 			else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !$(e.target).is('input,textarea,[contenteditable]')) { e.preventDefault(); redo(); }
 			else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); savePage('draft'); }
-			else if (e.key === 'Escape') { $('.kmbkpe-modal-overlay').hide(); $('#kmbkpe-more-menu').removeClass('is-open'); }
+			else if (e.key === 'Escape') { $('.kmbkpe-modal-overlay').hide(); $('#kmbkpe-more-menu').removeClass('is-open'); $('#kmbkpe-ctx-menu').attr('hidden', true); $('#kmbkpe-inline-toolbar').attr('hidden', true); }
 		});
 	});
 })(jQuery);

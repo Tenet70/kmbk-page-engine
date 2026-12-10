@@ -13,3 +13,4 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 delete_option( 'kmbk_page_engine_settings' );
 delete_option( 'kmbk_page_engine_brand_styles' );
+delete_option( 'kmbk_page_engine_pagecraft_migrated' );

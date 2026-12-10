@@ -1,6 +1,6 @@
 <?php
 /**
- * KMBK Page Engine Visual Studio Launcher, Block Registry & Save Handlers.
+ * KMBK Page Engine Visual Studio Launcher, Block Registry, Page Templates & Save Handlers.
  *
  * @package KMBKPageEngine
  */
@@ -17,8 +17,8 @@ class Builder {
 
 	public function register_hooks(): void {
 		add_action( 'init', array( $this, 'register_meta' ) );
-		add_filter( 'page_row_actions', array( $this, 'add_row_action' ), 10, 2 );
-		add_filter( 'post_row_actions', array( $this, 'add_row_action' ), 10, 2 );
+		add_filter( 'page_row_actions', array( $this, 'add_row_action' ), 99, 2 );
+		add_filter( 'post_row_actions', array( $this, 'add_row_action' ), 99, 2 );
 		add_action( 'edit_form_after_title', array( $this, 'add_classic_launch_banner' ) );
 		add_action( 'admin_init', array( $this, 'handle_launch_redirect' ), 5 );
 		add_action( 'admin_init', array( $this, 'maybe_render_studio' ), 10 );
@@ -29,6 +29,10 @@ class Builder {
 		add_action( 'wp_ajax_kmbk_page_engine_import_blocks', array( $this, 'ajax_import_blocks' ) );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_editor_button' ) );
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_button' ), 95 );
+
+		// Blank Canvas & Full-Width Page Templates.
+		add_filter( 'theme_page_templates', array( $this, 'register_page_templates' ) );
+		add_filter( 'template_include', array( $this, 'maybe_load_page_template' ), 99 );
 	}
 
 	public function register_meta(): void {
@@ -55,6 +59,54 @@ class Builder {
 				'auth_callback' => array( $this, 'can_build_cb' ),
 			)
 		);
+
+		register_post_meta(
+			'',
+			KMBK_PAGE_ENGINE_META_TEMPLATE,
+			array(
+				'show_in_rest'  => true,
+				'single'        => true,
+				'type'          => 'string',
+				'default'       => 'default',
+				'auth_callback' => array( $this, 'can_build_cb' ),
+			)
+		);
+	}
+
+	/**
+	 * Register KMBK Page Engine Blank Canvas and Full-Width page templates in WP Page Attributes.
+	 *
+	 * @param array<string, string> $templates Existing templates.
+	 * @return array<string, string>
+	 */
+	public function register_page_templates( array $templates ): array {
+		$templates['kmbkpe-canvas']    = __( 'KMBK Page Engine — Blank Canvas (No Theme Header/Footer)', 'kmbk-page-engine' );
+		$templates['kmbkpe-fullwidth'] = __( 'KMBK Page Engine — Full Width (Theme Header & Footer)', 'kmbk-page-engine' );
+		return $templates;
+	}
+
+	/**
+	 * Load Blank Canvas or Full-Width template when selected on a Page Engine page.
+	 */
+	public function maybe_load_page_template( string $template ): string {
+		if ( ! is_singular() ) {
+			return $template;
+		}
+		$post_id = get_the_ID();
+		if ( ! $post_id ) {
+			return $template;
+		}
+		$wp_tpl = (string) get_post_meta( $post_id, '_wp_page_template', true );
+		$pe_tpl = (string) get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_TEMPLATE, true );
+		$chosen = ( 'kmbkpe-canvas' === $wp_tpl || 'kmbkpe-fullwidth' === $wp_tpl ) ? $wp_tpl : $pe_tpl;
+
+		if ( 'kmbkpe-canvas' === $chosen ) {
+			return KMBK_PAGE_ENGINE_PATH . 'templates/page-canvas.php';
+		}
+		if ( 'kmbkpe-fullwidth' === $chosen ) {
+			return KMBK_PAGE_ENGINE_PATH . 'templates/page-fullwidth.php';
+		}
+		return $template;
 	}
 
 	public function can_build_cb(): bool {
@@ -77,7 +129,7 @@ class Builder {
 	}
 
 	/**
-	 * Core blocks available in KMBK Page Engine Free, extensible by KMBK Page Engine Pro.
+	 * Core blocks available in KMBK Page Engine Free (26 native blocks), extensible by KMBK Page Engine Pro.
 	 *
 	 * @return array<int, array<string, string>>
 	 */
@@ -85,11 +137,22 @@ class Builder {
 		$blocks = array(
 			array( 'type' => 'container', 'cat' => 'layout', 'label' => __( 'Group / Box', 'kmbk-page-engine' ), 'desc' => __( 'Group items in rows, columns, or cards', 'kmbk-page-engine' ), 'icon' => 'box' ),
 			array( 'type' => 'section-grid', 'cat' => 'layout', 'label' => __( '2-Column Row', 'kmbk-page-engine' ), 'desc' => __( 'Side-by-side two-column layout', 'kmbk-page-engine' ), 'icon' => 'columns' ),
-			array( 'type' => 'heading', 'cat' => 'content', 'label' => __( 'Heading', 'kmbk-page-engine' ), 'desc' => __( 'Title or section headline', 'kmbk-page-engine' ), 'icon' => 'heading' ),
-			array( 'type' => 'text', 'cat' => 'content', 'label' => __( 'Paragraph', 'kmbk-page-engine' ), 'desc' => __( 'Body copy with click-to-type editing', 'kmbk-page-engine' ), 'icon' => 'text' ),
+			array( 'type' => 'section-grid-3', 'cat' => 'layout', 'label' => __( '3-Column Row', 'kmbk-page-engine' ), 'desc' => __( 'Balanced three-column card grid', 'kmbk-page-engine' ), 'icon' => 'grid' ),
+			array( 'type' => 'section-grid-4', 'cat' => 'layout', 'label' => __( '4-Column Row', 'kmbk-page-engine' ), 'desc' => __( 'Four-column feature or logo grid', 'kmbk-page-engine' ), 'icon' => 'grid' ),
+			array( 'type' => 'heading', 'cat' => 'content', 'label' => __( 'Heading', 'kmbk-page-engine' ), 'desc' => __( 'Title or section headline (H1–H6)', 'kmbk-page-engine' ), 'icon' => 'heading' ),
+			array( 'type' => 'text', 'cat' => 'content', 'label' => __( 'Paragraph', 'kmbk-page-engine' ), 'desc' => __( 'Rich copy with inline formatting bar', 'kmbk-page-engine' ), 'icon' => 'text' ),
 			array( 'type' => 'button', 'cat' => 'content', 'label' => __( 'Button', 'kmbk-page-engine' ), 'desc' => __( 'Clickable call-to-action link', 'kmbk-page-engine' ), 'icon' => 'button' ),
+			array( 'type' => 'icon-box', 'cat' => 'content', 'label' => __( 'Icon Box', 'kmbk-page-engine' ), 'desc' => __( 'Crisp SVG icon paired with title & copy', 'kmbk-page-engine' ), 'icon' => 'spark' ),
+			array( 'type' => 'icon-list', 'cat' => 'content', 'label' => __( 'Icon Checklist', 'kmbk-page-engine' ), 'desc' => __( 'Feature bullets with custom SVG icons', 'kmbk-page-engine' ), 'icon' => 'list' ),
+			array( 'type' => 'pricing-table', 'cat' => 'content', 'label' => __( 'Pricing Card', 'kmbk-page-engine' ), 'desc' => __( 'Plan card with badge, features & toggle', 'kmbk-page-engine' ), 'icon' => 'price' ),
+			array( 'type' => 'testimonial', 'cat' => 'content', 'label' => __( 'Testimonial', 'kmbk-page-engine' ), 'desc' => __( 'Customer quote with star rating & avatar', 'kmbk-page-engine' ), 'icon' => 'quote' ),
+			array( 'type' => 'progress-bar', 'cat' => 'content', 'label' => __( 'Progress Bar', 'kmbk-page-engine' ), 'desc' => __( 'Animated skill or milestone progress bar', 'kmbk-page-engine' ), 'icon' => 'bar' ),
+			array( 'type' => 'social-links', 'cat' => 'content', 'label' => __( 'Social & Share', 'kmbk-page-engine' ), 'desc' => __( 'Social profile or page share buttons', 'kmbk-page-engine' ), 'icon' => 'share' ),
+			array( 'type' => 'toc', 'cat' => 'content', 'label' => __( 'Table of Contents', 'kmbk-page-engine' ), 'desc' => __( 'Auto-generated H2/H3 jump links', 'kmbk-page-engine' ), 'icon' => 'list' ),
 			array( 'type' => 'nav-menu', 'cat' => 'layout', 'label' => __( 'Navigation Menu', 'kmbk-page-engine' ), 'desc' => __( 'Responsive menu with mobile drawer', 'kmbk-page-engine' ), 'icon' => 'menu' ),
 			array( 'type' => 'image', 'cat' => 'media', 'label' => __( 'Image', 'kmbk-page-engine' ), 'desc' => __( 'Photo with shapes, hover swap & zoom', 'kmbk-page-engine' ), 'icon' => 'image' ),
+			array( 'type' => 'video', 'cat' => 'media', 'label' => __( 'Video', 'kmbk-page-engine' ), 'desc' => __( 'YouTube, Vimeo, or MP4 with lazy poster', 'kmbk-page-engine' ), 'icon' => 'video' ),
+			array( 'type' => 'gallery', 'cat' => 'media', 'label' => __( 'Photo Gallery', 'kmbk-page-engine' ), 'desc' => __( 'Multi-image grid with lightbox viewer', 'kmbk-page-engine' ), 'icon' => 'grid' ),
 			array( 'type' => 'image-slider', 'cat' => 'media', 'label' => __( 'Photo Slider', 'kmbk-page-engine' ), 'desc' => __( 'Swipeable image carousel with captions', 'kmbk-page-engine' ), 'icon' => 'slider' ),
 			array( 'type' => 'tabs', 'cat' => 'layout', 'label' => __( 'Tabs', 'kmbk-page-engine' ), 'desc' => __( 'Organize content into clickable tabs', 'kmbk-page-engine' ), 'icon' => 'tabs' ),
 			array( 'type' => 'accordion', 'cat' => 'layout', 'label' => __( 'FAQ / Accordion', 'kmbk-page-engine' ), 'desc' => __( 'Expandable questions and answers', 'kmbk-page-engine' ), 'icon' => 'accordion' ),
@@ -110,6 +173,13 @@ class Builder {
 	 * @return array<string, string>
 	 */
 	public function add_row_action( array $actions, \WP_Post $post ): array {
+		// Remove any stale legacy PageCraft row action if an old copy is lingering.
+		foreach ( array_keys( $actions ) as $k ) {
+			if ( false !== stripos( (string) $k, 'pagecraft' ) ) {
+				unset( $actions[ $k ] );
+			}
+		}
+
 		if ( ! Settings::current_user_can_build() || ! current_user_can( 'edit_post', $post->ID ) || ! $this->is_post_type_enabled( $post->post_type ) ) {
 			return $actions;
 		}
@@ -117,7 +187,7 @@ class Builder {
 			add_query_arg(
 				array(
 					'kmbk_page_engine_launch' => 1,
-					'post_id'          => $post->ID,
+					'post_id'                 => $post->ID,
 				),
 				admin_url( 'admin.php' )
 			),
@@ -142,7 +212,7 @@ class Builder {
 			add_query_arg(
 				array(
 					'kmbk_page_engine_launch' => 1,
-					'post_id'          => $post->ID,
+					'post_id'                 => $post->ID,
 				),
 				admin_url( 'admin.php' )
 			),
@@ -155,7 +225,7 @@ class Builder {
 				<span style="font-size:13px;color:#64748b;"><?php esc_html_e( 'Open the clean, full-screen studio to drag blocks, edit text inline, and preview on desktop, tablet, or phone.', 'kmbk-page-engine' ); ?></span>
 			</div>
 			<a href="<?php echo esc_url( $launch_url ); ?>" class="button button-primary" style="background:#4f46e5;border-color:#4f46e5;border-radius:8px;font-weight:600;padding:4px 16px;height:36px;line-height:26px;">
-				<?php esc_html_e( 'Open KMBK Page Engine Studio', 'kmbk-page-engine' ); ?>
+				<?php esc_html_e( 'Edit with KMBK Page Engine', 'kmbk-page-engine' ); ?>
 			</a>
 		</div>
 		<?php
@@ -197,11 +267,11 @@ class Builder {
 	}
 
 	public function maybe_render_studio(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Checking admin screen slug.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! is_admin() || empty( $_GET['page'] ) || 'kmbk-page-engine-studio' !== $_GET['page'] ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Checked via edit_post capability below.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$post_id = isset( $_GET['post_id'] ) ? absint( $_GET['post_id'] ) : 0;
 		if ( ! $post_id || ! Settings::current_user_can_build() || ! current_user_can( 'edit_post', $post_id ) ) {
 			wp_die( esc_html__( 'You do not have permission to edit this page.', 'kmbk-page-engine' ) );
@@ -214,7 +284,7 @@ class Builder {
 		$kmbkpe_settings = Settings::get_options();
 		$kmbkpe_design   = Settings::get_brand_styles();
 		$kmbkpe_blocks   = self::get_registered_blocks();
-		$wp_menus_raw  = wp_get_nav_menus();
+		$wp_menus_raw    = wp_get_nav_menus();
 		$kmbkpe_menus    = array();
 		if ( is_array( $wp_menus_raw ) ) {
 			foreach ( $wp_menus_raw as $m ) {
@@ -222,22 +292,28 @@ class Builder {
 			}
 		}
 
+		$page_tpl = (string) get_post_meta( $post->ID, KMBK_PAGE_ENGINE_META_TEMPLATE, true );
+		if ( '' === $page_tpl ) {
+			$wp_tpl   = (string) get_post_meta( $post->ID, '_wp_page_template', true );
+			$page_tpl = in_array( $wp_tpl, array( 'kmbkpe-canvas', 'kmbkpe-fullwidth' ), true ) ? $wp_tpl : 'default';
+		}
+
 		$kmbkpe_config = array(
-			'postId'      => absint( $post->ID ),
-			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
-			'nonce'       => wp_create_nonce( 'kmbk_page_engine_editor_nonce' ),
-			'postLink'    => get_permalink( $post->ID ),
-			'placeholder' => KMBK_PAGE_ENGINE_URL . 'assets/img/placeholder.svg',
-			'settings'    => $kmbkpe_settings,
-			'design'      => $kmbkpe_design,
-			'blocks'      => $kmbkpe_blocks,
-			'menus'       => $kmbkpe_menus,
-			'components'  => array(),
-			'isPro'       => kmbk_page_engine()->is_pro(),
+			'postId'       => absint( $post->ID ),
+			'pageTemplate' => $page_tpl,
+			'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
+			'nonce'        => wp_create_nonce( 'kmbk_page_engine_editor_nonce' ),
+			'postLink'     => get_permalink( $post->ID ),
+			'placeholder'  => KMBK_PAGE_ENGINE_URL . 'assets/img/placeholder.svg',
+			'settings'     => $kmbkpe_settings,
+			'design'       => $kmbkpe_design,
+			'blocks'       => $kmbkpe_blocks,
+			'menus'        => $kmbkpe_menus,
+			'components'   => array(),
+			'isPro'        => kmbk_page_engine()->is_pro(),
 		);
 		$kmbkpe_config = (array) apply_filters( 'kmbk_page_engine_editor_config', $kmbkpe_config, $post );
 
-		// Enqueue studio styles and scripts cleanly through WordPress APIs.
 		wp_enqueue_style( 'kmbk-page-engine-studio', KMBK_PAGE_ENGINE_URL . 'assets/css/editor.css', array(), KMBK_PAGE_ENGINE_VERSION );
 		wp_enqueue_style( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/css/frontend.css', array(), KMBK_PAGE_ENGINE_VERSION );
 		wp_enqueue_script( 'kmbk-page-engine-studio', KMBK_PAGE_ENGINE_URL . 'assets/js/editor.js', array( 'jquery' ), KMBK_PAGE_ENGINE_VERSION, true );
@@ -271,10 +347,11 @@ class Builder {
 		$decoded   = '' !== $meta_data ? json_decode( $meta_data, true ) : null;
 		wp_send_json_success(
 			array(
-				'title'     => $post ? $post->post_title : '',
-				'status'    => $post ? $post->post_status : 'draft',
-				'permalink' => get_permalink( $post_id ),
-				'data'      => is_array( $decoded ) ? $decoded : null,
+				'title'        => $post ? $post->post_title : '',
+				'status'       => $post ? $post->post_status : 'draft',
+				'permalink'    => get_permalink( $post_id ),
+				'pageTemplate' => (string) ( get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_TEMPLATE, true ) ?: 'default' ),
+				'data'         => is_array( $decoded ) ? $decoded : null,
 			)
 		);
 	}
@@ -344,10 +421,14 @@ class Builder {
 			wp_send_json_error( __( 'Permission denied.', 'kmbk-page-engine' ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated via json_decode below; element fields are escaped at render time.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$tree_raw  = isset( $_POST['tree'] ) ? wp_unslash( $_POST['tree'] ) : '';
 		$title     = isset( $_POST['title'] ) ? sanitize_text_field( wp_unslash( $_POST['title'] ) ) : '';
 		$save_mode = isset( $_POST['save_mode'] ) ? sanitize_key( wp_unslash( $_POST['save_mode'] ) ) : 'publish';
+		$page_tpl  = isset( $_POST['page_template'] ) ? sanitize_key( wp_unslash( $_POST['page_template'] ) ) : 'default';
+		if ( ! in_array( $page_tpl, array( 'default', 'kmbkpe-canvas', 'kmbkpe-fullwidth' ), true ) ) {
+			$page_tpl = 'default';
+		}
 
 		$tree = json_decode( (string) $tree_raw, true );
 		if ( ! is_array( $tree ) ) {
@@ -386,10 +467,14 @@ class Builder {
 
 		update_post_meta( $post_id, KMBK_PAGE_ENGINE_META_ENABLED, '1' );
 		update_post_meta( $post_id, KMBK_PAGE_ENGINE_META_DATA, $encoded_tree );
+		update_post_meta( $post_id, KMBK_PAGE_ENGINE_META_TEMPLATE, $page_tpl );
+		if ( 'page' === get_post_type( $post_id ) ) {
+			update_post_meta( $post_id, '_wp_page_template', 'default' === $page_tpl ? 'default' : $page_tpl );
+		}
 
 		$opts = Settings::get_options();
 		if ( '1' === (string) $opts['sync_post_content'] ) {
-			$update_args['post_content'] = Renderer::render_tree_html( $tree );
+			$update_args['post_content'] = Renderer::render_tree_html( $tree, $post_id );
 		}
 
 		remove_action( 'post_updated', 'wp_save_post_revision' );
@@ -417,7 +502,7 @@ class Builder {
 			add_query_arg(
 				array(
 					'kmbk_page_engine_launch' => 1,
-					'post_id'          => $post->ID,
+					'post_id'                 => $post->ID,
 				),
 				admin_url( 'admin.php' )
 			),
@@ -451,7 +536,7 @@ class Builder {
 			add_query_arg(
 				array(
 					'kmbk_page_engine_launch' => 1,
-					'post_id'          => $post_id,
+					'post_id'                 => $post_id,
 				),
 				admin_url( 'admin.php' )
 			),

@@ -1046,3 +1046,103 @@ body.kmbkpe-studio {
 .kmbkpe-live-spring-pop.kmbkpe-live-prep { transform: scale(0.86) !important; }
 .kmbkpe-live-play { opacity: 1 !important; transform: none !important; filter: blur(0) !important; transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1), filter 0.65s ease !important; }
 .kmbkpe-live-spring-pop.kmbkpe-live-play { transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.34,1.56,0.64,1) !important; }
+
+/* ---- Page Template Select, TRBL Grid, Inline Toolbar & Context Menu (v1.1.0) ---- */
+.kmbkpe-tpl-select {
+	height: 32px;
+	padding: 0 10px;
+	border-radius: 8px;
+	border: 1px solid var(--kmbkpe-border-strong);
+	background: var(--kmbkpe-input);
+	color: var(--kmbkpe-text);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	max-width: 132px;
+}
+
+.kmbkpe-trbl-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+}
+.kmbkpe-trbl-cell {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.kmbkpe-trbl-cell span {
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--kmbkpe-muted);
+	text-align: center;
+}
+.kmbkpe-trbl-cell input {
+	padding: 6px 5px !important;
+	text-align: center;
+	font-size: 12px !important;
+}
+
+.kmbkpe-2col-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.kmbkpe-inline-toolbar {
+	position: fixed;
+	z-index: 1150;
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	background: #0f172a;
+	padding: 4px 6px;
+	border-radius: 10px;
+	box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.kmbkpe-inline-toolbar[hidden] { display: none !important; }
+.kmbkpe-inline-toolbar button {
+	width: 28px;
+	height: 28px;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: #f8fafc;
+	font-size: 13px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.kmbkpe-inline-toolbar button:hover { background: rgba(255, 255, 255, 0.16); }
+
+.kmbkpe-ctx-menu {
+	position: fixed;
+	z-index: 1180;
+	min-width: 180px;
+	background: var(--kmbkpe-panel);
+	border: 1px solid var(--kmbkpe-border-strong);
+	border-radius: 12px;
+	box-shadow: var(--kmbkpe-shadow-lg);
+	padding: 6px;
+}
+.kmbkpe-ctx-menu[hidden] { display: none !important; }
+.kmbkpe-ctx-item {
+	display: block;
+	width: 100%;
+	text-align: left;
+	background: transparent;
+	border: none;
+	color: var(--kmbkpe-text);
+	font-size: 12.5px;
+	font-weight: 500;
+	padding: 8px 10px;
+	border-radius: 7px;
+	cursor: pointer;
+}
+.kmbkpe-ctx-item:hover { background: var(--kmbkpe-accent-soft); color: var(--kmbkpe-accent); }
+.kmbkpe-ctx-item.is-danger:hover { background: #fef2f2; color: #dc2626; }
+.kmbkpe-ctx-item:disabled { opacity: 0.45; cursor: not-allowed; }
+.kmbkpe-tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
