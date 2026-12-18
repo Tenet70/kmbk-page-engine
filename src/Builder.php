@@ -314,9 +314,12 @@ class Builder {
 		);
 		$kmbkpe_config = (array) apply_filters( 'kmbk_page_engine_editor_config', $kmbkpe_config, $post );
 
-		wp_enqueue_style( 'kmbk-page-engine-studio', KMBK_PAGE_ENGINE_URL . 'assets/css/editor.css', array(), KMBK_PAGE_ENGINE_VERSION );
-		wp_enqueue_style( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/css/frontend.css', array(), KMBK_PAGE_ENGINE_VERSION );
-		wp_enqueue_script( 'kmbk-page-engine-studio', KMBK_PAGE_ENGINE_URL . 'assets/js/editor.js', array( 'jquery' ), KMBK_PAGE_ENGINE_VERSION, true );
+		$ver_ed_css = (string) ( @filemtime( KMBK_PAGE_ENGINE_PATH . 'assets/css/editor.css' ) ?: KMBK_PAGE_ENGINE_VERSION );
+		$ver_fe_css = (string) ( @filemtime( KMBK_PAGE_ENGINE_PATH . 'assets/css/frontend.css' ) ?: KMBK_PAGE_ENGINE_VERSION );
+		$ver_ed_js  = (string) ( @filemtime( KMBK_PAGE_ENGINE_PATH . 'assets/js/editor.js' ) ?: KMBK_PAGE_ENGINE_VERSION );
+		wp_enqueue_style( 'kmbk-page-engine-studio', KMBK_PAGE_ENGINE_URL . 'assets/css/editor.css', array(), $ver_ed_css );
+		wp_enqueue_style( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/css/frontend.css', array(), $ver_fe_css );
+		wp_enqueue_script( 'kmbk-page-engine-studio', KMBK_PAGE_ENGINE_URL . 'assets/js/editor.js', array( 'jquery' ), $ver_ed_js, true );
 		wp_add_inline_script( 'kmbk-page-engine-studio', 'window.KMBK_PAGE_ENGINE_CONFIG = ' . wp_json_encode( $kmbkpe_config ) . ';', 'before' );
 
 		do_action( 'kmbk_page_engine_editor_enqueue_assets', $post );

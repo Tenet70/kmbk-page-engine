@@ -847,17 +847,27 @@
 		el.style.setProperty('--kmbkpe-anim-dist', dist + 'px');
 		el.style.setProperty('--kmbkpe-anim-x', ax);
 		el.style.setProperty('--kmbkpe-anim-y', ay);
+		el.style.setProperty('transition', 'none', 'important');
 
 		var cls = 'kmbkpe-live-' + entrance;
 		$t.removeClass(function (idx, c) {
 			return (c.match(/(^|\s)kmbkpe-live-\S+/g) || []).join(' ');
 		}).addClass(cls + ' kmbkpe-live-prep');
 
+		void el.offsetWidth;
+
 		requestAnimationFrame(function () {
 			requestAnimationFrame(function () {
+				var playEase = (entrance === 'spring-pop' && !cfg.entranceEasing) ? ANIM_EASING_MAP.bounce : ease;
+				var tr = 'opacity ' + dur + 'ms ' + playEase + ' ' + delay + 'ms, ' +
+					'transform ' + dur + 'ms ' + playEase + ' ' + delay + 'ms, ' +
+					'filter ' + dur + 'ms ease ' + delay + 'ms, ' +
+					'clip-path ' + dur + 'ms ' + playEase + ' ' + delay + 'ms';
+				el.style.setProperty('transition', tr, 'important');
 				$t.removeClass('kmbkpe-live-prep').addClass('kmbkpe-live-play');
 				var timer = setTimeout(function () {
 					$t.removeClass(cls + ' kmbkpe-live-play');
+					el.style.removeProperty('transition');
 					['--kmbkpe-anim-dur', '--kmbkpe-anim-delay', '--kmbkpe-anim-ease', '--kmbkpe-anim-dist', '--kmbkpe-anim-x', '--kmbkpe-anim-y'].forEach(function (prop) {
 						el.style.removeProperty(prop);
 					});

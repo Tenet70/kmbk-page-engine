@@ -175,7 +175,8 @@ class Renderer {
 			wp_enqueue_style( 'kmbk-page-engine-google-fonts', $font_url, array(), KMBK_PAGE_ENGINE_VERSION );
 		}
 
-		wp_enqueue_style( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/css/frontend.css', array(), KMBK_PAGE_ENGINE_VERSION );
+		$ver_fe_css = (string) ( @filemtime( KMBK_PAGE_ENGINE_PATH . 'assets/css/frontend.css' ) ?: KMBK_PAGE_ENGINE_VERSION );
+		wp_enqueue_style( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/css/frontend.css', array(), $ver_fe_css );
 
 		$inline_parts   = array();
 		$inline_parts[] = self::build_brand_styles_css();
@@ -201,7 +202,8 @@ class Renderer {
 		wp_add_inline_style( 'kmbk-page-engine-frontend', implode( "\n\n", $inline_parts ) );
 
 		// Always enqueue frontend.js when Page Engine is active so interactive widgets (menus, tabs, accordions, sliders, galleries, video) never break when animations are disabled.
-		wp_enqueue_script( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/js/frontend.js', array(), KMBK_PAGE_ENGINE_VERSION, true );
+		$ver_fe_js = (string) ( @filemtime( KMBK_PAGE_ENGINE_PATH . 'assets/js/frontend.js' ) ?: KMBK_PAGE_ENGINE_VERSION );
+		wp_enqueue_script( 'kmbk-page-engine-frontend', KMBK_PAGE_ENGINE_URL . 'assets/js/frontend.js', array(), $ver_fe_js, true );
 		wp_localize_script(
 			'kmbk-page-engine-frontend',
 			'KMBK_PAGE_ENGINE_FRONT',
