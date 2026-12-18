@@ -105,7 +105,9 @@
 		'padding', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
 		'margin', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
 		'radius', 'borderWidth', 'borderColor', 'shadow', 'opacity', 'minHeight',
-		'glass', 'aurora', 'noise', 'ambientFloat', 'gradientRing', 'hoverFx', 'entrance', 'entranceDelay',
+		'glass', 'aurora', 'noise', 'ambientFloat', 'gradientRing', 'hoverFx',
+		'entrance', 'entranceDuration', 'entranceDelay', 'entranceEasing', 'entranceDirection', 'entranceDistance',
+		'staggerChildren', 'staggerStep',
 		'responsive', 'states', 'customClass', 'customCss'
 	];
 
@@ -811,15 +813,56 @@
 		$st.text(rules.join('\n'));
 	}
 
-	function previewEntranceEffect(id, entrance) {
+	var ANIM_EASING_MAP = {
+		smooth: 'cubic-bezier(0.22,1,0.36,1)',
+		'ease-out': 'cubic-bezier(0,0,0.2,1)',
+		'ease-in-out': 'cubic-bezier(0.4,0,0.2,1)',
+		linear: 'linear',
+		snappy: 'cubic-bezier(0.16,1,0.3,1)',
+		bounce: 'cubic-bezier(0.34,1.56,0.64,1)'
+	};
+
+	function previewEntranceEffect(id, entrance, opts) {
 		var $t = $('#' + id);
 		if (!$t.length || !entrance || entrance === 'none') return;
+		var prevTimer = $t.data('kmbkpePreviewTimer');
+		if (prevTimer) clearTimeout(prevTimer);
+
+		var cfg = opts || (findNodeInfo(id) ? findNodeInfo(id).node : {}) || {};
+		var dur = Math.max(100, Math.min(5000, parseInt(cfg.entranceDuration, 10) || 700));
+		var delay = Math.max(0, Math.min(5000, parseInt(cfg.entranceDelay, 10) || 0));
+		var dist = Math.max(4, Math.min(200, parseInt(cfg.entranceDistance, 10) || 26));
+		var ease = ANIM_EASING_MAP[cfg.entranceEasing] || ANIM_EASING_MAP.smooth;
+		var dir = cfg.entranceDirection || 'none';
+		var ax = '0px', ay = '0px';
+		if (dir === 'up') ay = dist + 'px';
+		else if (dir === 'down') ay = (-dist) + 'px';
+		else if (dir === 'left') ax = dist + 'px';
+		else if (dir === 'right') ax = (-dist) + 'px';
+
+		var el = $t[0];
+		el.style.setProperty('--kmbkpe-anim-dur', dur + 'ms');
+		el.style.setProperty('--kmbkpe-anim-delay', delay + 'ms');
+		el.style.setProperty('--kmbkpe-anim-ease', ease);
+		el.style.setProperty('--kmbkpe-anim-dist', dist + 'px');
+		el.style.setProperty('--kmbkpe-anim-x', ax);
+		el.style.setProperty('--kmbkpe-anim-y', ay);
+
 		var cls = 'kmbkpe-live-' + entrance;
-		$t.removeClass('kmbkpe-live-play').addClass(cls + ' kmbkpe-live-prep');
+		$t.removeClass(function (idx, c) {
+			return (c.match(/(^|\s)kmbkpe-live-\S+/g) || []).join(' ');
+		}).addClass(cls + ' kmbkpe-live-prep');
+
 		requestAnimationFrame(function () {
 			requestAnimationFrame(function () {
 				$t.removeClass('kmbkpe-live-prep').addClass('kmbkpe-live-play');
-				setTimeout(function () { $t.removeClass(cls + ' kmbkpe-live-play'); }, 900);
+				var timer = setTimeout(function () {
+					$t.removeClass(cls + ' kmbkpe-live-play');
+					['--kmbkpe-anim-dur', '--kmbkpe-anim-delay', '--kmbkpe-anim-ease', '--kmbkpe-anim-dist', '--kmbkpe-anim-x', '--kmbkpe-anim-y'].forEach(function (prop) {
+						el.style.removeProperty(prop);
+					});
+				}, dur + delay + 180);
+				$t.data('kmbkpePreviewTimer', timer);
 			});
 		});
 	}
@@ -2018,25 +2061,173 @@
 		}
 	}
 
+	function makeRangeNumberField(val, min, max, step, onChange) {
+		var $wrap = $('<div class="kmbkpe-range-row"></div>');
+		var $rng = $('<input type="range" />').attr({ min: min, max: max, step: step }).val(val);
+		var $num = $('<input type="number" />').attr({ min: min, max: max, step: step }).val(val);
+		$rng.on('input', function () {
+			var v = parseInt($(this).val(), 10);
+			$num.val(v);
+			onChange(v, false);
+		}).on('change', function () {
+			onChange(parseInt($(this).val(), 10), true);
+		});
+		$num.on('change', function () {
+			var v = Math.max(min, Math.min(max, parseInt($(this).val(), 10) || min));
+			$(this).val(v);
+			$rng.val(v);
+			onChange(v, true);
+		});
+		$wrap.append($rng, $num);
+		return $wrap;
+	}
+
 	function renderAnimateTab($body, obj, isSection) {
 		$body.append('<div class="kmbkpe-group-heading">Scroll Entrance</div>');
-		var $ent = $('<select><option value="none">No Animation</option><option value="fade-in">Gentle Fade In</option><option value="fade-up">Slide Up &amp; Fade</option><option value="fade-down">Slide Down &amp; Fade</option><option value="fade-left">Slide From Right</option><option value="fade-right">Slide From Left</option><option value="zoom-in">Soft Zoom In</option><option value="blur-focus">Blur to Sharp</option><option value="spring-pop">Playful Spring Pop</option></select>').val(obj.entrance || 'none');
+		var $ent = $('<select>' +
+			'<option value="none">No Animation</option>' +
+			'<option value="fade-in">Gentle Fade In</option>' +
+			'<option value="fade-up">Slide Up &amp; Fade</option>' +
+			'<option value="fade-down">Slide Down &amp; Fade</option>' +
+			'<option value="fade-left">Slide From Right</option>' +
+			'<option value="fade-right">Slide From Left</option>' +
+			'<option value="zoom-in">Soft Zoom In</option>' +
+			'<option value="zoom-out">Soft Zoom Out</option>' +
+			'<option value="clip-left">Wipe From Left</option>' +
+			'<option value="clip-right">Wipe From Right</option>' +
+			'<option value="clip-up">Wipe From Bottom</option>' +
+			'<option value="clip-down">Wipe From Top</option>' +
+			'<option value="blur-focus">Blur to Sharp</option>' +
+			'<option value="flip-3d">3D Perspective Flip</option>' +
+			'<option value="skew-settle">Dynamic Skew Settle</option>' +
+			'<option value="spring-pop">Playful Spring Pop</option>' +
+			'</select>').val(obj.entrance || 'none');
 		$ent.on('change', function () {
 			obj.entrance = $(this).val();
 			pushHistory();
-			previewEntranceEffect(obj.id, obj.entrance);
+			refreshInspector();
+			previewEntranceEffect(obj.id, obj.entrance, obj);
 		});
 		addField($body, 'When Scrolled Into View', $ent);
 
+		var curEnt = obj.entrance || 'none';
+		if (curEnt !== 'none') {
+			var isFadeDir = /^fade-(up|down|left|right)$/.test(curEnt);
+			var isClipDir = /^clip-(up|down|left|right)$/.test(curEnt);
+			if (isFadeDir || isClipDir) {
+				var prefix = isFadeDir ? 'fade-' : 'clip-';
+				var curDir = curEnt.replace(prefix, '');
+				var $dir = $('<select>' +
+					'<option value="up">From Bottom (Up)</option>' +
+					'<option value="down">From Top (Down)</option>' +
+					'<option value="left">' + (isFadeDir ? 'From Right (Left)' : 'From Left') + '</option>' +
+					'<option value="right">' + (isFadeDir ? 'From Left (Right)' : 'From Right') + '</option>' +
+					'</select>').val(curDir);
+				$dir.on('change', function () {
+					obj.entrance = prefix + $(this).val();
+					pushHistory();
+					refreshInspector();
+					previewEntranceEffect(obj.id, obj.entrance, obj);
+				});
+				addField($body, 'Direction', $dir);
+			} else {
+				var $dir2 = $('<select>' +
+					'<option value="none">In Place (Center)</option>' +
+					'<option value="up">Slide Up (From Bottom)</option>' +
+					'<option value="down">Slide Down (From Top)</option>' +
+					'<option value="left">Slide Left (From Right)</option>' +
+					'<option value="right">Slide Right (From Left)</option>' +
+					'</select>').val(obj.entranceDirection || 'none');
+				$dir2.on('change', function () {
+					obj.entranceDirection = $(this).val();
+					pushHistory();
+					refreshInspector();
+					previewEntranceEffect(obj.id, obj.entrance, obj);
+				});
+				addField($body, 'Direction', $dir2);
+			}
+
+			var curDur = parseInt(obj.entranceDuration, 10) || 700;
+			var $presets = $('<div class="kmbkpe-speed-presets"></div>');
+			[[350, 'Fast'], [700, 'Normal'], [1100, 'Slow'], [1600, 'Cinematic']].forEach(function (p) {
+				var $pb = $('<button type="button">' + p[1] + '</button>');
+				if (curDur === p[0]) $pb.addClass('is-active');
+				$pb.on('click', function () {
+					obj.entranceDuration = p[0];
+					pushHistory();
+					refreshInspector();
+					previewEntranceEffect(obj.id, obj.entrance, obj);
+				});
+				$presets.append($pb);
+			});
+			addField($body, 'Speed Preset', $presets);
+
+			addField($body, 'Duration (ms)', makeRangeNumberField(curDur, 150, 2500, 50, function (v, commit) {
+				obj.entranceDuration = v;
+				if (commit) {
+					pushHistory();
+					refreshInspector();
+					previewEntranceEffect(obj.id, obj.entrance, obj);
+				}
+			}));
+
+			var curDelay = parseInt(obj.entranceDelay, 10) || 0;
+			addField($body, 'Start Delay (ms)', makeRangeNumberField(curDelay, 0, 2000, 50, function (v, commit) {
+				obj.entranceDelay = v;
+				if (commit) {
+					pushHistory();
+					previewEntranceEffect(obj.id, obj.entrance, obj);
+				}
+			}));
+
+			var $ease = $('<select>' +
+				'<option value="smooth">Smooth (Default)</option>' +
+				'<option value="ease-out">Ease Out</option>' +
+				'<option value="ease-in-out">Ease In-Out</option>' +
+				'<option value="snappy">Snappy</option>' +
+				'<option value="bounce">Playful Bounce</option>' +
+				'<option value="linear">Linear (Constant)</option>' +
+				'</select>').val(obj.entranceEasing || 'smooth');
+			$ease.on('change', function () {
+				obj.entranceEasing = $(this).val();
+				pushHistory();
+				previewEntranceEffect(obj.id, obj.entrance, obj);
+			});
+			addField($body, 'Easing / Feel', $ease);
+
+			var hasMove = isFadeDir || (obj.entranceDirection && obj.entranceDirection !== 'none') || curEnt === 'skew-settle' || curEnt === 'flip-3d';
+			if (hasMove) {
+				var curDist = parseInt(obj.entranceDistance, 10) || 26;
+				addField($body, 'Travel Distance (px)', makeRangeNumberField(curDist, 8, 120, 2, function (v, commit) {
+					obj.entranceDistance = v;
+					if (commit) {
+						pushHistory();
+						previewEntranceEffect(obj.id, obj.entrance, obj);
+					}
+				}));
+			}
+		}
+
 		var $rep = $('<button type="button" class="kmbkpe-replay-btn">▶ Preview Entrance Animation</button>').on('click', function () {
-			previewEntranceEffect(obj.id, obj.entrance || 'fade-up');
+			previewEntranceEffect(obj.id, obj.entrance || 'fade-up', obj);
 		});
 		$body.append($rep);
 
 		if (isSection) {
 			var $st = $('<label class="kmbkpe-check-row"><input type="checkbox" /> Animate items one after another (staggered)</label>');
-			$st.find('input').prop('checked', !!obj.staggerChildren).on('change', function () { obj.staggerChildren = $(this).is(':checked'); pushHistory(); });
+			$st.find('input').prop('checked', !!obj.staggerChildren).on('change', function () {
+				obj.staggerChildren = $(this).is(':checked');
+				pushHistory();
+				refreshInspector();
+			});
 			$body.append($st);
+			if (obj.staggerChildren) {
+				var curStep = parseInt(obj.staggerStep, 10) || 80;
+				addField($body, 'Stagger Interval (ms)', makeRangeNumberField(curStep, 20, 300, 10, function (v, commit) {
+					obj.staggerStep = v;
+					if (commit) pushHistory();
+				}));
+			}
 		}
 
 		$body.append('<div class="kmbkpe-group-heading">Hover Interaction</div>');

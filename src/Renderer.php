@@ -480,11 +480,12 @@ class Renderer {
 
 	/**
 	 * @param array<string, mixed> $item Node data.
-	 * @return array{class: string, attrs: string}
+	 * @return array{class: string, attrs: string, style: string}
 	 */
 	public static function build_motion_attrs( array $item ): array {
 		$classes = array();
 		$attrs   = '';
+		$styles  = array();
 
 		$entrance = isset( $item['entrance'] ) ? sanitize_key( (string) $item['entrance'] ) : 'none';
 		if ( '' !== $entrance && 'none' !== $entrance ) {
@@ -492,7 +493,37 @@ class Renderer {
 			$classes[] = 'kmbkpe-reveal-' . $entrance;
 			$attrs    .= ' data-kmbkpe-reveal="' . esc_attr( $entrance ) . '"';
 			if ( ! empty( $item['entranceDelay'] ) ) {
-				$attrs .= ' data-kmbkpe-delay="' . intval( $item['entranceDelay'] ) . '"';
+				$attrs .= ' data-kmbkpe-delay="' . max( 0, min( 5000, intval( $item['entranceDelay'] ) ) ) . '"';
+			}
+			if ( ! empty( $item['entranceDuration'] ) ) {
+				$dur      = max( 100, min( 5000, intval( $item['entranceDuration'] ) ) );
+				$styles[] = '--kmbkpe-anim-dur:' . $dur . 'ms;';
+			}
+			$easing_map = array(
+				'smooth'      => 'cubic-bezier(0.22,1,0.36,1)',
+				'ease-out'    => 'cubic-bezier(0,0,0.2,1)',
+				'ease-in-out' => 'cubic-bezier(0.4,0,0.2,1)',
+				'linear'      => 'linear',
+				'snappy'      => 'cubic-bezier(0.16,1,0.3,1)',
+				'bounce'      => 'cubic-bezier(0.34,1.56,0.64,1)',
+			);
+			$easing_key = isset( $item['entranceEasing'] ) ? sanitize_key( (string) $item['entranceEasing'] ) : '';
+			if ( '' !== $easing_key && isset( $easing_map[ $easing_key ] ) ) {
+				$styles[] = '--kmbkpe-anim-ease:' . $easing_map[ $easing_key ] . ';';
+			}
+			$dist = ! empty( $item['entranceDistance'] ) ? max( 4, min( 200, intval( $item['entranceDistance'] ) ) ) : 26;
+			if ( ! empty( $item['entranceDistance'] ) ) {
+				$styles[] = '--kmbkpe-anim-dist:' . $dist . 'px;';
+			}
+			$dir = isset( $item['entranceDirection'] ) ? sanitize_key( (string) $item['entranceDirection'] ) : '';
+			if ( 'up' === $dir ) {
+				$styles[] = '--kmbkpe-anim-x:0px;--kmbkpe-anim-y:' . $dist . 'px;';
+			} elseif ( 'down' === $dir ) {
+				$styles[] = '--kmbkpe-anim-x:0px;--kmbkpe-anim-y:-' . $dist . 'px;';
+			} elseif ( 'left' === $dir ) {
+				$styles[] = '--kmbkpe-anim-x:' . $dist . 'px;--kmbkpe-anim-y:0px;';
+			} elseif ( 'right' === $dir ) {
+				$styles[] = '--kmbkpe-anim-x:-' . $dist . 'px;--kmbkpe-anim-y:0px;';
 			}
 		}
 
@@ -539,8 +570,9 @@ class Renderer {
 			$classes[] = 'kmbkpe-gradient-ring';
 		}
 		if ( ! empty( $item['staggerChildren'] ) ) {
-			$classes[] = 'kmbkpe-stagger-parent';
-			$attrs    .= ' data-kmbkpe-stagger="80"';
+			$classes[]    = 'kmbkpe-stagger-parent';
+			$stagger_step = ! empty( $item['staggerStep'] ) ? max( 20, min( 1000, intval( $item['staggerStep'] ) ) ) : 80;
+			$attrs       .= ' data-kmbkpe-stagger="' . $stagger_step . '"';
 		}
 		if ( ! empty( $item['stickyStack'] ) ) {
 			$classes[] = 'kmbkpe-sticky-card';
@@ -567,6 +599,7 @@ class Renderer {
 		return array(
 			'class' => implode( ' ', array_filter( $classes ) ),
 			'attrs' => $attrs,
+			'style' => implode( ' ', $styles ),
 		);
 	}
 
@@ -640,6 +673,9 @@ class Renderer {
 			$outer_style = self::build_box_spacing( $section, 'padding', intval( $opts['default_padding'] ) )
 				. ' ' . self::build_box_spacing( $section, 'margin', 0 )
 				. " background-color: {$bg}; border-radius: {$radius}px; opacity: {$opacity};";
+			if ( '' !== $motion['style'] ) {
+				$outer_style .= ' ' . $motion['style'];
+			}
 
 			if ( $border_w > 0 ) {
 				$outer_style .= " border: {$border_w}px solid {$border_col};";
@@ -722,6 +758,9 @@ class Renderer {
 		$wrap_st    = self::build_box_spacing( $el, 'padding', 0 ) . ' ' . self::build_box_spacing( $el, 'margin', 0 );
 		$motion     = self::build_motion_attrs( $el );
 		$motion_cls = '' !== $motion['class'] ? ' ' . $motion['class'] : '';
+		if ( '' !== $motion['style'] ) {
+			$wrap_st = trim( $wrap_st . ' ' . $motion['style'] );
+		}
 		$text_fx    = isset( $el['textFx'] ) ? sanitize_key( (string) $el['textFx'] ) : 'none';
 		$text_cls   = ( '' !== $text_fx && 'none' !== $text_fx ) ? ' kmbkpe-tfx-' . $text_fx : '';
 		$text_attr  = in_array( $text_fx, array( 'split-words', 'split-chars', 'masked-line' ), true ) ? ' data-kmbkpe-textfx="' . esc_attr( $text_fx ) . '"' : '';
