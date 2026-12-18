@@ -59,6 +59,17 @@ class Settings {
 				array( 'name' => '--kmbkpe-space-md', 'value' => 'clamp(1.25rem, 3vw, 2.5rem)' ),
 				array( 'name' => '--kmbkpe-font-display', 'value' => 'clamp(1.85rem, 4vw, 3.25rem)' ),
 			),
+			'typography'   => array(
+				array( 'name' => 'Body', 'slug' => 'body', 'size' => 16, 'line_height' => 1.7, 'weight' => 400 ),
+				array( 'name' => 'Heading', 'slug' => 'heading', 'size' => 40, 'line_height' => 1.15, 'weight' => 700 ),
+			),
+			'spacing'      => array(
+				array( 'name' => 'Extra small', 'slug' => 'xs', 'size' => 8 ),
+				array( 'name' => 'Small', 'slug' => 'sm', 'size' => 12 ),
+				array( 'name' => 'Medium', 'slug' => 'md', 'size' => 16 ),
+				array( 'name' => 'Large', 'slug' => 'lg', 'size' => 24 ),
+				array( 'name' => 'Extra large', 'slug' => 'xl', 'size' => 40 ),
+			),
 			'classes'      => array(
 				array( 'name' => 'kmbkpe-card-elevated', 'css' => 'border-radius: 16px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); padding: 28px; background: #ffffff;' ),
 				array( 'name' => 'kmbkpe-pill-badge', 'css' => 'display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 600; font-size: 12px;' ),
@@ -76,7 +87,130 @@ class Settings {
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}
-		return wp_parse_args( $saved, self::get_brand_defaults() );
+		return self::sanitize_brand_styles( wp_parse_args( $saved, self::get_brand_defaults() ) );
+	}
+
+	/**
+	 * Sanitize the shared design system before saving it or using it to generate CSS.
+	 *
+	 * @param mixed $input Submitted or stored design data.
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize_brand_styles( $input ): array {
+		$input    = is_array( $input ) ? $input : array();
+		$defaults = self::get_brand_defaults();
+		$clean    = array(
+			'colors'       => array(),
+			'variables'    => array(),
+			'typography'   => array(),
+			'spacing'      => array(),
+			'classes'      => array(),
+			'google_fonts' => '',
+		);
+
+		$seen = array();
+		$rows = isset( $input['colors'] ) && is_array( $input['colors'] ) ? array_slice( $input['colors'], 0, 40 ) : $defaults['colors'];
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$name  = isset( $row['name'] ) ? sanitize_text_field( (string) $row['name'] ) : '';
+			$var   = isset( $row['var'] ) ? trim( (string) $row['var'] ) : '';
+			$value = isset( $row['value'] ) ? sanitize_hex_color( (string) $row['value'] ) : '';
+			if ( '' === $name || ! preg_match( '/^--[a-zA-Z][a-zA-Z0-9_-]{0,62}$/', $var ) || empty( $value ) || isset( $seen[ $var ] ) ) {
+				continue;
+			}
+			$seen[ $var ]        = true;
+			$clean['colors'][] = array(
+				'name'  => substr( $name, 0, 60 ),
+				'var'   => $var,
+				'value' => $value,
+			);
+		}
+
+		$rows = isset( $input['variables'] ) && is_array( $input['variables'] ) ? array_slice( $input['variables'], 0, 40 ) : $defaults['variables'];
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$name  = isset( $row['name'] ) ? trim( (string) $row['name'] ) : '';
+			$value = isset( $row['value'] ) ? trim( sanitize_text_field( (string) $row['value'] ) ) : '';
+			if ( ! preg_match( '/^--[a-zA-Z][a-zA-Z0-9_-]{0,62}$/', $name )
+				|| '' === $value
+				|| strlen( $value ) > 160
+				|| preg_match( '/[;{}<>\\\\]|url\s*\(|expression\s*\(/i', $value )
+				|| ! preg_match( '/^[a-zA-Z0-9#(),.%+\-\/\s]*$/', $value )
+				|| isset( $seen[ $name ] )
+			) {
+				continue;
+			}
+			$seen[ $name ]           = true;
+			$clean['variables'][] = array(
+				'name'  => $name,
+				'value' => $value,
+			);
+		}
+
+		$used_slugs = array();
+		$rows       = isset( $input['typography'] ) && is_array( $input['typography'] ) ? array_slice( $input['typography'], 0, 20 ) : $defaults['typography'];
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$name = isset( $row['name'] ) ? sanitize_text_field( (string) $row['name'] ) : '';
+			$slug = isset( $row['slug'] ) ? sanitize_title( (string) $row['slug'] ) : sanitize_title( $name );
+			if ( '' === $name || '' === $slug || isset( $used_slugs[ $slug ] ) ) {
+				continue;
+			}
+			$used_slugs[ $slug ]       = true;
+			$weight                    = isset( $row['weight'] ) ? absint( $row['weight'] ) : 400;
+			$clean['typography'][] = array(
+				'name'        => substr( $name, 0, 60 ),
+				'slug'        => substr( $slug, 0, 40 ),
+				'size'        => isset( $row['size'] ) ? max( 10, min( 96, absint( $row['size'] ) ) ) : 16,
+				'line_height' => isset( $row['line_height'] ) ? max( 1, min( 3, (float) $row['line_height'] ) ) : 1.5,
+				'weight'      => in_array( $weight, array( 300, 400, 500, 600, 700, 800 ), true ) ? $weight : 400,
+			);
+		}
+
+		$used_slugs = array();
+		$rows       = isset( $input['spacing'] ) && is_array( $input['spacing'] ) ? array_slice( $input['spacing'], 0, 20 ) : $defaults['spacing'];
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$name = isset( $row['name'] ) ? sanitize_text_field( (string) $row['name'] ) : '';
+			$slug = isset( $row['slug'] ) ? sanitize_title( (string) $row['slug'] ) : sanitize_title( $name );
+			if ( '' === $name || '' === $slug || isset( $used_slugs[ $slug ] ) ) {
+				continue;
+			}
+			$used_slugs[ $slug ]  = true;
+			$clean['spacing'][] = array(
+				'name' => substr( $name, 0, 60 ),
+				'slug' => substr( $slug, 0, 40 ),
+				'size' => isset( $row['size'] ) ? max( 0, min( 256, absint( $row['size'] ) ) ) : 16,
+			);
+		}
+
+		$rows = isset( $input['classes'] ) && is_array( $input['classes'] ) ? array_slice( $input['classes'], 0, 40 ) : $defaults['classes'];
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$name = isset( $row['name'] ) ? sanitize_html_class( (string) $row['name'] ) : '';
+			$css  = isset( $row['css'] ) ? sanitize_textarea_field( (string) $row['css'] ) : '';
+			if ( '' !== $name && '' !== $css ) {
+				$clean['classes'][] = array(
+					'name' => substr( $name, 0, 60 ),
+					'css'  => substr( $css, 0, 2000 ),
+				);
+			}
+		}
+
+		$fonts                   = isset( $input['google_fonts'] ) ? sanitize_text_field( (string) $input['google_fonts'] ) : (string) $defaults['google_fonts'];
+		$clean['google_fonts'] = substr( (string) preg_replace( '/[^A-Za-z0-9+,:;@ .\-]/', '', $fonts ), 0, 180 );
+
+		return $clean;
 	}
 
 	/**

@@ -69,44 +69,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="kmbkpe-bar-right">
-			<button type="button" class="kmbkpe-icon-btn" id="kmbkpe-open-cmd" title="<?php esc_attr_e( 'Quick Search (Ctrl+K)', 'kmbk-page-engine' ); ?>">
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-			</button>
-
-			<button type="button" class="kmbkpe-ghost-btn" id="kmbkpe-open-design" title="<?php esc_attr_e( 'Brand Colors, Fonts & Saved Styles', 'kmbk-page-engine' ); ?>">
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6Z"/></svg>
-				<span><?php esc_html_e( 'Brand', 'kmbk-page-engine' ); ?></span>
-			</button>
-
-			<select id="kmbkpe-page-template" class="kmbkpe-tpl-select" title="<?php esc_attr_e( 'Page Layout Template', 'kmbk-page-engine' ); ?>" aria-label="<?php esc_attr_e( 'Page Layout Template', 'kmbk-page-engine' ); ?>">
-				<option value="default"><?php esc_html_e( 'Theme Default', 'kmbk-page-engine' ); ?></option>
-				<option value="kmbkpe-fullwidth"><?php esc_html_e( 'Full-Width', 'kmbk-page-engine' ); ?></option>
-				<option value="kmbkpe-canvas"><?php esc_html_e( 'Blank Canvas', 'kmbk-page-engine' ); ?></option>
-			</select>
-
-			<button type="button" class="kmbkpe-ghost-btn" id="kmbkpe-open-templates" title="<?php esc_attr_e( 'Insert Ready-Made Starter Sections', 'kmbk-page-engine' ); ?>">
-				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-				<span><?php esc_html_e( 'Layouts', 'kmbk-page-engine' ); ?></span>
-			</button>
-
-			<!-- Clean More Dropdown -->
 			<div class="kmbkpe-more-wrap">
-				<button type="button" class="kmbkpe-icon-btn" id="kmbkpe-more-btn" aria-expanded="false" title="<?php esc_attr_e( 'More Studio Options', 'kmbk-page-engine' ); ?>">
+				<button type="button" class="kmbkpe-ghost-btn kmbkpe-more-trigger" id="kmbkpe-more-btn" aria-expanded="false" aria-haspopup="true" aria-controls="kmbkpe-more-menu" title="<?php esc_attr_e( 'More Studio Options', 'kmbk-page-engine' ); ?>">
 					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+					<span><?php esc_html_e( 'More', 'kmbk-page-engine' ); ?></span>
 				</button>
 				<div class="kmbkpe-more-menu" id="kmbkpe-more-menu">
+					<div class="kmbkpe-menu-heading"><?php esc_html_e( 'Studio', 'kmbk-page-engine' ); ?></div>
+					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-open-cmd" title="<?php esc_attr_e( 'Quick Search (Ctrl+K)', 'kmbk-page-engine' ); ?>"><?php esc_html_e( 'Quick Search', 'kmbk-page-engine' ); ?></button>
 					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-open-revisions"><?php esc_html_e( 'Page History (Revisions)', 'kmbk-page-engine' ); ?></button>
 					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-open-export"><?php esc_html_e( 'Backup / Import Page', 'kmbk-page-engine' ); ?></button>
 					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-toggle-theme"><?php esc_html_e( 'Switch Light / Dark Studio', 'kmbk-page-engine' ); ?></button>
 					<div class="kmbkpe-menu-sep"></div>
+					<div class="kmbkpe-menu-heading"><?php esc_html_e( 'Design & Layout', 'kmbk-page-engine' ); ?></div>
+					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-open-design" title="<?php esc_attr_e( 'Brand Colors, Fonts & Saved Styles', 'kmbk-page-engine' ); ?>"><?php esc_html_e( 'Brand Styles', 'kmbk-page-engine' ); ?></button>
+					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-open-accessibility" title="<?php esc_attr_e( 'Check accessibility in the page preview', 'kmbk-page-engine' ); ?>"><?php esc_html_e( 'Accessibility Check', 'kmbk-page-engine' ); ?></button>
+					<label class="kmbkpe-menu-label" for="kmbkpe-page-template"><?php esc_html_e( 'Page Layout', 'kmbk-page-engine' ); ?></label>
+					<select id="kmbkpe-page-template" class="kmbkpe-tpl-select kmbkpe-menu-select" title="<?php esc_attr_e( 'Page Layout Template', 'kmbk-page-engine' ); ?>">
+						<option value="default"><?php esc_html_e( 'Theme Default', 'kmbk-page-engine' ); ?></option>
+						<option value="kmbkpe-fullwidth"><?php esc_html_e( 'Full-Width', 'kmbk-page-engine' ); ?></option>
+						<option value="kmbkpe-canvas"><?php esc_html_e( 'Blank Canvas', 'kmbk-page-engine' ); ?></option>
+					</select>
+					<button type="button" class="kmbkpe-menu-item" id="kmbkpe-open-templates" title="<?php esc_attr_e( 'Insert Ready-Made Starter Sections', 'kmbk-page-engine' ); ?>"><?php esc_html_e( 'Browse Layouts', 'kmbk-page-engine' ); ?></button>
+					<a href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>" target="_blank" rel="noopener" class="kmbkpe-menu-item"><?php esc_html_e( 'Preview Live Page', 'kmbk-page-engine' ); ?></a>
+					<?php do_action( 'kmbk_page_engine_studio_toolbar_actions', $post ); ?>
+					<div class="kmbkpe-menu-sep"></div>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=kmbk-page-engine-settings' ) ); ?>" class="kmbkpe-menu-item"><?php esc_html_e( 'KMBK Page Engine Settings', 'kmbk-page-engine' ); ?></a>
 				</div>
 			</div>
-
-			<a href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>" target="_blank" class="kmbkpe-ghost-btn" title="<?php esc_attr_e( 'Open Live Page in New Tab', 'kmbk-page-engine' ); ?>">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-				<span><?php esc_html_e( 'Preview', 'kmbk-page-engine' ); ?></span>
-			</a>
 
 			<button type="button" class="kmbkpe-btn-secondary" id="kmbkpe-draft-btn"><?php esc_html_e( 'Save Draft', 'kmbk-page-engine' ); ?></button>
 			<button type="button" class="kmbkpe-btn-primary" id="kmbkpe-save-btn"><?php esc_html_e( 'Publish', 'kmbk-page-engine' ); ?></button>
@@ -295,6 +285,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 
+	<div class="kmbkpe-modal-overlay" id="kmbkpe-accessibility-modal">
+		<div class="kmbkpe-modal-dialog" style="width:640px;" role="dialog" aria-modal="true" aria-labelledby="kmbkpe-accessibility-title">
+			<div class="kmbkpe-modal-head">
+				<div>
+					<h3 id="kmbkpe-accessibility-title"><?php esc_html_e( 'Accessibility Check', 'kmbk-page-engine' ); ?></h3>
+					<p class="kmbkpe-subhint"><?php esc_html_e( 'Review common issues in this editor preview. This is a helpful check, not a complete accessibility evaluation.', 'kmbk-page-engine' ); ?></p>
+				</div>
+				<button type="button" class="kmbkpe-close-x" id="kmbkpe-close-accessibility" aria-label="<?php esc_attr_e( 'Close accessibility check', 'kmbk-page-engine' ); ?>">&times;</button>
+			</div>
+			<div class="kmbkpe-modal-scroll" id="kmbkpe-accessibility-results" aria-live="polite">
+				<p><?php esc_html_e( 'Run the check to review headings, image text alternatives, control labels, link names, and measurable text contrast.', 'kmbk-page-engine' ); ?></p>
+			</div>
+			<div class="kmbkpe-modal-foot">
+				<button type="button" class="kmbkpe-btn-secondary" id="kmbkpe-run-accessibility"><?php esc_html_e( 'Run Check Again', 'kmbk-page-engine' ); ?></button>
+			</div>
+		</div>
+	</div>
+
 	<!-- Page History Modal -->
 	<div class="kmbkpe-modal-overlay" id="kmbkpe-revisions-modal">
 		<div class="kmbkpe-modal-dialog" style="width:540px;">
@@ -459,6 +467,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 		</div>
 	</div>
+
+	<?php do_action( 'kmbk_page_engine_studio_modals', $post ); ?>
 
 	<?php wp_print_scripts( array( 'jquery', 'kmbk-page-engine-studio' ) ); ?>
 	<?php do_action( 'kmbk_page_engine_studio_footer_scripts' ); ?>

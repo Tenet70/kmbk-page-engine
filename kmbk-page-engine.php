@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       KMBK Page Engine
  * Plugin URI:        https://github.com/Tenet70/kmbk-page-engine
- * Description:       An open, fast, easy-to-use visual page builder with TRBL box-model controls, gradients & video backgrounds, 24+ native blocks, Blank Canvas / Full-Width page templates, local GDPR Google Fonts, inline rich text editing, Copy/Paste styles, Brand Styles, Page History, and smooth animations.
- * Version:           1.1.0
+ * Description:       Fast visual page builder with 26 blocks, responsive design, Blank Canvas, local fonts, reusable design tokens, and an editor accessibility check.
+ * Version:           1.2.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            KMBK Page Engine
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KMBK_PAGE_ENGINE_VERSION', '1.1.0' );
+define( 'KMBK_PAGE_ENGINE_VERSION', '1.2.1' );
 define( 'KMBK_PAGE_ENGINE_FILE', __FILE__ );
 define( 'KMBK_PAGE_ENGINE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'KMBK_PAGE_ENGINE_URL', plugin_dir_url( __FILE__ ) );

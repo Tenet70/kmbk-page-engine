@@ -113,6 +113,32 @@ class Renderer {
 		}
 
 		$classes_css = array();
+		if ( ! empty( $ds['typography'] ) && is_array( $ds['typography'] ) ) {
+			foreach ( $ds['typography'] as $style ) {
+				if ( empty( $style['slug'] ) ) {
+					continue;
+				}
+				$slug       = sanitize_title( (string) $style['slug'] );
+				$size       = max( 10, min( 96, absint( $style['size'] ?? 16 ) ) );
+				$line_height = max( 1, min( 3, (float) ( $style['line_height'] ?? 1.5 ) ) );
+				$weight     = in_array( (int) ( $style['weight'] ?? 400 ), array( 300, 400, 500, 600, 700, 800 ), true ) ? (int) $style['weight'] : 400;
+				$vars[]     = '--kmbkpe-type-' . $slug . '-size: ' . $size . 'px;';
+				$vars[]     = '--kmbkpe-type-' . $slug . '-line-height: ' . $line_height . ';';
+				$vars[]     = '--kmbkpe-type-' . $slug . '-weight: ' . $weight . ';';
+				$classes_css[] = '.kmbkpe-type-' . $slug . ', .kmbkpe-type-' . $slug . ' * { font-size: var(--kmbkpe-type-' . $slug . '-size) !important; line-height: var(--kmbkpe-type-' . $slug . '-line-height) !important; font-weight: var(--kmbkpe-type-' . $slug . '-weight) !important; }';
+			}
+		}
+		if ( ! empty( $ds['spacing'] ) && is_array( $ds['spacing'] ) ) {
+			foreach ( $ds['spacing'] as $space ) {
+				if ( empty( $space['slug'] ) ) {
+					continue;
+				}
+				$slug          = sanitize_title( (string) $space['slug'] );
+				$size          = max( 0, min( 256, absint( $space['size'] ?? 16 ) ) );
+				$vars[]        = '--kmbkpe-space-token-' . $slug . ': ' . $size . 'px;';
+				$classes_css[] = '.kmbkpe-space-token-' . $slug . ' { padding: var(--kmbkpe-space-token-' . $slug . ') !important; }';
+			}
+		}
 		if ( ! empty( $ds['classes'] ) && is_array( $ds['classes'] ) ) {
 			foreach ( $ds['classes'] as $cl ) {
 				if ( ! empty( $cl['name'] ) && ! empty( $cl['css'] ) ) {
@@ -438,7 +464,7 @@ class Renderer {
 	}
 
 	public function filter_content( string $content ): string {
-		if ( ! is_singular() ) {
+		if ( ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
 			return $content;
 		}
 		$post_id = get_the_ID();
@@ -1024,7 +1050,7 @@ class Renderer {
 				$h    = isset( $el['height'] ) ? max( 180, intval( $el['height'] ) ) : 340;
 				$bbox = sprintf( '%F,%F,%F,%F', $lng - 0.03, $lat - 0.02, $lng + 0.03, $lat + 0.02 );
 				$src  = 'https://www.openstreetmap.org/export/embed.html?bbox=' . rawurlencode( $bbox ) . '&layer=mapnik&marker=' . rawurlencode( $lat . ',' . $lng );
-				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><iframe class="kmbkpe-map-frame" src="%6$s" style="width:100%%;height:%7$dpx;border:0;border-radius:12px;" loading="lazy"></iframe></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( $src ), $h );
+				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><iframe class="kmbkpe-map-frame" title="%8$s" src="%6$s" style="width:100%%;height:%7$dpx;border:0;border-radius:12px;" loading="lazy"></iframe></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( $src ), $h, esc_attr__( 'Map showing this location', 'kmbk-page-engine' ) );
 
 			case 'file-download':
 				return sprintf( '<div id="%1$s" class="kmbkpe-el-wrap%2$s%3$s" style="%4$s"%5$s><a class="kmbkpe-download-btn" href="%6$s" download><span>&#11015; %7$s</span></a></div>', $el_id, $motion_cls, $cls_attr, esc_attr( $wrap_st ), $motion['attrs'], esc_url( (string) ( $el['fileUrl'] ?? '#' ) ), esc_html( (string) ( $el['label'] ?? __( 'Download File', 'kmbk-page-engine' ) ) ) );
@@ -1060,16 +1086,16 @@ class Renderer {
 			$yt_id     = $m[1];
 			$embed_url = 'https://www.youtube-nocookie.com/embed/' . $yt_id . '?autoplay=1&rel=0' . ( $loop ? '&loop=1&playlist=' . $yt_id : '' );
 			$thumb     = '' !== $poster ? $poster : 'https://i.ytimg.com/vi/' . $yt_id . '/hqdefault.jpg';
-			return '<div class="kmbkpe-video-facade" data-embed-url="' . esc_url( $embed_url ) . '" style="background-image:url(\'' . esc_url( $thumb ) . '\');"><button type="button" class="kmbkpe-video-play" aria-label="' . esc_attr__( 'Play Video', 'kmbk-page-engine' ) . '">' . self::render_svg_icon( 'play', 28, '#ffffff' ) . '</button></div>';
+			return '<div class="kmbkpe-video-facade" data-embed-url="' . esc_url( $embed_url ) . '" data-title="' . esc_attr__( 'Video player', 'kmbk-page-engine' ) . '" style="background-image:url(\'' . esc_url( $thumb ) . '\');"><button type="button" class="kmbkpe-video-play" aria-label="' . esc_attr__( 'Play Video', 'kmbk-page-engine' ) . '">' . self::render_svg_icon( 'play', 28, '#ffffff' ) . '</button></div>';
 		}
 
 		// Vimeo detection.
 		if ( preg_match( '/vimeo\.com\/(?:video\/)?(\d+)/', $url, $m ) ) {
 			$embed_url = 'https://player.vimeo.com/video/' . $m[1] . '?autoplay=1' . ( $loop ? '&loop=1' : '' );
 			if ( '' !== $poster ) {
-				return '<div class="kmbkpe-video-facade" data-embed-url="' . esc_url( $embed_url ) . '" style="background-image:url(\'' . esc_url( $poster ) . '\');"><button type="button" class="kmbkpe-video-play" aria-label="' . esc_attr__( 'Play Video', 'kmbk-page-engine' ) . '">' . self::render_svg_icon( 'play', 28, '#ffffff' ) . '</button></div>';
+				return '<div class="kmbkpe-video-facade" data-embed-url="' . esc_url( $embed_url ) . '" data-title="' . esc_attr__( 'Video player', 'kmbk-page-engine' ) . '" style="background-image:url(\'' . esc_url( $poster ) . '\');"><button type="button" class="kmbkpe-video-play" aria-label="' . esc_attr__( 'Play Video', 'kmbk-page-engine' ) . '">' . self::render_svg_icon( 'play', 28, '#ffffff' ) . '</button></div>';
 			}
-			return '<iframe src="' . esc_url( 'https://player.vimeo.com/video/' . $m[1] ) . '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+			return '<iframe title="' . esc_attr__( 'Vimeo video player', 'kmbk-page-engine' ) . '" src="' . esc_url( 'https://player.vimeo.com/video/' . $m[1] ) . '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
 		}
 
 		// Self-hosted MP4/WebM.

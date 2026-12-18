@@ -6,7 +6,7 @@
 
 	var cfg = window.KMBK_PAGE_ENGINE_CONFIG || {};
 	var cfgSettings = cfg.settings || {};
-	var cfgDesign = cfg.design || { colors: [], variables: [], classes: [], google_fonts: '' };
+	var cfgDesign = cfg.design || { colors: [], variables: [], typography: [], spacing: [], classes: [], google_fonts: '' };
 	var cfgBlocks = Array.isArray(cfg.blocks) ? cfg.blocks : [];
 	var cfgComponents = Array.isArray(cfg.components) ? cfg.components : [];
 	var cfgMenus = Array.isArray(cfg.menus) ? cfg.menus : [];
@@ -170,6 +170,10 @@
 
 	function escHtml(s) {
 		return $('<div>').text(s == null ? '' : String(s)).html();
+	}
+
+	function designSlug(value) {
+		return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'token';
 	}
 
 	function friendlyName(type) {
@@ -506,10 +510,50 @@
 
 	function renderBrandModal() {
 		var $b = $('#kmbkpe-design-visual-body').empty();
+		cfgDesign.typography = Array.isArray(cfgDesign.typography) ? cfgDesign.typography : [];
+		cfgDesign.spacing = Array.isArray(cfgDesign.spacing) ? cfgDesign.spacing : [];
 		$b.append('<div class="kmbkpe-group-heading">Site Font (Google Fonts)</div>');
 		var $gf = $('<div class="kmbkpe-form-group"><label>Google Font Family (e.g. Inter:wght@400;600;700 or Playfair+Display:wght@600;700)</label><input type="text" value="' + escHtml(cfgDesign.google_fonts || '') + '" /></div>');
 		$gf.find('input').on('input', function () { cfgDesign.google_fonts = $(this).val(); });
 		$b.append($gf);
+
+		$b.append('<div class="kmbkpe-group-heading">Typography Tokens</div>');
+		cfgDesign.typography.forEach(function (style, i) {
+			var $r = $('<div class="kmbkpe-ds-row"><input type="text" placeholder="Style name" aria-label="Typography style name" /><input type="number" min="10" max="96" step="1" aria-label="Font size in pixels" /><input type="number" min="1" max="3" step="0.05" aria-label="Line height" /><select aria-label="Font weight"><option value="300">300</option><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option><option value="800">800</option></select><button type="button" class="kmbkpe-tool-btn is-danger" aria-label="Remove typography style">&times;</button></div>');
+			$r.find('input').eq(0).val(style.name || '').on('input', function () {
+				style.name = $(this).val();
+				style.slug = designSlug(style.name);
+			});
+			$r.find('input').eq(1).val(style.size || 16).on('input', function () { style.size = $(this).val(); });
+			$r.find('input').eq(2).val(style.line_height || 1.5).on('input', function () { style.line_height = $(this).val(); });
+			$r.find('select').val(String(style.weight || 400)).on('change', function () { style.weight = $(this).val(); });
+			$r.find('button').on('click', function () { cfgDesign.typography.splice(i, 1); renderBrandModal(); });
+			$b.append($r);
+		});
+		$b.append(
+			$('<button type="button" class="kmbkpe-mini-pill">+ Add Typography Style</button>').on('click', function () {
+				cfgDesign.typography.push({ name: 'New style', slug: 'new-style', size: 18, line_height: 1.5, weight: 400 });
+				renderBrandModal();
+			})
+		);
+
+		$b.append('<div class="kmbkpe-group-heading">Spacing Tokens (pixels)</div>');
+		cfgDesign.spacing.forEach(function (space, i) {
+			var $r = $('<div class="kmbkpe-ds-row"><input type="text" placeholder="Token name" aria-label="Spacing token name" /><input type="number" min="0" max="256" step="1" aria-label="Spacing in pixels" /><span>px</span><button type="button" class="kmbkpe-tool-btn is-danger" aria-label="Remove spacing token">&times;</button></div>');
+			$r.find('input').eq(0).val(space.name || '').on('input', function () {
+				space.name = $(this).val();
+				space.slug = designSlug(space.name);
+			});
+			$r.find('input').eq(1).val(space.size || 0).on('input', function () { space.size = $(this).val(); });
+			$r.find('button').on('click', function () { cfgDesign.spacing.splice(i, 1); renderBrandModal(); });
+			$b.append($r);
+		});
+		$b.append(
+			$('<button type="button" class="kmbkpe-mini-pill" style="margin-bottom:14px;">+ Add Spacing Token</button>').on('click', function () {
+				cfgDesign.spacing.push({ name: 'New space', slug: 'new-space', size: 24 });
+				renderBrandModal();
+			})
+		);
 
 		$b.append('<div class="kmbkpe-group-heading">Brand Color Palette</div>');
 		(cfgDesign.colors || []).forEach(function (c, i) {
@@ -551,8 +595,156 @@
 				$('#kmbkpe-design-modal').hide();
 				syncLiveCustomCss();
 				showToast('Brand Styles saved!');
+			} else {
+				showToast((res && res.data) || 'Could not save Brand Styles.');
+			}
+		}).fail(function () { showToast('Could not save Brand Styles. Please try again.'); });
+	}
+
+	function getElementAccessibleName(el) {
+		var labelledBy = el.getAttribute('aria-labelledby');
+		if (labelledBy) {
+			var labelText = labelledBy.split(/\s+/).map(function (id) {
+				var label = document.getElementById(id);
+				return label ? label.textContent : '';
+			}).join(' ').trim();
+			if (labelText) return labelText;
+		}
+		return (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent || '').trim();
+	}
+
+	function parseOpaqueRgb(value) {
+		var match = String(value || '').match(/^rgba?\(([^)]+)\)$/i);
+		if (!match) return null;
+		var parts = match[1].split(',').map(function (part) { return parseFloat(part.trim()); });
+		if (parts.length < 3 || (parts.length > 3 && parts[3] < 0.99)) return null;
+		return parts.slice(0, 3);
+	}
+
+	function getOpaqueBackground(el, root) {
+		var current = el;
+		while (current && root.contains(current)) {
+			var style = window.getComputedStyle(current);
+			if (style.backgroundImage && style.backgroundImage !== 'none') return null;
+			var color = parseOpaqueRgb(style.backgroundColor);
+			if (color) return color;
+			if (current === root) break;
+			current = current.parentElement;
+		}
+		return null;
+	}
+
+	function relativeLuminance(rgb) {
+		var channels = rgb.map(function (value) {
+			var normalized = value / 255;
+			return normalized <= 0.04045 ? normalized / 12.92 : Math.pow((normalized + 0.055) / 1.055, 2.4);
+		});
+		return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+	}
+
+	function accessibilityAudit() {
+		var root = document.getElementById('kmbkpe-artboard');
+		var issues = [];
+		if (!root) return issues;
+
+		function addIssue(el, message, kind) {
+			var wrapper = el && el.closest ? el.closest('.kmbkpe-builder-element') : null;
+			issues.push({
+				message: message,
+				kind: kind || 'Review',
+				nodeId: wrapper ? wrapper.id : ''
+			});
+		}
+
+		var headings = Array.prototype.slice.call(root.querySelectorAll('h1,h2,h3,h4,h5,h6'));
+		var priorLevel = 0;
+		var h1Count = 0;
+		headings.forEach(function (heading) {
+			var level = parseInt(heading.tagName.substring(1), 10);
+			if (level === 1) h1Count++;
+			if (priorLevel && level > priorLevel + 1) {
+				addIssue(heading, 'Heading level jumps from H' + priorLevel + ' to H' + level + '.', 'Heading order');
+			}
+			priorLevel = level;
+		});
+		if (headings.length && !h1Count) {
+			addIssue(headings[0], 'No H1 heading appears in the preview. Consider adding one if this is the page’s main content.', 'Heading order');
+		}
+		if (h1Count > 1) {
+			addIssue(headings[1], 'More than one H1 heading appears in the preview. Review the page outline.', 'Heading order');
+		}
+
+		Array.prototype.forEach.call(root.querySelectorAll('img'), function (image) {
+			if (!image.hasAttribute('alt')) {
+				addIssue(image, 'Image is missing an alt attribute. Add a description, or use alt="" if it is decorative.', 'Image alternative');
 			}
 		});
+
+		Array.prototype.forEach.call(root.querySelectorAll('iframe'), function (frame) {
+			if (!frame.getAttribute('title') || !frame.getAttribute('title').trim()) {
+				addIssue(frame, 'Embedded content has no descriptive title.', 'Frame title');
+			}
+		});
+
+		Array.prototype.forEach.call(root.querySelectorAll('a,button,[role="button"]'), function (control) {
+			if (!getElementAccessibleName(control)) {
+				addIssue(control, 'Link or button has no discernible text or accessible name.', 'Control name');
+			}
+		});
+
+		Array.prototype.forEach.call(root.querySelectorAll('input,select,textarea'), function (control) {
+			if (control.type === 'hidden') return;
+			var hasLabel = control.labels && control.labels.length > 0;
+			var hasAria = control.hasAttribute('aria-label') || control.hasAttribute('aria-labelledby');
+			if (!hasLabel && !hasAria) {
+				addIssue(control, 'Form control has no associated label.', 'Form label');
+			}
+		});
+
+		Array.prototype.forEach.call(root.querySelectorAll('h1,h2,h3,h4,h5,h6,p,a,button,label,li'), function (textEl) {
+			if (!textEl.textContent.trim()) return;
+			var foreground = parseOpaqueRgb(window.getComputedStyle(textEl).color);
+			var background = getOpaqueBackground(textEl, root);
+			if (!foreground || !background) return;
+
+			var computed = window.getComputedStyle(textEl);
+			var fontSize = parseFloat(computed.fontSize) || 16;
+			var isBold = parseInt(computed.fontWeight, 10) >= 700;
+			var threshold = fontSize >= 24 || (fontSize >= 18.66 && isBold) ? 3 : 4.5;
+			var l1 = relativeLuminance(foreground);
+			var l2 = relativeLuminance(background);
+			var ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+			if (ratio < threshold) {
+				addIssue(textEl, 'Text contrast is approximately ' + ratio.toFixed(2) + ':1; aim for at least ' + threshold + ':1.', 'Text contrast');
+			}
+		});
+
+		return issues;
+	}
+
+	function renderAccessibilityResults() {
+		var $results = $('#kmbkpe-accessibility-results').empty();
+		var issues = accessibilityAudit();
+		if (!issues.length) {
+			$results.append($('<p class="kmbkpe-a11y-summary"></p>').text('No issues found in the checks that could be measured in this preview.'));
+		} else {
+			$results.append($('<p class="kmbkpe-a11y-summary"></p>').text(issues.length + ' item(s) to review. Some checks are heuristic; verify the published page with assistive technology and manual testing.'));
+			var $list = $('<ul class="kmbkpe-a11y-results-list"></ul>');
+			issues.forEach(function (issue) {
+				var $item = $('<li></li>');
+				$item.append($('<strong></strong>').text(issue.kind + ': '));
+				$item.append($('<span></span>').text(issue.message));
+				if (issue.nodeId) {
+					$('<button type="button" class="kmbkpe-mini-pill"></button>').text('Select element').on('click', function () {
+						$('#kmbkpe-accessibility-modal').hide();
+						selectNode(issue.nodeId);
+					}).appendTo($item);
+				}
+				$list.append($item);
+			});
+			$results.append($list);
+		}
+		$results.append($('<p class="kmbkpe-subhint"></p>').text('Contrast results skip gradients and transparent backgrounds. This tool does not certify WCAG compliance.'));
 	}
 
 	// =================================================================
@@ -560,8 +752,26 @@
 	// =================================================================
 	function syncLiveCustomCss() {
 		var rules = [];
+		var vars = [];
 		if (cfgDesign.colors) {
-			var vars = cfgDesign.colors.map(function (c) { return c.var + ':' + c.value + ';'; });
+			cfgDesign.colors.forEach(function (c) { vars.push(c.var + ':' + c.value + ';'); });
+		}
+		(cfgDesign.variables || []).forEach(function (v) {
+			if (v.name && v.value !== undefined) vars.push(v.name + ':' + v.value + ';');
+		});
+		(cfgDesign.typography || []).forEach(function (style) {
+			var slug = designSlug(style.slug || style.name);
+			vars.push('--kmbkpe-type-' + slug + '-size:' + (parseInt(style.size, 10) || 16) + 'px;');
+			vars.push('--kmbkpe-type-' + slug + '-line-height:' + (parseFloat(style.line_height) || 1.5) + ';');
+			vars.push('--kmbkpe-type-' + slug + '-weight:' + (parseInt(style.weight, 10) || 400) + ';');
+			rules.push('.kmbkpe-type-' + slug + ',.kmbkpe-type-' + slug + ' *{font-size:var(--kmbkpe-type-' + slug + '-size)!important;line-height:var(--kmbkpe-type-' + slug + '-line-height)!important;font-weight:var(--kmbkpe-type-' + slug + '-weight)!important;}');
+		});
+		(cfgDesign.spacing || []).forEach(function (space) {
+			var slug = designSlug(space.slug || space.name);
+			vars.push('--kmbkpe-space-token-' + slug + ':' + Math.max(0, Math.min(256, parseInt(space.size, 10) || 0)) + 'px;');
+			rules.push('.kmbkpe-space-token-' + slug + '{padding:var(--kmbkpe-space-token-' + slug + ')!important;}');
+		});
+		if (vars.length) {
 			rules.push(':root { --kmbkpe-container-width:' + boxedWidth + 'px; ' + vars.join(' ') + ' }');
 		}
 		if (cfgDesign.classes) {
@@ -1924,6 +2134,46 @@
 			$body.append($chips);
 		}
 
+		if ((cfgDesign.typography || []).length) {
+			$body.append('<div class="kmbkpe-group-heading">Typography Tokens</div>');
+			var $typeChips = $('<div class="kmbkpe-class-chips"></div>');
+			cfgDesign.typography.forEach(function (style) {
+				var className = 'kmbkpe-type-' + designSlug(style.slug || style.name);
+				var current = (obj.customClass || '').split(/\s+/).filter(Boolean);
+				var $chip = $('<button type="button" class="kmbkpe-pill-btn"></button>').text(style.name || className).toggleClass('active', current.indexOf(className) !== -1);
+				$chip.on('click', function () {
+					var classes = (obj.customClass || '').split(/\s+/).filter(Boolean);
+					var index = classes.indexOf(className);
+					if (index === -1) classes.push(className);
+					else classes.splice(index, 1);
+					obj.customClass = classes.join(' ');
+					pushHistory(); renderCanvas(); refreshInspector();
+				});
+				$typeChips.append($chip);
+			});
+			$body.append($typeChips);
+		}
+
+		if ((cfgDesign.spacing || []).length) {
+			$body.append('<div class="kmbkpe-group-heading">Padding Tokens</div>');
+			var $spaceChips = $('<div class="kmbkpe-class-chips"></div>');
+			cfgDesign.spacing.forEach(function (space) {
+				var className = 'kmbkpe-space-token-' + designSlug(space.slug || space.name);
+				var current = (obj.customClass || '').split(/\s+/).filter(Boolean);
+				var $chip = $('<button type="button" class="kmbkpe-pill-btn"></button>').text(space.name || className).toggleClass('active', current.indexOf(className) !== -1);
+				$chip.on('click', function () {
+					var classes = (obj.customClass || '').split(/\s+/).filter(Boolean);
+					var index = classes.indexOf(className);
+					if (index === -1) classes.push(className);
+					else classes.splice(index, 1);
+					obj.customClass = classes.join(' ');
+					pushHistory(); renderCanvas(); refreshInspector();
+				});
+				$spaceChips.append($chip);
+			});
+			$body.append($spaceChips);
+		}
+
 		$body.append('<div class="kmbkpe-group-heading">Advanced CSS</div>');
 		var $cl = $('<input type="text" placeholder="my-custom-class" />').val(obj.customClass || '');
 		$cl.on('input', function () { obj.customClass = $(this).val(); renderCanvas(); });
@@ -2118,6 +2368,7 @@
 			{ label: 'Save Draft', tag: 'Action', fn: function () { savePage('draft'); } },
 			{ label: 'Add New Section', tag: 'Layout', fn: function () { insertBlock('section'); } },
 			{ label: 'Open Brand Styles', tag: 'Design', fn: openDesignModal },
+			{ label: 'Check Accessibility', tag: 'Review', fn: function () { $('#kmbkpe-accessibility-modal').css('display', 'flex'); renderAccessibilityResults(); } },
 			{ label: 'Browse Starter Layouts', tag: 'Templates', fn: function () { $('#kmbkpe-templates-modal').css('display', 'flex'); } },
 			{ label: 'Switch Light / Dark Studio', tag: 'View', fn: toggleTheme }
 		];
@@ -2151,23 +2402,65 @@
 
 		renderBlocksGallery();
 
-		// Load saved page tree
-		$.post(cfg.ajaxUrl, { action: 'kmbk_page_engine_get_page_data', nonce: cfg.nonce, post_id: cfg.postId }, function (res) {
-			if (res && res.success && res.data) {
-				if (Array.isArray(res.data.data) && res.data.data.length) state.tree = res.data.data;
-				if (res.data.title) $('#kmbkpe-page-title').val(res.data.title);
-				if (res.data.page_template) {
-					state.pageTemplate = res.data.page_template;
-					$('#kmbkpe-page-template').val(res.data.page_template);
-				}
-			}
+		function finishInitialLoad() {
 			pushHistory();
 			renderCanvas();
 			refreshInspector();
-		});
+		}
+
+		// Load the saved builder tree, or bring existing WordPress content into an empty canvas.
+		$.post(cfg.ajaxUrl, { action: 'kmbk_page_engine_get_page_data', nonce: cfg.nonce, post_id: cfg.postId })
+			.done(function (res) {
+				if (!res || !res.success || !res.data) {
+					showToast('Could not load this page. Please refresh and try again.');
+					finishInitialLoad();
+					return;
+				}
+
+				var hasSavedTree = Array.isArray(res.data.data) && res.data.data.length > 0;
+				if (Array.isArray(res.data.data)) {
+					state.tree = res.data.data;
+					state.selectedId = null;
+				}
+				if (res.data.title) $('#kmbkpe-page-title').val(res.data.title);
+				if (res.data.pageTemplate) {
+					state.pageTemplate = res.data.pageTemplate;
+					$('#kmbkpe-page-template').val(res.data.pageTemplate);
+				}
+
+				if (!hasSavedTree && res.data.hasWordPressContent) {
+					state.tree = [];
+					state.selectedId = null;
+					$.post(cfg.ajaxUrl, { action: 'kmbk_page_engine_import_blocks', nonce: cfg.nonce, post_id: cfg.postId })
+						.done(function (importRes) {
+							if (importRes && importRes.success && importRes.data && Array.isArray(importRes.data.children) && importRes.data.children.length) {
+								var section = makeDefaultNode('section');
+								section.children = importRes.data.children;
+								state.tree = [section];
+								state.selectedId = section.id;
+								showToast('Loaded existing content. Save to convert it to a Page Engine layout.');
+							} else {
+								showToast('Could not import this page\'s existing content. Use Import Existing Page Content to retry.');
+							}
+							finishInitialLoad();
+						})
+						.fail(function () {
+							showToast('Could not load this page\'s existing content. Please refresh and try again.');
+							finishInitialLoad();
+						});
+					return;
+				}
+
+				finishInitialLoad();
+			})
+			.fail(function () {
+				showToast('Could not load this page. Please refresh and try again.');
+				finishInitialLoad();
+			});
 
 		$('#kmbkpe-page-template').on('change', function () {
 			state.pageTemplate = $(this).val() || 'default';
+			closeMoreMenu();
 			showToast('Page layout set to ' + $(this).find('option:selected').text());
 		});
 
@@ -2248,12 +2541,23 @@
 		});
 		$('#kmbkpe-nav-search').on('input', renderLayersTree);
 
+		function closeMoreMenu() {
+			$('#kmbkpe-more-menu').removeClass('is-open');
+			$('#kmbkpe-more-btn').attr('aria-expanded', 'false').removeClass('is-open');
+		}
+
 		$('#kmbkpe-more-btn').on('click', function (e) {
 			e.stopPropagation();
-			$('#kmbkpe-more-menu').toggleClass('is-open');
+			var open = !$('#kmbkpe-more-menu').hasClass('is-open');
+			$('#kmbkpe-more-menu').toggleClass('is-open', open);
+			$(this).attr('aria-expanded', open ? 'true' : 'false').toggleClass('is-open', open);
+		});
+		$('#kmbkpe-more-menu').on('click', function (e) {
+			e.stopPropagation();
+			if (!$(e.target).closest('select').length) closeMoreMenu();
 		});
 		$(document).on('click', function () {
-			$('#kmbkpe-more-menu').removeClass('is-open');
+			closeMoreMenu();
 			$('#kmbkpe-ctx-menu').attr('hidden', true);
 		});
 
@@ -2264,6 +2568,11 @@
 		$('#kmbkpe-cmd-input').on('input', function () { renderCommandList($(this).val()); });
 		$('#kmbkpe-open-design').on('click', openDesignModal);
 		$('#kmbkpe-save-design-btn').on('click', saveBrandStyles);
+		$('#kmbkpe-open-accessibility').on('click', function () {
+			$('#kmbkpe-accessibility-modal').css('display', 'flex');
+			renderAccessibilityResults();
+		});
+		$('#kmbkpe-run-accessibility').on('click', renderAccessibilityResults);
 		$('#kmbkpe-open-revisions').on('click', openRevisionsModal);
 		$('#kmbkpe-toggle-theme').on('click', toggleTheme);
 		$('#kmbkpe-open-templates, #kmbkpe-quick-layouts-btn').on('click', function () { $('#kmbkpe-templates-modal').css('display', 'flex'); });
@@ -2354,7 +2663,7 @@
 		});
 
 		// Close modals
-		$('#kmbkpe-close-media, #kmbkpe-close-design, #kmbkpe-close-revisions, #kmbkpe-close-export, #kmbkpe-close-modal').on('click', function () {
+		$('#kmbkpe-close-media, #kmbkpe-close-design, #kmbkpe-close-accessibility, #kmbkpe-close-revisions, #kmbkpe-close-export, #kmbkpe-close-modal').on('click', function () {
 			$(this).closest('.kmbkpe-modal-overlay').hide();
 		});
 		$('.kmbkpe-modal-overlay').on('click', function (e) { if (e.target === this) $(this).hide(); });
@@ -2367,7 +2676,7 @@
 			else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !$(e.target).is('input,textarea,[contenteditable]')) { e.preventDefault(); undo(); }
 			else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !$(e.target).is('input,textarea,[contenteditable]')) { e.preventDefault(); redo(); }
 			else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); savePage('draft'); }
-			else if (e.key === 'Escape') { $('.kmbkpe-modal-overlay').hide(); $('#kmbkpe-more-menu').removeClass('is-open'); $('#kmbkpe-ctx-menu').attr('hidden', true); $('#kmbkpe-inline-toolbar').attr('hidden', true); }
+			else if (e.key === 'Escape') { $('.kmbkpe-modal-overlay').hide(); closeMoreMenu(); $('#kmbkpe-ctx-menu').attr('hidden', true); $('#kmbkpe-inline-toolbar').attr('hidden', true); }
 		});
 	});
 })(jQuery);

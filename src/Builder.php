@@ -347,11 +347,12 @@ class Builder {
 		$decoded   = '' !== $meta_data ? json_decode( $meta_data, true ) : null;
 		wp_send_json_success(
 			array(
-				'title'        => $post ? $post->post_title : '',
-				'status'       => $post ? $post->post_status : 'draft',
-				'permalink'    => get_permalink( $post_id ),
-				'pageTemplate' => (string) ( get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_TEMPLATE, true ) ?: 'default' ),
-				'data'         => is_array( $decoded ) ? $decoded : null,
+				'title'               => $post ? $post->post_title : '',
+				'status'              => $post ? $post->post_status : 'draft',
+				'permalink'           => get_permalink( $post_id ),
+				'pageTemplate'        => (string) ( get_post_meta( $post_id, KMBK_PAGE_ENGINE_META_TEMPLATE, true ) ?: 'default' ),
+				'hasWordPressContent' => $post && '' !== trim( (string) $post->post_content ),
+				'data'                => is_array( $decoded ) ? $decoded : null,
 			)
 		);
 	}
@@ -410,7 +411,7 @@ class Builder {
 		if ( ! is_array( $data ) ) {
 			wp_send_json_error( __( 'Invalid Brand Styles data.', 'kmbk-page-engine' ) );
 		}
-		update_option( KMBK_PAGE_ENGINE_DESIGN_KEY, $data );
+		update_option( KMBK_PAGE_ENGINE_DESIGN_KEY, Settings::sanitize_brand_styles( $data ) );
 		wp_send_json_success( array( 'message' => __( 'Brand Styles saved!', 'kmbk-page-engine' ) ) );
 	}
 

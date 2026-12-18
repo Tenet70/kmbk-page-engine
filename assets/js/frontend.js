@@ -270,6 +270,7 @@
 				if (!url) return;
 				var iframe = document.createElement('iframe');
 				iframe.src = url;
+				iframe.setAttribute('title', fac.getAttribute('data-title') || 'Video player');
 				iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');
 				iframe.setAttribute('allowfullscreen', '');
 				fac.replaceWith(iframe);
