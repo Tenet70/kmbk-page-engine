@@ -4,7 +4,7 @@ Tags: page builder, visual editor, drag and drop, landing pages, design
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,11 @@ No. KMBK Page Engine Free supports unlimited pages, unlimited sections, and all 
 Yes. KMBK Page Engine keeps a clean HTML copy synced into your standard WordPress content automatically for search engines and portability.
 
 == Changelog ==
+
+= 1.2.2 =
+* Added fine-grained scroll entrance animation controls: direction, speed presets, duration (ms), start delay (ms), easing/feel, travel distance (px), and section stagger interval (ms).
+* Exposed additional entrance effects (Zoom Out, Wipe Left/Right/Up/Down, 3D Perspective Flip, Dynamic Skew Settle) in the Animate tab and live preview.
+* Added `filemtime()` asset cache-busting for studio and frontend CSS/JS.
 
 = 1.2.1 =
 * Fixed Page Engine layouts appearing in the theme header and footer by limiting content replacement to the main post loop.
