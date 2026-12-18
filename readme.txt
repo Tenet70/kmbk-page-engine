@@ -2,13 +2,13 @@
 Contributors: tenet70
 Tags: page builder, visual editor, drag and drop, landing pages, design
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An open, calm, fast visual page builder with 26 free blocks, an accessibility check, a shared design system, Blank Canvas & Full-Width templates, local Google Fonts, Copy/Paste Styles, and 12 starter layouts.
+Fast visual page builder with 26 blocks, accessibility check, design system, Blank Canvas templates, local Google Fonts, and 12 starter layouts.
 
 == Description ==
 
