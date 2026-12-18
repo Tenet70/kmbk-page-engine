@@ -4,7 +4,7 @@ Tags: page builder, visual editor, drag and drop, landing pages, design
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ No. KMBK Page Engine Free supports unlimited pages, unlimited sections, and all 
 Yes. KMBK Page Engine keeps a clean HTML copy synced into your standard WordPress content automatically for search engines and portability.
 
 == Changelog ==
+
+= 1.2.3 =
+* Updated `Tested up to` header to WordPress 7.2.
+* Shortened the `readme.txt` short description to stay within the 150-character limit.
 
 = 1.2.2 =
 * Added fine-grained scroll entrance animation controls: direction, speed presets, duration (ms), start delay (ms), easing/feel, travel distance (px), and section stagger interval (ms).

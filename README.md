@@ -2,7 +2,7 @@
 
 An open, calm, and fast visual page builder for WordPress — built with an airy studio interface, plain-English controls anyone can understand, zero external bloat, and a clean Free + Pro add-on architecture.
 
-## Free Core Features (v1.2.2)
+## Free Core Features (v1.2.3)
 
 - **Open, Elegant Visual Studio:** Light-first architectural studio canvas (plus 1-click Dark Studio toggle), clean floating glass top bar, integrated **Add Blocks / Edit Selected** sidebar, slide-over **Layers** outline, Undo/Redo, **Copy / Paste Style** (`Ctrl+Shift+C` / `Ctrl+Shift+V`), **Right-Click Context Menu**, **Floating Inline Rich-Text Toolbar**, and Quick Search (`Ctrl+K`).
 - **Page Layout Templates:** Switch any page between **Theme Default**, **Full-Width**, and **Blank Canvas** (ideal for landing pages without theme header/footer clutter).
